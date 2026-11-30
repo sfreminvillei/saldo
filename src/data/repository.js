@@ -1,5 +1,5 @@
-import { newState, validateState, SCHEMA_VERSION } from '../domain/ledger.js?v=11';
-import { migrateState } from './migrations.js?v=11';
+import { newState, validateState, SCHEMA_VERSION } from '../domain/ledger.js?v=12';
+import { migrateState } from './migrations.js?v=12';
 
 const DATABASE = 'saldo-v1';
 const VERSION = 3;

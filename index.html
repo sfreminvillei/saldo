@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <title>SALDO — Tu dinero, con claridad</title>
-  <link rel="stylesheet" href="styles/app.css?v=14">
+  <link rel="stylesheet" href="styles/app.css?v=17">
 </head>
 <body>
   <div class="app-shell">
@@ -39,7 +39,7 @@
       <a href="#inicio" data-nav="inicio"><span aria-hidden="true">◫</span>Inicio</a>
       <a href="#fondos" data-nav="fondos" aria-label="Presupuestos"><span aria-hidden="true">▥</span>Fondos</a>
       <a href="#planes" data-nav="planes" aria-label="Planificación"><span aria-hidden="true">◎</span>Planes</a>
-      <a href="#movimientos" data-nav="movimientos"><span aria-hidden="true">↗</span>Movimientos</a>
+      <a href="#movimientos" data-nav="movimientos" aria-label="Movimientos"><span aria-hidden="true">↗</span>Movim.</a>
       <a href="#mas" data-nav="mas"><span aria-hidden="true">⋯</span>Más</a>
     </nav>
   </div>
@@ -48,6 +48,6 @@
   <input id="csv-input" type="file" accept=".csv,text/csv,text/plain" hidden aria-label="Seleccionar CSV de movimientos">
   <dialog id="editor-dialog" aria-labelledby="dialog-title"><form id="editor-form" method="dialog" novalidate></form></dialog>
   <script src="src/startup.js"></script>
-  <script type="module" src="src/app.js?v=21"></script>
+  <script type="module" src="src/app.js?v=25"></script>
 </body>
 </html>

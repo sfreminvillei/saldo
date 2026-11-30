@@ -52,6 +52,14 @@ export function linearProjection(report, today) {
   return Number(projected);
 }
 
+export function dailyAvailable(availableMinor, today, endExclusive) {
+  if (!Number.isSafeInteger(availableMinor)) throw new TypeError('Cantidad fuera de rango');
+  assertDate(today); assertDate(endExclusive);
+  const days = Math.round((Date.parse(`${endExclusive}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000);
+  if (days <= 0) return null;
+  return { days, minor: availableMinor > 0 ? Number(BigInt(availableMinor) / BigInt(days)) : 0 };
+}
+
 export function distributionTenths(grossByCategory) {
   const entries = [...grossByCategory.entries()];
   const total = entries.reduce((sum, [, amount]) => sum + BigInt(amount), 0n);

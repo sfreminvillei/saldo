@@ -1,18 +1,18 @@
 import { parseMoney, formatMoney, minorToInput, sumMinor } from './domain/money.js';
 import { todayLocal, formatDate } from './domain/dates.js';
-import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=11';
+import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=12';
 import { periodSummary, needsPeriodAdvance, addDays } from './domain/budgets.js?v=8';
 import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans.js?v=2';
 import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=1';
 import { searchAll } from './domain/search.js?v=2';
-import { monthRange, reportSummary, linearProjection, distributionTenths } from './domain/reports.js?v=8';
-import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=12';
-import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=12';
+import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=9';
+import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=13';
+import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=13';
 import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=1';
-import { migrateState } from './data/migrations.js?v=11';
+import { migrateState } from './data/migrations.js?v=12';
 import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
-import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=13';
-import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=13';
+import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=14';
+import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=14';
 
 const main = document.querySelector('#main');
 const status = document.querySelector('#save-status');
@@ -306,8 +306,15 @@ function renderLimit(id) {
     const stats = el('div', 'stat-grid');
     for (const [label, amount] of [['Base', period.baseMinor], ['Arrastre', period.carryMinor], ['Gasto bruto', summary.grossMinor], ['Devoluciones', summary.refundsMinor], ['Gasto neto', summary.netMinor], ['Asignación efectiva', summary.effectiveMinor]]) { const stat = el('div', 'stat'); stat.append(el('span', '', label), el('strong', '', money(amount, limit.currency))); stats.append(stat); }
     hero.append(stats); if (summary.availableMinor < 0) hero.append(el('p', 'deficit light', 'Este límite está excedido. Podés seguir registrando gastos reales.')); main.append(hero);
-    const remainingDays = Math.round((Date.parse(`${period.endExclusive}T00:00:00Z`) - Date.parse(`${todayLocal()}T00:00:00Z`)) / 86400000);
-    if (remainingDays > 0 && summary.availableMinor > 0) main.append(el('p', 'muted', `Referencia diaria para el resto del período: ${money(Math.floor(summary.availableMinor / remainingDays), limit.currency)} durante ${remainingDays} días.`));
+    const daily = dailyAvailable(summary.availableMinor, todayLocal(), period.endExclusive);
+    if (daily) {
+      const dailyCard = el('section', 'card daily-card');
+      dailyCard.append(el('span', 'eyebrow', 'REFERENCIA DIARIA'), el('strong', '', money(daily.minor, limit.currency)));
+      dailyCard.append(el('p', 'muted', summary.availableMinor > 0
+        ? `Podrías gastar hasta esta cantidad cada día, contando hoy, durante ${daily.days} ${daily.days === 1 ? 'día' : 'días'} si querés terminar dentro de este límite. Es una referencia, no dinero adicional.`
+        : `Quedan ${daily.days} ${daily.days === 1 ? 'día' : 'días'} contando hoy. Este límite ya no tiene cantidad disponible; revisá el gasto neto antes de planificar más compras.`));
+      main.append(dailyCard);
+    }
     if (summary.grossByCategory.size) { main.append(el('h2', 'section-heading', 'Gasto por categoría')); main.append(categoryBars(summary.grossByCategory, summary.netByCategory, limit.currency)); }
   } else main.append(empty('Aún no comienza', `El primer período inicia ${formatDate(limit.startDate)}.`));
   if (limit.pendingRule) main.append(el('p', 'notice card limit-notice', 'Hay cambios programados para el siguiente período. Los períodos anteriores conservan su regla.'));
@@ -520,8 +527,30 @@ function renderReports() {
   trend.append(el('p', 'muted', 'Cada fila indica el gasto neto del mes. Los reembolsos se atribuyen a su fecha efectiva.')); main.append(trend);
 }
 
+function renderGuide() {
+  main.append(pageHeader('Empezar con SALDO', 'Un recorrido breve para entender dónde está tu dinero y cómo organizarlo.'));
+  const back = el('a', 'back-link', '← Más'); back.href = '#mas'; main.append(back);
+  const steps = [
+    ['1', 'Creá una cuenta si querés ver el saldo real', 'Una cuenta representa efectivo o dinero en el banco. Ingresos y gastos vinculados cambian ese saldo. Podés usar SALDO sin crearla.', '#cuentas', 'Abrir cuentas'],
+    ['2', 'Reservá una cantidad en un fondo', 'Un fondo organiza el propósito del dinero: comida, vivienda o viaje. Añadirle fondos no crea un ingreso bancario ni mueve dinero entre cuentas.', '#fondos', 'Abrir presupuestos'],
+    ['3', 'Registrá un gasto una sola vez', 'Elegí un fondo y, si corresponde, una cuenta. El pago reduce el saldo real de la cuenta y el disponible virtual del fondo. Es el mismo gasto visto desde dos lugares.', '#movimientos', 'Ver movimientos'],
+    ['4', 'Distribuí un ingreso después de cobrarlo', 'Primero registrá el ingreso en la cuenta. Luego asigná porcentajes a fondos o metas independientes de la misma moneda. La cuenta conserva su saldo; SALDO solo organiza la cantidad.', '#distribucion', 'Ver distribución'],
+    ['5', 'Seguí metas y vencimientos', 'Una meta puede mostrar el progreso de un fondo existente o tener aportes virtuales propios. Una recurrencia no se cuenta como gasto hasta que confirmés el vencimiento.', '#planes', 'Abrir planificación'],
+    ['6', 'Guardá un respaldo fuera del navegador', 'Descargá un JSON desde Más y conserválo en un lugar privado. Para cambiar de navegador u origen, importá ese JSON y revisá los saldos. El archivo no está cifrado.', '#mas', 'Ir a respaldos']
+  ];
+  const list = el('div', 'guide-grid');
+  for (const [number, title, description, href, linkText] of steps) {
+    const card = el('section', 'card guide-card');
+    card.append(el('span', 'guide-number', number), el('h2', '', title), el('p', 'muted', description));
+    const link = el('a', 'text-button strong', `${linkText} →`); link.href = href; card.append(link); list.append(card);
+  }
+  main.append(list);
+  main.append(el('p', 'muted account-note', 'Podés recorrer la guía cuando quieras. No altera tus datos ni requiere completar pasos.'));
+}
+
 function renderMore() {
   main.append(pageHeader('Más', 'Personalizá la experiencia y cuidá tus datos.'));
+  const guide = el('section', 'card settings-card'); guide.append(el('h2', '', 'Primeros pasos'), el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
   const privacy = el('section', 'card settings-card');
   privacy.append(el('h2', '', 'Privacidad visual'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'));
   privacy.append(button(privacyHidden ? 'Mostrar cantidades' : 'Ocultar cantidades', 'outline-button', 'toggle-privacy'));
@@ -628,7 +657,7 @@ function render() {
   main.replaceChildren();
   renderNotices();
   const current = route();
-  document.querySelectorAll('[data-nav]').forEach(link => { const active = link.dataset.nav === ((current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion'].includes(current)) ? 'mas' : current)); link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-nav]').forEach(link => { const active = link.dataset.nav === ((current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion', 'guia'].includes(current)) ? 'mas' : current)); link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
   if (current === 'inicio') renderHome();
   else if (current === 'fondos') renderFunds();
   else if (current.startsWith('fondo/')) renderFund(current.slice(6));
@@ -640,6 +669,7 @@ function render() {
   else if (current === 'estadisticas') renderReports();
   else if (current === 'planes') renderPlans();
   else if (current === 'distribucion') renderDistribution();
+  else if (current === 'guia') renderGuide();
   else if (current.startsWith('meta/')) renderGoal(current.slice(5));
   else if (current.startsWith('deuda/')) renderDebt(current.slice(6));
   else if (current === 'mas') renderMore();
@@ -895,15 +925,24 @@ function openDistribution(income) {
       preview.textContent = split.map(item => `${choices.find(([key]) => key === `${item.kind}:${item.targetId}`)?.[1]}: ${money(item.amountMinor, income.currency)}`).join(' · ');
     } catch (error) { preview.textContent = error.message; }
   };
-  const addRow = (value = '') => {
+  const addRow = (value = '', target = '') => {
     const row = el('div', 'split-line distribution-line');
-    const destination = select('distributionTarget', choices); destination.addEventListener('change', update);
+    const destination = select('distributionTarget', choices); if (target) destination.value = target; destination.addEventListener('change', update);
     const percent = input('distributionPercent'); percent.inputMode = 'decimal'; percent.placeholder = '0–100'; percent.value = value; percent.addEventListener('input', update);
     const remove = button('Quitar', 'text-button danger-button', 'remove-distribution-row'); remove.addEventListener('click', () => { if (rows.children.length > 1) { row.remove(); update(); } });
     row.append(field('Destino', destination), field('Porcentaje', percent), remove); rows.append(row); update();
   };
   addRow('100');
   if (choices.length > 1) { const add = button('+ Añadir destino', 'text-button strong', 'add-distribution-row'); add.addEventListener('click', () => addRow()); fields.append(add); }
+  if (choices.length >= 5) {
+    const suggestion = button('Probar plantilla 55 / 5 / 10 / 15 / 15', 'outline-button', 'suggest-distribution');
+    suggestion.addEventListener('click', () => {
+      rows.replaceChildren();
+      ['55', '5', '10', '15', '15'].forEach((percent, index) => addRow(percent, choices[index][0]));
+      update();
+    });
+    fields.append(suggestion, el('p', 'muted', 'La plantilla usa los primeros cinco destinos de esta moneda. Podés cambiar destinos y porcentajes antes de confirmar; no es una recomendación financiera universal.'));
+  }
   fields.append(el('p', 'muted', 'Los porcentajes deben sumar exactamente 100 %. El redondeo reparte los céntimos restantes de forma determinista.'));
   showDialog();
 }
@@ -1404,6 +1443,7 @@ document.addEventListener('click', async event => {
     if (action === 'open-reports') { location.hash = '#estadisticas'; return; }
     if (action === 'open-plans') { location.hash = '#planes'; return; }
     if (action === 'open-distribution') { location.hash = '#distribucion'; return; }
+    if (action === 'open-guide') { location.hash = '#guia'; return; }
     if (action === 'open-search') { location.hash = '#buscar'; return; }
     if (action === 'open-reset') { openReset(); return; }
     if (action === 'open-limits') { location.hash = '#fondos'; return; }

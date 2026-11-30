@@ -4,7 +4,7 @@ Aplicación de presupuestos en HTML, CSS y JavaScript Vanilla. Versión prelimin
 
 ## Ejecutar
 
-Requiere Node.js 20 o posterior. En este directorio:
+Requiere Node.js 20.11 o posterior. En este directorio:
 
 ```sh
 npm start
@@ -38,10 +38,16 @@ En **Más → Borrar datos locales…** podés vaciar SALDO en este navegador. L
 
 El respaldo opcional en Google Drive se configura en **Más**. La app sigue funcionando sin Google; para usar Drive se necesita un client ID OAuth web propio y un origen autorizado. La cola local y la hora de confirmación remota se muestran por separado. Consultá [la guía de configuración](docs/DRIVE_SETUP.md). La conexión real queda pendiente de probar con una cuenta configurada.
 
-El documento maestro reserva la fase 5A para un tutorial breve dentro de la app y un manual completo en texto/Markdown, preparado para maquetarlo después como PDF institucional.
+En **Más → Primeros pasos** encontrás una guía breve de seis pasos que podés recorrer sin modificar tus datos. El [manual de SALDO](docs/MANUAL_SALDO.md) explica funciones, cálculos, relaciones y recuperación; está preparado como base revisable para un futuro PDF institucional.
+
+En los límites activos, la ficha de detalle muestra una **referencia diaria** con los días restantes del período contando hoy. En la distribución de ingresos, si hay al menos cinco fondos o metas independientes de la misma moneda, podés probar la plantilla editable **55 / 5 / 10 / 15 / 15** antes de confirmar.
+
+Para continuar el desarrollo en un entorno remoto, consultá la [guía de Codex Cloud](docs/CODEX_CLOUD.md) y el [plan maestro versionado](docs/PLAN_CODEX_SALDO_V3_VANILLA.md). No se necesita compilar ni instalar dependencias npm para ejecutar las pruebas. Estos cambios posteriores a v0.9.0 permanecen locales hasta su próxima publicación.
 
 ## Versión web
 
 La primera versión web está disponible en **[SALDO en GitHub Pages](https://sfreminvillei.github.io/saldo/)**. El código está en [sfreminvillei/saldo](https://github.com/sfreminvillei/saldo). GitHub Pages publica la rama `main` desde `/ (root)`; `.nojekyll` evita el procesamiento de Jekyll. No requiere compilación ni dependencias de ejecución.
 
 El sitio publicado tiene un origen distinto de `localhost`, por lo que aparece vacío al abrirlo por primera vez. Para llevar tus datos: en la instalación local usá **Más → Descargar JSON**; en la versión web usá **Más → Importar JSON** y comprobá los saldos. Guardá el archivo en un lugar privado y no lo subás al repositorio. La privacidad visual de **Más → Privacidad visual** oculta las cantidades de resúmenes y listas durante la sesión actual; no cifra IndexedDB ni los respaldos y los campos de edición muestran el valor al abrirlos. Google Drive, si se activa, necesita registrar la URL publicada como origen autorizado en el cliente OAuth.
+
+Para publicar en Netlify desde este repositorio, `netlify.toml` fija la raíz como directorio público y no requiere compilación. No hay despliegue Netlify conectado o verificado; una dirección Netlify distinta exige importar el JSON de tus datos y registrar su origen en OAuth si activás Drive.
