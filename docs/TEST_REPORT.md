@@ -2,6 +2,8 @@
 
 ## Integración I02 — 2026-11-30
 
+- Corrección en revisión solicitada por el usuario: logo y wordmark centrados, Aldo ~9 % mayor dentro del SVG, marca de la barra 120 → 150 px; Bodoni Moda Black 900 se mantiene. `npm test`: 46/46; prueba del shell: 3/3; `node --check sw.js` y `git diff --check`: exit 0. Chromium en origen limpio `127.0.0.1:4192` mostró la marca ampliada, navegación y control de privacidad visibles. Shell `v38`: 33 entradas, 32 archivos, 518 178 bytes sin comprimir, sin límite fijo. La prueba visual de esta corrección fue en tema claro; la prueba previa de tema oscuro y uso sin conexión corresponde a `v37`.
+
 - Entorno: Linux, Node.js v24.22.3; rama local `implementacion/i02-marca` desde checkpoint I01 `3ab7074`. `npm test`: **46/46**, exit 0. `node --test tests/sw-assets.test.js`: 3/3. `node --check` en `src/startup.js`, `src/dev-server.js`, `sw.js` y `tests/sw-assets.test.js`: exit 0; `git diff --check`: exit 0.
 - FontTools verificó Bodoni Moda variable 400–900 y DM Sans 100–1000 en WOFF2; ambas carecen de `₡`, presente en el subconjunto local Noto Sans. Las tres licencias OFL se incluyeron. Los cuatro SVG de logo tienen contornos, sin nodos `<text>`, y conservan la geometría y colores del kit. La prueba estática valida precaché de HTML, CSS, manifest y módulos, además de formato/dimensiones PNG y máscara separada.
 - Shell `v37`: 33 entradas (32 archivos más `./`), **512 531 bytes** de archivos sin comprimir. No se aplica máximo fijo. `src/dev-server.js` declara `font/woff2`. No se midieron tiempos de carga ni cuota real de caché.

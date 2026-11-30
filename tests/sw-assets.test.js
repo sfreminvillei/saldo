@@ -31,7 +31,7 @@ test('HTML, CSS de marca y manifest apuntan a recursos precargados', () => {
     const url = new URL(match[1], base);
     if (url.origin === base.origin) assert.ok(urls.has(url.href), `index.html referencia ${match[1]} fuera del shell`);
   }
-  const cssUrl = new URL('./styles/brand.css?v=2', base);
+  const cssUrl = new URL('./styles/brand.css?v=3', base);
   const css = readFileSync(resolve(root, 'styles/brand.css'), 'utf8');
   for (const match of css.matchAll(/url\("([^"]+)"\)/g)) {
     assert.ok(urls.has(new URL(match[1], cssUrl).href), `brand.css referencia ${match[1]} fuera del shell`);

@@ -19,3 +19,10 @@
 - Chromium en origen aislado `127.0.0.1:4190`: Inicio y marca clara visibles; fondo sintético «Prueba I02» CRC 125,50 guardado; cambio a tema oscuro mostró logo Editorial oscuro; recarga sin servidor tras control del SW mantuvo el tema, el logo y el fondo. No se tocaron datos reales. No se comprobó instalación en un dispositivo físico ni iOS/Firefox en I02; usuario debe revisar icono instalado y cotejar la marca con la galería.
 - I03 aplicará tipografía a toda la interfaz, cuatro apariencias y política de preferencias. I04 cambiará navegación y disposición general. I02 no modifica cálculos, esquema ni datos financieros.
 - Para revisión desde un clon de la rama `implementacion/i02-marca`, el servidor de desarrollo acepta `PORT=4191 npm start`. Abrir `http://127.0.0.1:4191/` usa un origen distinto al `localhost:4173` habitual y evita mezclar datos del navegador; no importar datos reales en la prueba.
+
+## Corrección solicitada durante la revisión
+
+- Se centraron ópticamente Aldo y el wordmark en las cuatro variantes verticales. Aldo creció aproximadamente un 9 % dentro del SVG y el wordmark bajó ligeramente. Se mantuvieron las formas, colores y Bodoni Moda Black 900 del kit, que ya es el peso máximo aprobado.
+- En la barra lateral el conjunto pasó de 120 a 150 px de ancho; también se ampliaron las versiones de bienvenida y cabecera móvil. La leyenda pasó de 11 a 12 px. Se redujo el espacio superior de la navegación y la barra permite desplazamiento vertical para conservar los controles en pantallas bajas.
+- Shell `v38`: 33 entradas (32 archivos más `./`), 518 178 bytes sin comprimir. Se incrementaron las versiones de CSS y SVG en HTML y precaché para que el ajuste llegue a los navegadores con una versión anterior instalada.
+- Revisión visual en Chromium, origen limpio `127.0.0.1:4192`: el logo ampliado se ve centrado y la navegación y el control de privacidad siguen visibles a 1180 × 757. Este ajuste no modifica la paleta verde general de la interfaz, prevista para I03.
