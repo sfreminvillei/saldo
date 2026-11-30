@@ -1,6 +1,8 @@
 # SALDO v3 — Especificación maestra para Codex
 **29 de noviembre de 2026 · Implementación original HTML/CSS/JavaScript Vanilla**
 
+> Nota vigente (30/11/2026): el presupuesto orientativo de 500 KB citado abajo quedó retirado por autorización del usuario. No existe un máximo fijo; rige la política de tamaño y rendimiento de `docs/implementacion/PLAN.md`.
+
 Este documento reemplaza los planes SALDO v1 y v2 (fork). La decisión explícita del usuario es NO hacer un fork, NO utilizar el código fuente de Cashew como base y NO utilizar Flutter/Dart. Cashew es referencia funcional y visual, no una dependencia. Implementar código, componentes, iconos e identidad propios. No copiar marcas, activos, fuentes ni código de Cashew. Consultar documentación pública solo para verificar comportamientos dudosos. No afirmar paridad con la versión comercial actual sin evidencia. Objetivo: una aplicación web de finanzas personales centrada en presupuestos, rica en funciones pero simple de usar, local-first, portable, instalable y offline.
 
 ## 1. Alcance y decisiones

@@ -1,5 +1,8 @@
 # SALDO — estado
 
+- Integración supervisada I01 en revisión (30/11/2026): rama local `implementacion/i01-auditoria` desde `2a16a11`; sin cambios de producto ni publicación. `docs/implementacion/AUDITORIA-I01.md` registra kit corregido (161 archivos, hash verificado), mapeo y línea base. La restricción de 500 KB fue retirada por el usuario; `tests/sw-assets.test.js` conserva integridad de recursos e importaciones sin límite fijo. Shell v35: 292 768 bytes de 23 archivos. `npm test` 45/45 y sintaxis del test correctos. Esperar aprobación antes de I02.
+- El checkout inicial y `origin/main` coincidían en `2a16a11` al iniciar I01. Los apuntes históricos siguientes sobre una iteración «todavía no publicada» describen un estado anterior; no se verificó GitHub Pages en I01.
+
 - Fases 0, 1A, 1B, 2A, 2B, 3 y módulos 4A/4B/4C desarrollados el 2026-11-29. Fase 4D parcial: privacidad visual de sesión, disponible diario de límites y plantilla editable de distribución 55/5/10/15/15. Fuente maestra versionada: `docs/PLAN_CODEX_SALDO_V3_VANILLA.md`.
 - HTML/CSS/JS Vanilla, sin dependencias de ejecución. IndexedDB es la autoridad local. Importes en unidades menores enteras seguras; cuentas reales, fondos virtuales, límites analíticos y metas vinculadas separados.
 - 4A: metas, deudas y recurrencias con vencimientos pendientes e historial confirmado inmutable. 4B: distribución de un ingreso real a fondos o metas independientes; porcentajes exactos, redondeo determinista, aportes virtuales vinculados y reversión que conserva integridad financiera.

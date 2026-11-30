@@ -1,0 +1,3 @@
+ecd36b96833214e1d8bd5fc851fcfd69c65362fa8f1c2294dac24d92be192985  SALDO-Essential-Design-Kit-v1.0-corregido.zip
+9aa75c2991c40c904cbaa842417f1d8bdd293f8215979378a003544310d1d168  brief-funcional-historico.md
+f03240257ee9ca626892f2acd2b3d24607a0d2c77504a4bb28323cc94736e120  brujula-financiera.html

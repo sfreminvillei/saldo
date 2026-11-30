@@ -41,7 +41,7 @@
 | Cifrado opcional de respaldos | 4D+ | Pendiente; no es requisito del uso local | — |
 | Preparación de repositorio para Codex Cloud | Transición | Documentada; entorno remoto aún no verificado | `docs/CODEX_CLOUD.md`, plan maestro versionado, `npm test` local |
 | Repositorio GitHub y sitio GitHub Pages | Publicación 0.9.0 | Hecho | `sfreminvillei/saldo`, `main`, Pages desde raíz; URL pública cargó SALDO |
-| Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Parcial | 10k movimientos sintéticos: 69 ms validación, 31 ms resúmenes; shell <500 KB; offline v34 en 4186; actualización v35 con datos previos en 4182; 320/390/768/1440 sin desbordamiento. Firefox 161: carga, fondo, borrado y apertura sin servidor en perfil aislado; otros flujos/móvil físico/WCAG pendientes |
+| Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Parcial | 10k movimientos sintéticos: 69 ms validación, 31 ms resúmenes; shell v35 medido en I01: 292 768 bytes, sin límite fijo; offline v34 en 4186; actualización v35 con datos previos en 4182; 320/390/768/1440 sin desbordamiento. Firefox 161: carga, fondo, borrado y apertura sin servidor en perfil aislado; otros flujos/móvil físico/WCAG pendientes |
 
 ## Capacidades ausentes o dependientes de plataforma
 

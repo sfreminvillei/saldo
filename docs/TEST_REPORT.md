@@ -1,5 +1,13 @@
 # Pruebas ejecutadas — fases 0, 1A y 1B
 
+## Integración I01 — 2026-11-30
+
+- Entorno: Linux, Node.js v24.22.3, rama local `implementacion/i01-auditoria`, base `2a16a11`. `origin/main` coincidió con la base al consultar `git ls-remote`.
+- `npm test` antes de la edición: 45/45, exit 0. Después de retirar la aserción fija de 500 KB: 45/45, exit 0. `node --check tests/sw-assets.test.js` y `git diff --check`: exit 0.
+- `sha256sum -c docs/implementacion/fuentes/SHA256SUMS.txt`: 3/3 OK. ZIP visual: 161 archivos, SHA-256 `ecd36b96833214e1d8bd5fc851fcfd69c65362fa8f1c2294dac24d92be192985`.
+- Shell v35: 24 entradas de precaché (23 archivos más `./`); los 23 archivos suman 292 768 bytes sin comprimir. Se conservó la prueba de cierre exacto de importaciones y ausencia de duplicados; la prueba de recursos exige que todos existan y no estén vacíos. No existe máximo fijo de tamaño.
+- Demo base: Chromium compartido abrió `http://127.0.0.1:4173/` con Inicio, navegación, estado «Guardado en este dispositivo» y estado vacío para crear fondo. No se añadieron datos. Una captura headless inicial falló y no se usa como evidencia. Offline real, cuota de caché, tiempos de carga y flujos de producto no se probaron en I01; corresponden a las fases pertinentes.
+
 ## Iteración local 4D y preparación Cloud — 2026-11-29
 
 - `npm test`: exit 0; 9 archivos pasaron. La nueva prueba de `dailyAvailable` cubre días restantes, céntimos, déficit, fin de período y entero fuera de rango.
