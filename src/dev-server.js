@@ -16,4 +16,5 @@ const server = createServer(async (request, response) => {
     response.writeHead(404); response.end('No encontrado');
   }
 });
-server.listen(4173, '127.0.0.1', () => console.log('SALDO: http://localhost:4173'));
+const port = Number(process.env.PORT || 4173);
+server.listen(port, '127.0.0.1', () => console.log(`SALDO: http://127.0.0.1:${port}`));

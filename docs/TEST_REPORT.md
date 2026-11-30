@@ -8,6 +8,7 @@
 - Chromium compartido, origen aislado `http://127.0.0.1:4190/`: logo claro visto; se creó fondo sintético «Prueba I02» de CRC 125,50; el tema oscuro mostró la variante Editorial oscura. Tras confirmar `data-sw-state=controlled`, detener el servidor y recargar, siguieron visibles el logo y el fondo con ₡125,50; el tema oscuro persistió. `ss` confirmó que el puerto 4190 ya no escuchaba. No se usaron datos reales.
 - Inspección visual de PNG 192 local: el interior negro del icono entregado en el ZIP se corrigió en el derivado mediante `fill="none"` en el SVG del kit; el ZIP quedó intacto. No se ejecutó instalación real de la PWA en un dispositivo ni comprobación en Firefox/iOS; revisión manual pendiente. Detalles de procedencia en `docs/implementacion/REPORTE-I02.md`.
 - Rama de revisión: `git push -u origin implementacion/i02-marca` exit 0; `git ls-remote --heads origin main implementacion/i02-marca` confirmó implementación `dd3e55d` en la rama y `main` intacto en `2a16a11`. No se desplegó GitHub Pages ni se aprobó I02.
+- Servidor de revisión aislado: `PORT=4191 npm start` respondió en `127.0.0.1:4191`; `curl -I` devolvió 200 para `/` y para el WOFF2 de DM Sans con `Content-Type: font/woff2`. `node --check src/dev-server.js` y `git diff --check`: exit 0. Servidor detenido; no se abrió un navegador en ese origen.
 
 ## Integración I01 — 2026-11-30
 
