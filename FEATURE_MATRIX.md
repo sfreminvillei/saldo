@@ -37,5 +37,5 @@
 | Tutorial en app y manual de texto para PDF editorial | 5A | Planificado | Añadido al documento maestro; redactar al finalizar módulos |
 | Privacidad visual de cantidades | 4D | Hecho; solo pantalla y sesión actual | Navegador aislado 4180: ocultar, Más, recarga y móvil 390 px |
 | Plantillas, disponible diario, cifrado opcional | 4D+ | Pendiente | — |
-| Repositorio GitHub y sitio GitHub Pages | Publicación 0.9.0 | Preparado localmente; publicación pendiente | Conector sin creación de repositorios y navegador sin sesión GitHub |
+| Repositorio GitHub y sitio GitHub Pages | Publicación 0.9.0 | Hecho | `sfreminvillei/saldo`, `main`, Pages desde raíz; URL pública cargó SALDO |
 | Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Pendiente | — |

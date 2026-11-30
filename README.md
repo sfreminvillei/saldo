@@ -42,6 +42,6 @@ El documento maestro reserva la fase 5A para un tutorial breve dentro de la app 
 
 ## Versión web
 
-La carpeta raíz se puede publicar directamente como sitio estático en GitHub Pages; `.nojekyll` evita el procesamiento de Jekyll. No requiere compilación ni dependencias de ejecución. Al habilitar Pages, elegí la rama `main` y la carpeta `/ (root)`.
+La primera versión web está disponible en **[SALDO en GitHub Pages](https://sfreminvillei.github.io/saldo/)**. El código está en [sfreminvillei/saldo](https://github.com/sfreminvillei/saldo). GitHub Pages publica la rama `main` desde `/ (root)`; `.nojekyll` evita el procesamiento de Jekyll. No requiere compilación ni dependencias de ejecución.
 
 El sitio publicado tiene un origen distinto de `localhost`, por lo que aparece vacío al abrirlo por primera vez. Para llevar tus datos: en la instalación local usá **Más → Descargar JSON**; en la versión web usá **Más → Importar JSON** y comprobá los saldos. Guardá el archivo en un lugar privado y no lo subás al repositorio. La privacidad visual de **Más → Privacidad visual** oculta las cantidades de resúmenes y listas durante la sesión actual; no cifra IndexedDB ni los respaldos y los campos de edición muestran el valor al abrirlos. Google Drive, si se activa, necesita registrar la URL publicada como origen autorizado en el cliente OAuth.
