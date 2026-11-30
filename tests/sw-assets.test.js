@@ -24,6 +24,29 @@ test('el shell offline incluye cada módulo importado con la misma versión', ()
   }
 });
 
+test('HTML, CSS de marca y manifest apuntan a recursos precargados', () => {
+  const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+  for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    if (match[1].startsWith('#')) continue;
+    const url = new URL(match[1], base);
+    if (url.origin === base.origin) assert.ok(urls.has(url.href), `index.html referencia ${match[1]} fuera del shell`);
+  }
+  const cssUrl = new URL('./styles/brand.css?v=2', base);
+  const css = readFileSync(resolve(root, 'styles/brand.css'), 'utf8');
+  for (const match of css.matchAll(/url\("([^"]+)"\)/g)) {
+    assert.ok(urls.has(new URL(match[1], cssUrl).href), `brand.css referencia ${match[1]} fuera del shell`);
+  }
+  const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.webmanifest'), 'utf8'));
+  for (const icon of manifest.icons) {
+    const url = new URL(icon.src, base);
+    assert.ok(urls.has(url.href), `manifest referencia ${icon.src} fuera del shell`);
+    const png = readFileSync(resolve(root, decodeURIComponent(url.pathname.slice(base.pathname.length))));
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${icon.src} no es PNG`);
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes, `${icon.src} tiene dimensiones incorrectas`);
+  }
+  assert.deepEqual(manifest.icons.map(icon => icon.purpose), ['any', 'any', 'maskable']);
+});
+
 test('los recursos propios del shell existen y tienen contenido', () => {
   const bytes = assets.filter(path => path !== './').reduce((sum, asset) => {
     const url = new URL(asset, base);

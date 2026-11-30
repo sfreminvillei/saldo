@@ -12,6 +12,7 @@
 | JSON validado y CSV seguro | 1B | Hecho | 4 pruebas y descarga/importación en navegador |
 | Archivo local vinculado | 1B | Implementado; permiso limitado | Selector y handle; ruta final no verificada |
 | PWA offline, temas y acento | 1B/4C | Hecho | Recarga/escritura sin servidor; shell v29 probado en localhost:4179 |
+| Marca vertical, fuentes e instalación del kit corregido | I02 | En revisión | Contornos Bodoni 900, iconos 192/512 y maskable, WOFF2 locales y fallback `₡`; shell v37 offline con fondo sintético conservado. Instalación física pendiente de revisión manual; ver `docs/implementacion/REPORTE-I02.md` |
 | Cuentas, ingresos reales y ajustes firmados | 2A | Hecho | Dominio y navegador aislado; `tests/phase2a.test.js` |
 | Transferencias cuenta/fondo, misma moneda y operación atómica | 2A | Hecho | Dominio: conservación, edición, eliminación y límites de asignación |
 | Compras divididas, cargo único y devolución por línea | 2A | Hecho | Ejemplo Walmart, CSV y navegador aislado |
@@ -41,7 +42,7 @@
 | Cifrado opcional de respaldos | 4D+ | Pendiente; no es requisito del uso local | — |
 | Preparación de repositorio para Codex Cloud | Transición | Documentada; entorno remoto aún no verificado | `docs/CODEX_CLOUD.md`, plan maestro versionado, `npm test` local |
 | Repositorio GitHub y sitio GitHub Pages | Publicación 0.9.0 | Hecho | `sfreminvillei/saldo`, `main`, Pages desde raíz; URL pública cargó SALDO |
-| Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Parcial | 10k movimientos sintéticos: 69 ms validación, 31 ms resúmenes; shell v35 medido en I01: 292 768 bytes, sin límite fijo; offline v34 en 4186; actualización v35 con datos previos en 4182; 320/390/768/1440 sin desbordamiento. Firefox 161: carga, fondo, borrado y apertura sin servidor en perfil aislado; otros flujos/móvil físico/WCAG pendientes |
+| Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Parcial | 10k movimientos sintéticos: 69 ms validación, 31 ms resúmenes; shell v37 medido en I02: 512 531 bytes, sin límite fijo; offline v37 en 4190 con fondo sintético; 320/390/768/1440 sin desbordamiento en versión histórica. Firefox 161: carga, fondo, borrado y apertura sin servidor en perfil aislado; otros flujos/móvil físico/WCAG pendientes |
 
 ## Capacidades ausentes o dependientes de plataforma
 

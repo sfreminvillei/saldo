@@ -1,5 +1,13 @@
 # Pruebas ejecutadas — fases 0, 1A y 1B
 
+## Integración I02 — 2026-11-30
+
+- Entorno: Linux, Node.js v24.22.3; rama local `implementacion/i02-marca` desde checkpoint I01 `3ab7074`. `npm test`: **46/46**, exit 0. `node --test tests/sw-assets.test.js`: 3/3. `node --check` en `src/startup.js`, `src/dev-server.js`, `sw.js` y `tests/sw-assets.test.js`: exit 0; `git diff --check`: exit 0.
+- FontTools verificó Bodoni Moda variable 400–900 y DM Sans 100–1000 en WOFF2; ambas carecen de `₡`, presente en el subconjunto local Noto Sans. Las tres licencias OFL se incluyeron. Los cuatro SVG de logo tienen contornos, sin nodos `<text>`, y conservan la geometría y colores del kit. La prueba estática valida precaché de HTML, CSS, manifest y módulos, además de formato/dimensiones PNG y máscara separada.
+- Shell `v37`: 33 entradas (32 archivos más `./`), **512 531 bytes** de archivos sin comprimir. No se aplica máximo fijo. `src/dev-server.js` declara `font/woff2`. No se midieron tiempos de carga ni cuota real de caché.
+- Chromium compartido, origen aislado `http://127.0.0.1:4190/`: logo claro visto; se creó fondo sintético «Prueba I02» de CRC 125,50; el tema oscuro mostró la variante Editorial oscura. Tras confirmar `data-sw-state=controlled`, detener el servidor y recargar, siguieron visibles el logo y el fondo con ₡125,50; el tema oscuro persistió. `ss` confirmó que el puerto 4190 ya no escuchaba. No se usaron datos reales.
+- Inspección visual de PNG 192 local: el interior negro del icono entregado en el ZIP se corrigió en el derivado mediante `fill="none"` en el SVG del kit; el ZIP quedó intacto. No se ejecutó instalación real de la PWA en un dispositivo ni comprobación en Firefox/iOS; revisión manual pendiente. Detalles de procedencia en `docs/implementacion/REPORTE-I02.md`.
+
 ## Integración I01 — 2026-11-30
 
 - Entorno: Linux, Node.js v24.22.3, rama local `implementacion/i01-auditoria`, base `2a16a11`. `origin/main` coincidió con la base al consultar `git ls-remote`.
