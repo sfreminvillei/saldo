@@ -1,11 +1,11 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v38';
+const CACHE = 'saldo-shell-v39';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=17', './styles/brand.css?v=3', './src/startup.js?v=1', './src/app.js?v=25',
+  './', './index.html', './styles/app.css?v=17', './styles/brand.css?v=4', './src/startup.js?v=1', './src/app.js?v=25',
   './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=12', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
   './src/data/repository.js?v=13', './src/data/migrations.js?v=12', './src/data/backup.js?v=13', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=14', './src/data/drive-auth.js?v=14',
   './manifest.webmanifest?v=1',
-  './assets/saldo/marca/logo-vertical-ec.svg?v=2', './assets/saldo/marca/logo-vertical-hc.svg?v=2', './assets/saldo/marca/logo-vertical-ed.svg?v=2', './assets/saldo/marca/logo-vertical-hd.svg?v=2',
+  './assets/saldo/marca/logo-vertical-ec.svg?v=3', './assets/saldo/marca/logo-vertical-hc.svg?v=3', './assets/saldo/marca/logo-vertical-ed.svg?v=3', './assets/saldo/marca/logo-vertical-hd.svg?v=3',
   './assets/saldo/marca/favicon.svg?v=1', './assets/saldo/marca/icon-192.png?v=1', './assets/saldo/marca/icon-512.png?v=1', './assets/saldo/marca/icon-maskable-512.png?v=1',
   './assets/saldo/fuentes/bodoni-moda.woff2?v=1', './assets/saldo/fuentes/dm-sans.woff2?v=1', './assets/saldo/fuentes/colon-noto-sans.woff2?v=1'
 ];

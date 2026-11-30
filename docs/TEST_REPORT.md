@@ -2,6 +2,8 @@
 
 ## Integración I02 — 2026-11-30
 
+- Segunda corrección visual en rama `implementacion/i02-marca-ajuste`: `npm test` 46/46, prueba focalizada del shell 3/3, `node --check` de SW y test y `git diff --check` sin errores. Las cuatro variantes tienen transformaciones consistentes y no contienen `<text>`. Shell `v39`: 33 entradas, 32 archivos, 518 187 bytes sin comprimir. Chromium en origen limpio `127.0.0.1:4193` mostró wordmark más grande y centrado, Aldo separado, navegación y control de privacidad visibles. No se repitió en v39 la prueba sin servidor ni se verificó instalación física.
+
 - Corrección en revisión solicitada por el usuario: logo y wordmark centrados, Aldo ~9 % mayor dentro del SVG, marca de la barra 120 → 150 px; Bodoni Moda Black 900 se mantiene. `npm test`: 46/46; prueba del shell: 3/3; `node --check sw.js` y `git diff --check`: exit 0. Chromium en origen limpio `127.0.0.1:4192` mostró la marca ampliada, navegación y control de privacidad visibles. Shell `v38`: 33 entradas, 32 archivos, 518 178 bytes sin comprimir, sin límite fijo. La prueba visual de esta corrección fue en tema claro; la prueba previa de tema oscuro y uso sin conexión corresponde a `v37`.
 
 - Entorno: Linux, Node.js v24.22.3; rama local `implementacion/i02-marca` desde checkpoint I01 `3ab7074`. `npm test`: **46/46**, exit 0. `node --test tests/sw-assets.test.js`: 3/3. `node --check` en `src/startup.js`, `src/dev-server.js`, `sw.js` y `tests/sw-assets.test.js`: exit 0; `git diff --check`: exit 0.

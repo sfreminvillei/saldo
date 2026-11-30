@@ -12,7 +12,7 @@
 | JSON validado y CSV seguro | 1B | Hecho | 4 pruebas y descarga/importación en navegador |
 | Archivo local vinculado | 1B | Implementado; permiso limitado | Selector y handle; ruta final no verificada |
 | PWA offline, temas y acento | 1B/4C | Hecho | Recarga/escritura sin servidor; shell v29 probado en localhost:4179 |
-| Marca vertical, fuentes e instalación del kit corregido | I02 | En revisión | Contornos Bodoni 900, iconos 192/512 y maskable, WOFF2 locales y fallback `₡`; shell v37 offline con fondo sintético conservado. Instalación física pendiente de revisión manual; ver `docs/implementacion/REPORTE-I02.md` |
+| Marca vertical, fuentes e instalación del kit corregido | I02 | En revisión | Contornos Bodoni 900, iconos 192/512 y maskable, WOFF2 locales y fallback `₡`; segunda corrección de proporción en rama `implementacion/i02-marca-ajuste`, shell v39. Offline v37 con fondo sintético conservado; instalación física y offline v39 pendientes de revisión manual; ver `docs/implementacion/REPORTE-I02.md` |
 | Cuentas, ingresos reales y ajustes firmados | 2A | Hecho | Dominio y navegador aislado; `tests/phase2a.test.js` |
 | Transferencias cuenta/fondo, misma moneda y operación atómica | 2A | Hecho | Dominio: conservación, edición, eliminación y límites de asignación |
 | Compras divididas, cargo único y devolución por línea | 2A | Hecho | Ejemplo Walmart, CSV y navegador aislado |
