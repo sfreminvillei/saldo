@@ -1,9 +1,9 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v30';
+const CACHE = 'saldo-shell-v35';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=14', './src/startup.js', './src/app.js?v=21',
-  './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=11', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=8', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
-  './src/data/repository.js?v=12', './src/data/migrations.js?v=11', './src/data/backup.js?v=12', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=13', './src/data/drive-auth.js?v=13',
+  './', './index.html', './styles/app.css?v=17', './src/startup.js', './src/app.js?v=25',
+  './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=12', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
+  './src/data/repository.js?v=13', './src/data/migrations.js?v=12', './src/data/backup.js?v=13', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=14', './src/data/drive-auth.js?v=14',
   './manifest.webmanifest', './icons/favicon.svg', './icons/icon-192.png', './icons/icon-512.png'
 ];
 const urls = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));

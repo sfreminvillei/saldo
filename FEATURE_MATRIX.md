@@ -29,13 +29,23 @@
 | Recurrencias: plantilla, pendiente, editar/saltar/confirmar | 4A | Hecho; edición/salto UI sin verificar | Dominio idempotente; navegador aislado confirmó un vencimiento y verificó saldo tras recarga |
 | Migración v4→v5 y copia recuperable | 4A | Hecho | Test de fixture; `before-v5` en IndexedDB |
 | Distribución de ingresos exacta y reversión vinculada | 4B | Hecho | `tests/phase4b.test.js`; navegador aislado 4176, recarga y reversión |
-| Borrado explícito de datos locales | 4B | Implementado; borrado final UI sin verificar | Diálogo y frase incorrecta en navegador; `tests/reset.test.js` con base simulada |
+| Borrado explícito de datos locales | 4B | Hecho | `tests/reset.test.js`; Firefox 161 en perfil aislado: BORRAR, estado vacío y recarga sin fondo sintético |
 | Migración v5→v6 y copia recuperable | 4B | Hecho | Test de fixture; `before-v6` en IndexedDB |
 | Importación CSV con mapeo, vista previa, duplicados y commit atómico | 4C | Hecho para ingresos/gastos simples | `tests/phase4c.test.js`; navegador aislado 4177 |
 | Búsqueda universal de cuentas, fondos, planes y movimientos | 4C | Hecho | Test de dominio; navegador aislado 4177 y recarga |
 | Lenguaje «Cantidad», explicación de cuentas/distribución y Planificación en navegación | 4C | Hecho | Inspección navegador 4177, escritorio y móvil 390 px |
-| Tutorial en app y manual de texto para PDF editorial | 5A | Planificado | Añadido al documento maestro; redactar al finalizar módulos |
+| Tutorial en app y manual de texto para PDF editorial | 5A | Implementado como base revisable | Navegador aislado 4183, seis pasos y 390 px; `docs/MANUAL_SALDO.md` |
 | Privacidad visual de cantidades | 4D | Hecho; solo pantalla y sesión actual | Navegador aislado 4180: ocultar, Más, recarga y móvil 390 px |
-| Plantillas, disponible diario, cifrado opcional | 4D+ | Pendiente | — |
+| Referencia diaria de límites con días restantes | 4D | Hecho | `tests/phase2b.test.js`; navegador aislado 4182, CRC 100 en 30 días → CRC 3,33/día |
+| Sugerencia editable 55/5/10/15/15 para distribuir ingresos | 4D | Hecho para cinco destinos de la misma moneda | Navegador aislado 4182: reparto CRC 100, recarga y fondos 55/5/10/15/15 |
+| Cifrado opcional de respaldos | 4D+ | Pendiente; no es requisito del uso local | — |
+| Preparación de repositorio para Codex Cloud | Transición | Documentada; entorno remoto aún no verificado | `docs/CODEX_CLOUD.md`, plan maestro versionado, `npm test` local |
 | Repositorio GitHub y sitio GitHub Pages | Publicación 0.9.0 | Hecho | `sfreminvillei/saldo`, `main`, Pages desde raíz; URL pública cargó SALDO |
-| Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Pendiente | — |
+| Pulido, accesibilidad, rendimiento y compatibilidad | 5 | Parcial | 10k movimientos sintéticos: 69 ms validación, 31 ms resúmenes; shell <500 KB; offline v34 en 4186; actualización v35 con datos previos en 4182; 320/390/768/1440 sin desbordamiento. Firefox 161: carga, fondo, borrado y apertura sin servidor en perfil aislado; otros flujos/móvil físico/WCAG pendientes |
+
+## Capacidades ausentes o dependientes de plataforma
+
+- No hay conexión bancaria, conversión automática de divisas, cálculo automático de intereses ni sincronización simultánea entre dispositivos. No se planifican como promesas de esta edición.
+- Biometría, widgets del sistema, tareas garantizadas en segundo plano y acceso libre al sistema de archivos no son capacidades portables de esta app web estática.
+- El cifrado de respaldos es opcional y no está implementado; privacidad visual no lo sustituye. La conexión Drive real requiere configuración y prueba con una cuenta autorizada.
+- `netlify.toml` prepara el hosting estático, pero no existe un despliegue Netlify verificado. GitHub Pages sirve la versión preliminar 0.9.0; los cambios locales posteriores no se han publicado.

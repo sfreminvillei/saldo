@@ -3,7 +3,15 @@ import assert from 'node:assert/strict';
 import { newState, mutate, validateState } from '../src/domain/ledger.js';
 import { boundary, periodSummary, needsPeriodAdvance } from '../src/domain/budgets.js';
 import { migrateState } from '../src/data/migrations.js';
-import { monthRange, reportSummary, linearProjection, distributionTenths } from '../src/domain/reports.js';
+import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from '../src/domain/reports.js';
+
+test('disponible diario cuenta hoy, respeta céntimos y no ofrece gasto cuando hay déficit', () => {
+  assert.deepEqual(dailyAvailable(10001, '2026-02-27', '2026-03-01'), { days: 2, minor: 5000 });
+  assert.deepEqual(dailyAvailable(10001, '2026-02-28', '2026-03-01'), { days: 1, minor: 10001 });
+  assert.deepEqual(dailyAvailable(-1, '2026-02-28', '2026-03-01'), { days: 1, minor: 0 });
+  assert.equal(dailyAvailable(100, '2026-03-01', '2026-03-01'), null);
+  assert.throws(() => dailyAvailable(Number.MAX_SAFE_INTEGER + 1, '2026-02-28', '2026-03-01'));
+});
 
 const id = () => crypto.randomUUID();
 const run = (state, command, throughDate = '2026-01-31') => mutate(state, { ...command, throughDate });

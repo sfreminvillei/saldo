@@ -40,7 +40,8 @@ export function validateState(state) {
     unique(state[key], key);
   }
   const entityIds = collections.flatMap(key => state[key].map(item => item.id));
-  if (new Set(entityIds).size !== entityIds.length) throw new TypeError('ID duplicado entre entidades');
+  const entityIdSet = new Set(entityIds);
+  if (entityIdSet.size !== entityIds.length) throw new TypeError('ID duplicado entre entidades');
   const accounts = new Map(state.accounts.map(item => [item.id, item]));
   const funds = new Map(state.funds.map(item => [item.id, item]));
   const categories = new Set(state.categories.map(item => item.id));
@@ -82,7 +83,7 @@ export function validateState(state) {
     if (transaction.lines.length < 1 || (transaction.type === 'refund' && transaction.lines.length !== 1)) throw new TypeError('Líneas de compra inválidas');
     const amounts = [];
     for (const line of transaction.lines) {
-      if (typeof line.id !== 'string' || !line.id || lineIds.has(line.id) || entityIds.includes(line.id)) throw new TypeError('Línea duplicada o inválida');
+      if (typeof line.id !== 'string' || !line.id || lineIds.has(line.id) || entityIdSet.has(line.id)) throw new TypeError('Línea duplicada o inválida');
       lineIds.add(line.id);
       if (line.concept != null && line.concept !== '') text(line.concept, 'Concepto de línea', 160);
       if (transaction.lines.length > 1 && !line.concept) throw new TypeError('Cada línea necesita concepto');
