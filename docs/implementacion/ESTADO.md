@@ -4,9 +4,9 @@
 - Estado: EN_REVISION
 - Última fase aprobada: I01 (30/11/2026, «Continua»)
 - Siguiente fase después de aprobar: I03
-- Rama / base / checkpoint: implementacion/i02-marca / 3ab7074 (I01 aprobado) / diff local reversible de I02, sin commit ni publicación
+- Rama / base / checkpoint: implementacion/i02-marca (también en origin para revisión) / 3ab7074 (I01 aprobado) / implementación I02 `dd3e55d`; `origin/main` permanece en `2a16a11`
 - Evidencias / tests / bloqueos: `REPORTE-I02.md` y `docs/TEST_REPORT.md` (30/11/2026); npm test 46/46, sintaxis y rutas correctas; Chromium 4190 offline con logo, tema y fondo sintético conservados. Sin bloqueo técnico. Instalación real e icono derivados pendientes de revisión manual.
-- Autorización de publicación: NO
+- Autorización de publicación en main/Pages: NO. Rama de revisión I02 subida por autorización del usuario; no equivale a aprobar I02.
 
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
 | Fase | Estado | Evidencia y checkpoint | Aprobación explícita |
