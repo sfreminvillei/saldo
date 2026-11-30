@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # SALDO
 
 Aplicación de presupuestos en HTML, CSS y JavaScript Vanilla. Versión preliminar 0.9.0: fases 0, 1A, 1B, 2A, 2B, 3 y módulos 4A/4B/4C y privacidad visual de 4D del documento maestro.

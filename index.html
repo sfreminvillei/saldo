@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f6f7f3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <title>SALDO — Tu dinero, con claridad</title>
+  <link rel="stylesheet" href="styles/app.css?v=14">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>SALDO<small>Tu dinero, con claridad</small></span></div>
+      <nav class="side-nav">
+        <a href="#inicio" data-nav="inicio"><span aria-hidden="true">◫</span> Inicio</a>
+        <a href="#fondos" data-nav="fondos"><span aria-hidden="true">▥</span> Presupuestos</a>
+        <a href="#planes" data-nav="planes"><span aria-hidden="true">◎</span> Planificación</a>
+        <a href="#movimientos" data-nav="movimientos"><span aria-hidden="true">↗</span> Movimientos</a>
+        <a href="#mas" data-nav="mas"><span aria-hidden="true">⋯</span> Más</a>
+      </nav>
+      <div class="side-footer">
+        <button type="button" class="privacy-toggle" data-action="toggle-privacy" aria-pressed="false">◌ Ocultar cantidades</button>
+        <div class="side-note"><span class="side-note-dot"></span> Guardado en este dispositivo</div>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section class="startup-help card" aria-labelledby="startup-title">
+        <p class="eyebrow">SALDO / APERTURA LOCAL</p>
+        <h1 id="startup-title">Abrí SALDO desde localhost</h1>
+        <p>Los módulos de la aplicación no se pueden iniciar abriendo <code>index.html</code> como archivo en Firefox.</p>
+        <p>En esta carpeta ejecutá <code>npm start</code> y luego abrí <a href="http://localhost:4173/">http://localhost:4173/</a>. En Linux también podés ejecutar <code>./iniciar-saldo.sh</code>.</p>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a href="#inicio" data-nav="inicio"><span aria-hidden="true">◫</span>Inicio</a>
+      <a href="#fondos" data-nav="fondos" aria-label="Presupuestos"><span aria-hidden="true">▥</span>Fondos</a>
+      <a href="#planes" data-nav="planes" aria-label="Planificación"><span aria-hidden="true">◎</span>Planes</a>
+      <a href="#movimientos" data-nav="movimientos"><span aria-hidden="true">↗</span>Movimientos</a>
+      <a href="#mas" data-nav="mas"><span aria-hidden="true">⋯</span>Más</a>
+    </nav>
+  </div>
+  <div id="save-status" role="status" aria-live="polite" class="save-status">Cargando…</div>
+  <input id="backup-input" type="file" accept=".json,application/json" hidden aria-label="Seleccionar respaldo JSON">
+  <input id="csv-input" type="file" accept=".csv,text/csv,text/plain" hidden aria-label="Seleccionar CSV de movimientos">
+  <dialog id="editor-dialog" aria-labelledby="dialog-title"><form id="editor-form" method="dialog" novalidate></form></dialog>
+  <script src="src/startup.js"></script>
+  <script type="module" src="src/app.js?v=21"></script>
+</body>
+</html>

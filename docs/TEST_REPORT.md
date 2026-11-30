@@ -1,0 +1,107 @@
+# Pruebas ejecutadas — fases 0, 1A y 1B
+
+Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Codex en `http://localhost:4173`. Datos sintéticos; sin finanzas personales.
+
+## Automatizadas
+
+- `npm test`: exit 0; archivo `tests/domain.test.js` pasó. El runner del entorno muestra el archivo como una prueba.
+- `node tests/domain.test.js`: exit 0; siete subpruebas pasaron: parseo/formato seguro, fechas, ejemplo maestro, devoluciones vinculadas, edición/eliminación, cero y monedas separadas, IDs y color inválidos.
+- `node --check src/app.js` y `node --check src/domain/ledger.js`: exit 0.
+
+## Navegador real
+
+- Creación de fondo CRC 100000 y recarga: el fondo y su monto permanecieron en IndexedDB.
+- Ejemplo del plan: gasto 30000, aporte 20000, devolución vinculada 5000 y retiro 10000: asignado 110000, bruto 30000, devolución 5000, neto 25000, disponible 85000, consumo 22.73 % en pantalla.
+- Gasto adicional 100000: déficit −15000 y 113.64 % en pantalla. Edición a 90000 recalculó el disponible a −5000. Eliminación confirmada devolvió el disponible a 85000.
+- Segundo fondo USD 25: inicio mostró CRC y USD separados. Categoría simple creada; búsqueda por «Compra» mostró el gasto correspondiente. El filtro de devoluciones mostró solo la devolución; combinado con el fondo USD mostró estado vacío.
+- Viewports CSS efectivos 320, 390, 768 y 1440 px: `document.documentElement.scrollWidth === innerWidth` en los cuatro; navegación inferior visible en 320/390 y sidebar en 768/1440. Inspección visual del inicio móvil y del estado vacío de escritorio.
+- Icono de fondo editado en navegador y SVG presente tras guardar.
+
+## Fase 1B — automatizadas
+
+- `npm test`: exit 0; 2 archivos y 0 fallos. `node tests/domain.test.js`: 7 subpruebas pasan. `node tests/backup.test.js`: 4 subpruebas pasan (JSON roundtrip, rechazo de archivo corrupto/versión desconocida/referencia rota, migración pura v1→v2, neutralización de fórmulas CSV).
+- `node --check src/app.js`, `node --check src/data/repository.js` y `node --check sw.js`: exit 0.
+- Recursos propios del shell, sin pruebas ni documentación: 106023 bytes sin comprimir, por debajo del presupuesto orientativo de 500 KB.
+
+## Fase 1B — navegador real
+
+- Base 1A existente actualizada a IndexedDB v2 conservando dos fondos y saldos. La primera apertura con una pestaña antigua bloqueó la actualización; al recargarla se liberó la conexión y la migración terminó.
+- Modo manual: categoría creada como borrador, recuperada en una nueva pestaña y confirmada con **Guardar ahora**. Otra pestaña mostró aviso de conflicto y ofreció exportar el borrador.
+- Descarga de JSON confirmado y CSV verificada por archivos creados (`3979` y `567` bytes). Importación del JSON con vista previa de 2 fondos, 2 movimientos y 2 eventos de asignación; reemplazo confirmado. **Deshacer último cambio** restauró la preferencia anterior.
+- Tema oscuro y acento azul inspeccionados visualmente. El selector de archivo local se abrió y la app mostró handle vinculado; no se comprobó de manera independiente la ruta final del archivo escogido. Al guardar sin permiso de escritura vigente, el estado secundario indicó permiso pendiente y el commit local siguió funcionando.
+- Offline: se detuvo el proceso del servidor (salida 130), se recargó la app desde el service worker, se cambió el acento a Terracota, y otra recarga sin servidor conservó la preferencia. Luego se reinició el servidor y respondió HTTP 200.
+- Versión final del service worker activada; la página cargó con CSP restrictiva y sin errores de consola en la comprobación final. `npm test` volvió a pasar tras el ajuste.
+
+## Pendiente o no verificado
+
+- No se verificó Firefox ni dispositivo móvil físico. Tampoco se midieron contraste WCAG, zoom 200 %, teclado completo o rendimiento con 10k movimientos; quedan para el pulido de fase 5.
+- No se forzó cuota llena ni abort de IndexedDB. Tampoco se verificó la escritura final de un archivo local elegido mediante selector, la instalación PWA, Firefox o dispositivo móvil físico.
+- JSON/CSV no están cifrados. Borrar datos del sitio aún puede eliminar el almacenamiento local; conservar un JSON externo.
+
+## Corrección de apertura en Firefox — 2026-11-29
+
+- La captura del usuario muestra `index.html` abierto mediante `file://` y la pantalla detenida en «Cargando…». Se agregó un mensaje de ayuda en el HTML que permanece visible cuando el módulo no arranca y un script clásico que cambia el estado a «Abrí SALDO desde localhost» en ese protocolo. Se agregó `iniciar-saldo.sh` para abrir el servidor local y Firefox.
+- `bash -n iniciar-saldo.sh`, `node --check src/startup.js`, `node --check sw.js` y `npm test`: exit 0. El servidor respondió HTTP 200 y el navegador integrado cargó SALDO desde `localhost` con datos existentes.
+- Falta comprobar la interfaz en Firefox real. El navegador de prueba automatizado bloqueó el acceso a `file://`, así que no se presenta esa comprobación como ejecutada.
+
+## Fase 2A — 2026-11-29
+
+- `npm test`: exit 0; 3 archivos, 15 subpruebas. `tests/phase2a.test.js` verifica saldos de cuentas separados de asignaciones, ingresos y ajustes, conservación de transferencias, edición/eliminación atómica, rechazo de monedas distintas/asignación negativa, ejemplo Walmart de cuatro líneas, cargo único a cuenta, devolución parcial por línea, CSV y JSON roundtrip. `tests/backup.test.js` cubre migración v1 y v2 a v3.
+- `node --check src/app.js`, `src/domain/ledger.js` y `src/data/repository.js`: exit 0. No se instalaron dependencias.
+- Repetición final: `npm test`, `node --check src/app.js` y `node --check sw.js`: exit 0. Recursos propios del shell medidos con `du -cb`: 136402 bytes sin comprimir.
+- Navegador integrado con origen aislado `127.0.0.1:4173`: creación de cuenta CRC 100000; ingreso 2500 elevó saldo a 102500; compra dividida en dos líneas de 100 y 50 mostró total 150 y un único cargo de 150; saldo 102350 después de guardar y recargar. Transferencia de 350 a segunda cuenta: origen 102000 y destino 350. Devolución de 20 vinculada a la línea de 50 elevó el saldo origen a 102020. Inspección visual del inicio de escritorio con cuenta visible.
+- En `localhost:4173`, la base anterior con dos fondos y movimientos abrió con el nuevo código y mostró los mismos importes tras migrar a esquema v3. Se versionaron las rutas de los módulos para evitar que la caché antigua combine código de v2 con datos v3.
+- El usuario confirmó que Firefox carga la aplicación mediante el acceso directo a `localhost`; no se ejecutó una prueba automatizada en Firefox. No se ha ejecutado aún una prueba offline de la caché v10 ni pruebas en móvil físico. La prueba de navegador 2A no recorrió transferencia entre fondos desde la interfaz; sus reglas se verificaron con pruebas de dominio.
+
+## Fase 2B — 2026-11-29
+
+- `npm test`: exit 0; pasan los 4 archivos (`domain`, `backup`, `phase2a`, `phase2b`). `node tests/phase2b.test.js`: 7 subpruebas pasan. Cubren ancla 31/año bisiesto/fin exclusivo, rollover y déficit, corrección histórica, cambio futuro de regla, filtros congelados, categorías anidadas sin ciclos, límites solapados, devolución por fecha efectiva, inicio futuro, migración pura v3→v4, reportes sin duplicación, distribución que suma 100 % y proyección sin datos suficientes.
+- `node --check` en `src/app.js`, `src/domain/budgets.js`, `src/domain/reports.js` y `sw.js`: exit 0.
+- Navegador integrado en origen aislado `127.0.0.1:4173` con datos sintéticos previos de 2A: se activó modo avanzado, se creó categoría «Comida test», se creó límite mensual CRC 500 filtrado por esa categoría y se comprobó su período/detalle. Tras recarga, el límite siguió visible. El editor de corrección histórica mostró vista previa de impacto; se canceló sin alterar la base.
+- Estadísticas en navegador: para noviembre sintético, bruto CRC 150, devolución CRC 20, neto CRC 130, distribución 100.0 % sin categoría y tendencia de seis meses. Proyección omitida por datos insuficientes, con motivo visible.
+- Responsive: en vista móvil de 390 y 320, la navegación inferior apareció y `document.documentElement.scrollWidth <= innerWidth`. Se corrigió la cuadrícula de estadísticas del detalle tras inspección visual.
+- Se reprodujo un error de arranque porque el service worker anterior servía `reports.js` en caché sin un export nuevo. Se versionaron todas las importaciones afectadas; la recarga posterior mostró estadísticas y datos persistidos. El mensaje de consola del intento fallido permaneció en el historial de logs, pero la carga posterior funcionó.
+- No se probó desconexión real con la caché v15, Firefox automatizado, móvil físico, escritura de archivo vinculado, cuota llena de IndexedDB, ni auditoría completa de accesibilidad. La migración v3→v4 se verificó con fixture, no con datos reales del usuario en esta fase.
+
+## Fase 3 — 2026-11-29
+
+- `npm test`: exit 0; 5 archivos pasan. `tests/phase3.test.js` usa **mocks**, no Google real: respaldo determinista, relaciones de snapshots, validación de client ID, lista paginada, carga resumable, descarga íntegra, huella alterada, HTTP 401/503, cancelación de popup, scope denegado, token en memoria y cierre de sesión.
+- `node --check` en `src/app.js`, `src/data/drive.js`, `src/data/drive-auth.js`, `src/data/repository.js` y `sw.js`: exit 0. Después del último ajuste de CSP/referrer y shell v18, `npm test` y `node --check` de app/SW volvieron a pasar (5 archivos). La recarga del navegador con shell v17 mostró las 2 versiones pendientes y no registró errores de consola; el ajuste final de referrer/shell v18 no se volvió a probar visualmente.
+- Navegador integrado con origen aislado `127.0.0.1:4174`, servido por HTTP local temporal: se abrió `Más` sin datos previos, se guardó un client ID sintético y se activó la cola. Al crear un fondo confirmado, la pantalla mostró **1 versión pendiente**. En modo manual se creó una categoría como borrador y la cuenta siguió en 1; al pulsar **Guardar ahora** pasó a **2 versiones pendientes**. Una recarga mantuvo ambas. Se inspeccionó visualmente la tarjeta en escritorio y a 390 px.
+- Este navegador no se conectó a Google; el client ID sintético no autoriza nada. No se verificaron subida, descarga, reconexión, divergencia ni restauración entre dispositivos con Drive real. Tampoco se simuló `navigator.onLine=false` en el navegador ni se probó Firefox real o móvil físico. La lógica de transporte y OAuth sí se verificó con mocks; la cola local se verificó en navegador real.
+- El usuario puede completar el gate externo con `docs/DRIVE_SETUP.md` y una cuenta de prueba propia. La app no contiene client secret ni token persistido. La opción local continúa funcionando sin activar Drive.
+
+## Fase 4A — 2026-11-29
+
+- `npm test`: 6 archivos pasan, incluidos 5 casos en `tests/phase4a.test.js`. Cubren meta vinculada sin doble asignación, aportes independientes y rechazo de saldo negativo, deuda parcial con efecto opcional en cuenta y exclusión del reporte de consumo, rechazo de sobrepago, recurrencia mensual anclada en 31, edición/salto/confirmación idempotente, historial confirmado inmutable, edición futura, JSON roundtrip, CSV de deuda y migración pura v4→v5.
+- `node --check` en `src/app.js`, `src/domain/plans.js`, `src/domain/ledger.js`, `src/data/backup.js` y `sw.js`: exit 0.
+- Navegador integrado en origen aislado `127.0.0.1:4175` con datos sintéticos: creó meta de CRC 50 000, añadió aporte de CRC 12 500 y comprobó 25 % antes y después de recargar. Creó deuda de CRC 30 000, registró pago parcial sin cuenta de CRC 10 000 y comprobó restante CRC 20 000. Creó fondo de CRC 10 000; el formulario recurrente rechazó un gasto sin cuenta ni fondo; luego creó gasto mensual de CRC 3 000 vinculado al fondo y mostró dos vencimientos pendientes sin afectar saldo.
+- El controlador del navegador de prueba se bloqueó al abrir el diálogo nativo de confirmación. Se reemplazó por un diálogo propio que muestra importe, destino y fecha efectiva. Con la versión nueva se confirmó otro vencimiento de CRC 3 000 y, después de recargar, el fondo mostró CRC 4 000 disponibles y CRC 6 000 de gasto total sobre CRC 10 000 asignados. La prueba no ejecutó edición/salto de vencimiento en UI, pago de deuda con cuenta en UI, migración real de datos del usuario ni uso offline de la nueva caché.
+- Diseño inspeccionado en escritorio y a 390 px. En móvil `document.documentElement.scrollWidth` fue 375 con viewport 390, sin desbordamiento horizontal. La navegación inferior y tarjetas permanecieron visibles. Se corrigió el desplazamiento al navegar entre rutas.
+- Verificación final: `npm test` (6 archivos) y `node --check` de app, planes, ledger, backup y SW: exit 0. Los 22 recursos del precache existen; tamaño conjunto 253 167 bytes sin comprimir. El servidor temporal `127.0.0.1:4175` se detuvo tras las pruebas.
+- Drive real sigue sin verificarse por falta de OAuth configurado. No se probó Firefox automatizado, móvil físico ni despliegue Netlify. El origen de prueba `4175` contiene datos sintéticos y no se debe considerar limpio para futuras pruebas.
+
+## Fase 4B — 2026-11-29
+
+- `npm test`: 8 archivos pasan. `tests/phase4b.test.js` cubre porcentajes exactos en puntos básicos, reparto de restos, rechazo de importes menores que el número de destinos, asignaciones a fondo/meta sin duplicar el ingreso real, persistencia en JSON, bloqueo de edición/eliminación vinculada, reversión, fallo por asignación negativa, rechazo de moneda/destino duplicado y migración pura v5→v6. `tests/reset.test.js` usa una base simulada para comprobar vaciado de los cinco stores y rechazo atómico ante revisión o conjunto obsoleto.
+- `node --check` en app, distribución, ledger, repositorio, service worker y test de borrado: exit 0. Los 21 recursos del precache existen; CSS `v12`, shell `v24`.
+- Navegador integrado en origen aislado `127.0.0.1:4176`: creó cuenta y fondo CRC con saldo inicial 0, registró ingreso sintético de ₡10 001 y lo distribuyó 100 % al fondo. La vista del fondo mostró ₡10 001; la distribución siguió activa tras recargar. Al revertir, el fondo volvió a ₡0. La cuenta mostró ₡10 001 antes del reparto; el dominio confirma que reparto y reversión no lo cambian.
+- El diálogo de borrado mostró claramente el alcance y exigió `BORRAR` exacto. Se intentó `borrar` y apareció el error sin cerrar el diálogo ni borrar datos. No se ejecutó el borrado irreversible desde la interfaz; la ruta de repositorio sí se probó con base simulada, no con IndexedDB real.
+- Inspección visual a 390 px: se detectó y corrigió un botón recortado dentro del diálogo. Repetición: ancho del formulario y `scrollWidth` iguales (337 px), página 375 px para viewport de 390; ambos botones completos. No se probó Firefox automatizado, móvil físico, Drive real ni uso offline de la caché v24.
+
+## Fase 4C — 2026-11-29
+
+- `npm test`: 9 archivos pasan. `tests/phase4c.test.js` cubre CSV con BOM, separador `;`, comillas escapadas, fecha local, importe con signo y coma decimal, detección de duplicados, lote único, rechazo de fila o moneda inválida sin mutar el estado y búsqueda de entidades/movimientos sin acentos. `node --check` en app, importador CSV, búsqueda, ledger y service worker: exit 0.
+- Navegador integrado con origen aislado `127.0.0.1:4177`: creó cuenta Banco CSV, comprobó Planificación en el sidebar y «Cantidad» en el formulario de gasto. Importó un CSV sintético de tres filas: vista previa indicó un posible duplicado y dos movimientos por importar; tras confirmar aparecieron gasto CRC 25,50 e ingreso CRC 100, una sola vez. Recargó y buscó «compra» en la búsqueda universal; encontró el gasto persistido.
+- En móvil de 390 px, la búsqueda no desbordó (`scrollWidth` 390). Las etiquetas iniciales de Presupuestos/Planificación se juntaban; se abreviaron a «Fondos» y «Planes» en la barra inferior manteniendo nombres accesibles completos. La nueva captura mostró cinco accesos separados. No se probó un móvil físico ni Firefox automatizado.
+- El CSV admite ingresos/gastos simples en una cuenta seleccionada; no reconstruye transferencias, devoluciones, compras divididas, metas o deudas. Para copia completa sigue siendo necesario JSON. La detección de duplicados es conservadora y permite incluir movimientos legítimos repetidos desmarcando la opción.
+- Se añadió fase 5A al documento maestro: tutorial breve en la app y manual completo en texto/Markdown como base para futuro PDF institucional. Se redactarán al cerrar las funciones pendientes, con ejemplos y límites verificados; no se generó un PDF en esta fase.
+- Prueba offline adicional: dos recargas iniciales sin servidor quedaron en «Cargando…» tras detenerlo sin confirmar que el service worker controlara la página. Se hizo una instalación limpia en `localhost:4179`, se esperó el estado `controlled`, se detuvo el servidor y la recarga abrió SALDO. Se creó un fondo sintético de CRC 12 sin conexión y otra recarga sin servidor conservó su saldo. Shell final `v29`; 23 recursos de precache presentes, 286 061 bytes sin comprimir. La instalación usa `cache: reload` para solicitar recursos frescos.
+
+## Fase 4D parcial y preparación de primera versión web — 2026-11-29
+
+- `npm test`: 9 archivos pasan; `node --check` de `src/app.js`, `sw.js` y `src/startup.js`: exit 0. Sin dependencias nuevas.
+- Navegador integrado en origen aislado `127.0.0.1:4180`: se creó un fondo sintético CRC 125,50; inicio mostró la cantidad, el botón del sidebar la cambió por `••••` en el total y la tarjeta, y Más mostró el control inverso y la explicación de sus límites. Tras recargar, el control volvió a «Ocultar cantidades»; los datos permanecieron. A 390 px, el botón de Más fue accesible y no hubo desbordamiento horizontal (`scrollWidth` 375 con viewport 390). Se inspeccionó visualmente escritorio y móvil.
+- La privacidad visual enmascara solo los importes presentados por `money()`. Los campos de edición pueden mostrar el valor; porcentajes y gráficos permanecen. No cifra datos ni exportaciones. No se comprobó Firefox automatizado ni teléfono físico.
+- Se preparó la raíz para GitHub Pages con `.nojekyll`, instrucciones de traslado JSON y versión `0.9.0`. No se ejecutó push ni se verificó una URL pública: el conector GitHub carece de creación de repositorios, `gh` no está instalado y la pestaña GitHub solicita inicio de sesión.
+- En un segundo origen aislado `127.0.0.1:4181/saldo/`, la app cargó desde una subruta como la de GitHub Pages; el manifiesto y el módulo principal resolvieron bajo `/saldo/`. Se esperó `data-sw-state="controlled"`, se detuvo el servidor y la recarga volvió a abrir SALDO desde caché. Este resultado prueba el empaquetado local, no la publicación pública.
