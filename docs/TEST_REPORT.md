@@ -177,3 +177,8 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test`: 49/49; sintaxis de `src/app.js` y `sw.js`, y `git diff --check`: correctos. Shell v44: 34 archivos, 535 559 bytes sin comprimir.
 - Chromium aislado 4199: Fecha y Cantidad con el mismo borde exterior a 320/390/768/1024/1440 px y alto de 47 px; sin desbordamiento ni errores JS. Barra superior en una fila a 701/768/844/1000/1024 px.
 - Fondo y gasto sintéticos ₡20 sin categoría: el gráfico mostró total ₡20 y fila «Sin categoría · ₡20 · 100,0 %». Ocultar cantidades desde Más ocultó los gráficos. En origen aislado 4200, SW v44 controló y permitió recargar y abrir el formulario sin conexión. Safari físico pendiente.
+
+### Segunda corrección I04B
+
+- `npm test`: 49/49; `node --check` de app y SW, `git diff --check`: correctos. Se añadió prueba de formato `CRC` manteniendo las otras comprobaciones monetarias.
+- Chromium 4201 a 390/701/844/1024/1440 px: navegación lateral, Aldo oficial y privacidad; sin desbordamiento ni errores JS. Fondo y gasto sintéticos CRC 12,50 sin categoría: total visible en el anillo y desglose; privacidad lateral ocultó los gráficos. Un gasto sin fondo ni cuenta fue rechazado por validación existente. Logo vertical al final de Más. SW v45 reabrió Inicio y Más sin conexión. Shell: 39 recursos, 540 081 bytes sin comprimir. Safari físico pendiente.

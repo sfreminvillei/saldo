@@ -49,7 +49,7 @@ export function formatMoney(minor, currency = 'CRC') {
   const absolute = BigInt(minor) < 0n ? -BigInt(minor) : BigInt(minor);
   const whole = absolute / factor;
   const fraction = absolute % factor;
-  const formatter = new Intl.NumberFormat('es-CR', { style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const formatter = new Intl.NumberFormat('es-CR', { style: 'currency', currency, currencyDisplay: 'code', minimumFractionDigits: 0, maximumFractionDigits: 0 });
   const parts = formatter.formatToParts(whole);
   const lastNumber = parts.findLastIndex(part => part.type === 'integer' || part.type === 'group');
   if (fraction !== 0n) {

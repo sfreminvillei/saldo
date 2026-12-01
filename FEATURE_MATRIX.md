@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+I04B sigue en revisión tras segunda corrección: navegación lateral horizontal, Aldo estático oficial, privacidad lateral, CRC/USD/EUR en importes y gráfico mensual con total y «Sin categoría»; 49/49 pruebas y SW v45 sin conexión. Safari físico pendiente.
+
 I04B continúa en revisión: gráfico mensual con desglose incluido «Sin categoría», privacidad en Más y selector Fecha contenido; 49/49 pruebas y SW v44 sin conexión. Safari físico pendiente. Ver `docs/implementacion/REPORTE-I04B.md`.
 
 | Requisito | Fase | Estado | Prueba/evidencia |

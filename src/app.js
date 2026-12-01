@@ -153,9 +153,9 @@ function renderHomeCharts(currency) {
     const [categoryId, amount] = categories[0];
     const share = Number(BigInt(amount) * 10000n / BigInt(report.grossMinor)) / 100;
     const circle = el('div', 'home-ring'); circle.style.setProperty('--share', `${share}%`);
-    circle.setAttribute('role', 'img'); circle.setAttribute('aria-label', `${categoryName(categoryId)}: ${share.toFixed(1)} % del gasto bruto de ${money(report.grossMinor, currency)}`);
-    circle.append(el('span', '', `${share.toFixed(1)} %`));
-    ring.append(circle, el('p', 'muted', `Total bruto: ${money(report.grossMinor, currency)}. Incluye gastos sin categoría; las devoluciones se reflejan en el reporte neto.`));
+    circle.setAttribute('role', 'img'); circle.setAttribute('aria-label', `Gasto bruto del mes: ${money(report.grossMinor, currency)}. ${categoryName(categoryId)}: ${share.toFixed(1)} %`);
+    circle.append(el('span', '', money(report.grossMinor, currency)));
+    ring.append(circle, el('p', 'muted', 'Distribución del gasto bruto. Incluye gastos sin categoría; las devoluciones se reflejan en el reporte neto.'));
     const breakdown = el('ul', 'home-category-breakdown');
     for (const [id, gross] of categories) {
       const percent = Number(BigInt(gross) * 1000n / BigInt(report.grossMinor)) / 10;
@@ -209,10 +209,12 @@ function renderHome() {
   }
   hero.append(el('p', 'hero-note', 'Asignaciones virtuales · no representa el saldo de cuentas bancarias'));
   main.append(hero);
-  renderHomeCharts(active[0].currency);
   main.append(el('div', 'section-heading', 'Tus fondos'));
   const grid = el('section', 'fund-grid'); active.forEach(fund => grid.append(summaryCard(fundSummary(state, fund.id)))); main.append(grid);
   }
+  const month = todayLocal().slice(0, 7);
+  const chartCurrencies = [...new Set([...active.map(item => item.currency), ...state.transactions.filter(item => item.type === 'expense' && item.date.startsWith(month)).map(item => item.currency)])];
+  for (const currency of chartCurrencies.length ? chartCurrencies : ['CRC']) renderHomeCharts(currency);
   const activeAccounts = state.accounts.filter(account => !account.archivedAt);
   if (activeAccounts.length) {
     const heading = el('div', 'section-heading'); heading.append(el('span', '', 'Tus cuentas'), button('Ver cuentas →', 'text-button', 'open-accounts')); main.append(heading);
@@ -715,6 +717,13 @@ function renderMore() {
   main.append(drive);
   const reset = el('section', 'card settings-card danger-zone'); reset.append(el('h2', '', 'Borrar datos de este dispositivo'), el('p', 'muted', 'Elimina los datos, borradores, configuraciones y copias pendientes guardadas en este navegador. No borra los JSON descargados, archivos vinculados ni copias ya subidas a Drive.')); reset.append(button('Borrar datos locales…', 'outline-button danger-button', 'open-reset')); main.append(reset);
   const info = el('section', 'card info-card'); info.append(el('h2', '', 'Tus datos'), el('p', '', 'El guardado local funciona sin conexión. Conservá un respaldo JSON si querés recuperar todos tus datos en otro navegador.')); main.append(info);
+  const brand = el('section', 'more-brand');
+  brand.setAttribute('role', 'img'); brand.setAttribute('aria-label', 'saldo.');
+  for (const theme of ['ec', 'hc', 'ed', 'hd']) {
+    const image = el('img', `brand-logo-${theme}`); image.src = `assets/saldo/marca/logo-vertical-${theme}.svg?v=3`;
+    image.alt = ''; image.width = 300; image.height = 290; brand.append(image);
+  }
+  main.append(brand);
 }
 
 function renderNotices() {
@@ -738,6 +747,9 @@ function renderNotices() {
 function render() {
   if (!state) return;
   updateTheme();
+  const privacyToggle = document.querySelector('.sidebar .privacy-toggle');
+  privacyToggle.textContent = privacyHidden ? '◉ Mostrar cantidades' : '◌ Ocultar cantidades';
+  privacyToggle.setAttribute('aria-pressed', String(privacyHidden));
   main.replaceChildren();
   renderNotices();
   const current = route();

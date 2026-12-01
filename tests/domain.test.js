@@ -22,6 +22,7 @@ test('parseo decimal local, formato, cero y rango seguro', () => {
   assert.equal(parseMoney('0'), 0);
   assert.equal(parseMoney('0,01'), 1);
   assert.match(formatMoney(10000, 'CRC'), /100/);
+  assert.match(formatMoney(10000, 'CRC'), /^CRC\s/);
   assert.equal(minorToInput(Number.MAX_SAFE_INTEGER), '90071992547409.91');
   assert.match(formatMoney(Number.MAX_SAFE_INTEGER), /409,91|409\.91|409 91/);
   assert.throws(() => parseMoney('-1'));
