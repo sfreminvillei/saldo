@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+I05 en revisión: 15 diseños × cuatro temas del kit corregido instalados; navegación, fondos, cuentas, movimientos, guía y respaldo mapeados. Filtros horizontales contenidos y crédito final. 50/50 pruebas; SW v48 offline. Dos diseños de categorías sin asignación automática; fallback `heart` existente. Ver `docs/implementacion/REPORTE-I05.md`.
+
 I04B sigue en revisión tras cuarta corrección: lateral fijo durante scroll, privacidad visual con ojo accesible también en Más móvil y marca/eslogan alineados a la derecha; 49/49 pruebas y SW v47 sin conexión. Safari físico pendiente.
 
 I04B sigue en revisión tras tercera corrección: anillo de gasto mensual frente a asignación en fondos de la misma moneda, desglose por categorías, botones horizontales contenidos y marca con eslogan en Más; 49/49 pruebas y SW v46 sin conexión. Safari físico pendiente.

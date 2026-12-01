@@ -397,3 +397,24 @@ main[data-route=mas]>.settings-card p{margin:0 0 8px}
 .more-brand p{text-align:center}
 @media(min-width:701px) and (max-width:1000px){.sidebar{width:190px}}
 @media(max-width:700px){.sidebar{display:none}.app-shell>main{grid-column:auto}}
+
+/* I05: iconos oficiales y controles estrechos. */
+.kit-icon{display:inline-grid;place-items:center;flex:none;width:24px;height:24px}
+.kit-icon img{display:none;width:100%;height:100%;object-fit:contain}
+.side-nav a .kit-icon{width:25px;height:25px}
+.bottom-nav a .kit-icon{width:24px;height:24px}
+.bottom-nav .register-link .kit-icon{width:34px;height:34px}
+.fund-dot .kit-icon{width:22px;height:22px}
+.entry-icon{position:relative}
+.entry-icon .kit-icon{width:29px;height:29px}
+.entry-sign{position:absolute;right:1px;bottom:0;font:700 12px/1 var(--saldo-sans);background:var(--saldo-paper);border-radius:50%;padding:2px}
+.kit-heading{display:flex;align-items:center;gap:9px}
+.account-symbol .kit-icon{width:26px;height:26px}
+.more-brand-lockup{width:210px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.more-brand-lockup p{width:100%;text-align:center}
+.more-brand-lockup .more-credit{font-weight:700;font-size:12px;margin-top:6px}
+.filters,.filters input,.filters select{min-width:0;max-width:100%;box-sizing:border-box}
+main[data-route=mas] .settings-card button,main[data-route=mas] .settings-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+main[data-route=mas] .settings-actions{min-width:0;flex-wrap:wrap}
+@media(min-width:701px) and (max-width:1100px){main[data-route=movimientos] .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}main[data-route=movimientos] .filters input{grid-column:1/-1;width:100%}main[data-route=movimientos] .filters select{width:100%;min-width:0;max-width:100%}main[data-route=mas] .settings-card,main[data-route=mas] .info-card{min-width:0}main[data-route=mas] .drive-item{flex-wrap:wrap}}
+@media(min-width:701px) and (max-width:800px){main[data-route=movimientos] .filters{grid-template-columns:minmax(0,1fr)}}

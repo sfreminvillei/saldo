@@ -56,3 +56,12 @@ test('los recursos propios del shell existen y tienen contenido', () => {
   }, 0);
   assert.ok(bytes > 0, 'El shell debe contener recursos');
 });
+
+test('los 15 iconos del kit tienen las cuatro variantes oficiales en el shell', () => {
+  const names = ['alimentacion', 'ahorro', 'brujula', 'fondos', 'gasto', 'hogar', 'ingreso', 'inicio', 'mas', 'movimientos', 'planes', 'registrar', 'respaldo', 'transporte', 'viajes'];
+  for (const theme of ['ec', 'hc', 'ed', 'hd']) for (const name of names) {
+    const path = `./assets/saldo/iconos/${theme}/${name}.svg?v=1`;
+    assert.ok(assets.includes(path), `${path} debe estar disponible sin conexión`);
+    assert.match(readFileSync(resolve(root, path.slice(2).split('?')[0]), 'utf8'), /<svg\b/, `${path} debe ser SVG`);
+  }
+});

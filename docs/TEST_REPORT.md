@@ -191,3 +191,8 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 ### Cuarta corrección I04B
 
 - `npm test`: 49/49; sintaxis JS y `git diff --check`: correctos. Chromium 4204 a 390/844/1440 px: barra lateral fija tras scroll, contenido en segunda columna, ojo accesible en barra y tarjeta móvil con cambio de estado, marca y eslogan a la derecha; sin desbordamiento. Capturas inspeccionadas. SW v47 reabrió Más sin conexión. Shell: 35 recursos/541 674 bytes. Safari físico pendiente.
+
+## I05 — Iconografía y ajustes horizontales (01/12/2026)
+
+- `npm test`: 50/50; `node --check src/app.js`, `node --check sw.js`, `git diff --check`: correctos. Los 60 SVG del kit coinciden byte a byte con la referencia; test nuevo exige los 15 diseños en cuatro temas dentro del shell.
+- Chromium aislado 4205 a 390/701/768/844/1024/1440 px: selectores de Movimientos y botones de Más sin desbordamiento. Las cuatro variantes de iconos cargaron; capturas de Movimientos/Más a 844 px inspeccionadas. Crédito visible. SW v48 reabrió Más sin conexión. Shell: 95 recursos/570 030 bytes sin comprimir. Revisión física pendiente.

@@ -1,11 +1,23 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v47';
+const CACHE = 'saldo-shell-v48';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=23', './styles/brand.css?v=4', './styles/theme.css?v=3', './src/startup.js?v=1', './src/app.js?v=32',
+  './', './index.html', './styles/app.css?v=24', './styles/brand.css?v=4', './styles/theme.css?v=4', './src/startup.js?v=1', './src/app.js?v=33',
   './src/ui/appearance.js?v=1', './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=13', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
   './src/data/repository.js?v=14', './src/data/migrations.js?v=13', './src/data/backup.js?v=14', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=15', './src/data/drive-auth.js?v=15',
   './manifest.webmanifest?v=1',
   './assets/saldo/marca/logo-vertical-ec.svg?v=3', './assets/saldo/marca/logo-vertical-hc.svg?v=3', './assets/saldo/marca/logo-vertical-ed.svg?v=3', './assets/saldo/marca/logo-vertical-hd.svg?v=3',
+  './assets/saldo/iconos/ec/alimentacion.svg?v=1', './assets/saldo/iconos/ec/ahorro.svg?v=1', './assets/saldo/iconos/ec/brujula.svg?v=1', './assets/saldo/iconos/ec/fondos.svg?v=1', './assets/saldo/iconos/ec/gasto.svg?v=1',
+  './assets/saldo/iconos/ec/hogar.svg?v=1', './assets/saldo/iconos/ec/ingreso.svg?v=1', './assets/saldo/iconos/ec/inicio.svg?v=1', './assets/saldo/iconos/ec/mas.svg?v=1', './assets/saldo/iconos/ec/movimientos.svg?v=1',
+  './assets/saldo/iconos/ec/planes.svg?v=1', './assets/saldo/iconos/ec/registrar.svg?v=1', './assets/saldo/iconos/ec/respaldo.svg?v=1', './assets/saldo/iconos/ec/transporte.svg?v=1', './assets/saldo/iconos/ec/viajes.svg?v=1',
+  './assets/saldo/iconos/hc/alimentacion.svg?v=1', './assets/saldo/iconos/hc/ahorro.svg?v=1', './assets/saldo/iconos/hc/brujula.svg?v=1', './assets/saldo/iconos/hc/fondos.svg?v=1', './assets/saldo/iconos/hc/gasto.svg?v=1',
+  './assets/saldo/iconos/hc/hogar.svg?v=1', './assets/saldo/iconos/hc/ingreso.svg?v=1', './assets/saldo/iconos/hc/inicio.svg?v=1', './assets/saldo/iconos/hc/mas.svg?v=1', './assets/saldo/iconos/hc/movimientos.svg?v=1',
+  './assets/saldo/iconos/hc/planes.svg?v=1', './assets/saldo/iconos/hc/registrar.svg?v=1', './assets/saldo/iconos/hc/respaldo.svg?v=1', './assets/saldo/iconos/hc/transporte.svg?v=1', './assets/saldo/iconos/hc/viajes.svg?v=1',
+  './assets/saldo/iconos/ed/alimentacion.svg?v=1', './assets/saldo/iconos/ed/ahorro.svg?v=1', './assets/saldo/iconos/ed/brujula.svg?v=1', './assets/saldo/iconos/ed/fondos.svg?v=1', './assets/saldo/iconos/ed/gasto.svg?v=1',
+  './assets/saldo/iconos/ed/hogar.svg?v=1', './assets/saldo/iconos/ed/ingreso.svg?v=1', './assets/saldo/iconos/ed/inicio.svg?v=1', './assets/saldo/iconos/ed/mas.svg?v=1', './assets/saldo/iconos/ed/movimientos.svg?v=1',
+  './assets/saldo/iconos/ed/planes.svg?v=1', './assets/saldo/iconos/ed/registrar.svg?v=1', './assets/saldo/iconos/ed/respaldo.svg?v=1', './assets/saldo/iconos/ed/transporte.svg?v=1', './assets/saldo/iconos/ed/viajes.svg?v=1',
+  './assets/saldo/iconos/hd/alimentacion.svg?v=1', './assets/saldo/iconos/hd/ahorro.svg?v=1', './assets/saldo/iconos/hd/brujula.svg?v=1', './assets/saldo/iconos/hd/fondos.svg?v=1', './assets/saldo/iconos/hd/gasto.svg?v=1',
+  './assets/saldo/iconos/hd/hogar.svg?v=1', './assets/saldo/iconos/hd/ingreso.svg?v=1', './assets/saldo/iconos/hd/inicio.svg?v=1', './assets/saldo/iconos/hd/mas.svg?v=1', './assets/saldo/iconos/hd/movimientos.svg?v=1',
+  './assets/saldo/iconos/hd/planes.svg?v=1', './assets/saldo/iconos/hd/registrar.svg?v=1', './assets/saldo/iconos/hd/respaldo.svg?v=1', './assets/saldo/iconos/hd/transporte.svg?v=1', './assets/saldo/iconos/hd/viajes.svg?v=1',
   './assets/saldo/marca/favicon.svg?v=1', './assets/saldo/marca/icon-192.png?v=1', './assets/saldo/marca/icon-512.png?v=1', './assets/saldo/marca/icon-maskable-512.png?v=1',
   './assets/saldo/fuentes/bodoni-moda.woff2?v=1', './assets/saldo/fuentes/dm-sans.woff2?v=1', './assets/saldo/fuentes/colon-noto-sans.woff2?v=1'
 ];

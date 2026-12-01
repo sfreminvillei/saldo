@@ -63,6 +63,20 @@ const button = (label, className, action, id) => {
   return node;
 };
 const option = (value, label) => { const node = el('option', '', label); node.value = value; return node; };
+function kitIcon(name) {
+  const wrap = el('span', 'kit-icon'); wrap.setAttribute('aria-hidden', 'true');
+  for (const theme of ['ec', 'hc', 'ed', 'hd']) {
+    const image = el('img', `kit-${theme}`); image.src = `assets/saldo/iconos/${theme}/${name}.svg?v=1`;
+    image.alt = ''; image.width = 100; image.height = 100; wrap.append(image);
+  }
+  return wrap;
+}
+function mountNavIcons() {
+  for (const link of document.querySelectorAll('[data-nav]')) {
+    const name = link.dataset.nav === 'planes' ? 'planes' : link.dataset.nav === 'mas' ? 'mas' : link.dataset.nav;
+    link.querySelector('span')?.replaceWith(kitIcon(name));
+  }
+}
 const money = (amount, currency) => privacyHidden ? '••••' : formatMoney(amount, currency);
 const amountElement = (tag, className, amount, currency) => {
   const node = el(tag, className);
@@ -95,6 +109,7 @@ const iconPaths = {
   heart: '<path d="M12 20s-8-5.1-8-10a4.2 4.2 0 0 1 8-1.7A4.2 4.2 0 0 1 20 10c0 4.9-8 10-8 10Z"/>'
 };
 function fundIcon(name) {
+  if (name === 'wallet' || name === 'home' || name === 'travel') return kitIcon({ wallet: 'fondos', home: 'hogar', travel: 'viajes' }[name]);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.8'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = iconPaths[name] || iconPaths.wallet;
@@ -423,7 +438,7 @@ function renderLimit(id) {
 function accountCard(summary) {
   const { account } = summary;
   const card = el('article', 'fund-card card');
-  const top = el('div', 'fund-card-top'); top.append(el('span', 'account-symbol', '◈'), el('span', 'fund-name', account.name), el('span', 'currency-tag', account.currency));
+  const top = el('div', 'fund-card-top'); const symbol = el('span', 'account-symbol'); symbol.append(kitIcon(account.type === 'savings' ? 'ahorro' : 'fondos')); top.append(symbol, el('span', 'fund-name', account.name), el('span', 'currency-tag', account.currency));
   card.append(top, amountElement('p', 'fund-amount', summary.balanceMinor, account.currency), el('p', 'muted', summary.balanceMinor < 0 ? 'Saldo negativo' : accountTypeLabel[account.type]));
   card.append(button('Ver movimientos', 'text-button strong', 'open-account', account.id));
   if (account.archivedAt) card.append(el('p', 'muted', 'Archivada'));
@@ -492,7 +507,8 @@ function entryRow(item) {
   const category = state.categories.find(entry => entry.id === item.categoryId);
   const row = el('article', 'entry-row');
   const outgoing = ['expense', 'withdrawal', 'transferOut'].includes(item.kind) || item.outgoing || (item.kind === 'adjustment' && item.amountMinor < 0);
-  const icon = el('span', `entry-icon ${item.kind}`, item.kind.startsWith('transfer') ? '↔' : outgoing ? '↗' : '+');
+  const iconName = { expense: 'gasto', refund: 'gasto', income: 'ingreso', topUp: 'fondos', withdrawal: 'fondos', transfer: 'movimientos', transferOut: 'movimientos', transferIn: 'movimientos', debtPayment: 'planes' }[item.kind] || 'movimientos';
+  const icon = el('span', `entry-icon ${item.kind}`); icon.append(kitIcon(iconName), el('span', 'entry-sign', item.kind.startsWith('transfer') ? '↔' : outgoing ? '−' : '+'));
   const middle = el('div', 'entry-main');
   let place = [fund?.name, account?.name, category?.name].filter(Boolean).join(' · ');
   if (item.kind.startsWith('transfer')) {
@@ -641,7 +657,7 @@ function renderGuide() {
 
 function renderMore() {
   main.append(pageHeader('Más', 'Personalizá la experiencia y cuidá tus datos.'));
-  const guide = el('section', 'card settings-card'); guide.append(el('h2', '', 'Primeros pasos'), el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
+  const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
   const privacy = el('section', 'card settings-card');
   privacy.append(el('h2', '', 'Privacidad visual'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'));
   privacy.classList.add('privacy-card');
@@ -678,7 +694,7 @@ function renderMore() {
   appearance.append(field('Apariencia', theme), el('p', 'muted', 'Al elegir una apariencia verás sus colores de inmediato. Aplicar guarda la elección en este navegador.'), button('Aplicar apariencia', 'outline-button', 'apply-theme'));
   if (['light', 'dark', 'system'].includes(state.preferences.theme)) appearance.append(el('p', 'muted', 'La preferencia anterior y su acento permanecen en tus datos hasta que elijas guardar una apariencia oficial.'));
   main.append(appearance);
-  const backup = el('section', 'card settings-card backup-card'); backup.append(el('h2', '', 'Respaldo y recuperación'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'));
+  const backup = el('section', 'card settings-card backup-card'); const backupTitle = el('h2', 'kit-heading'); backupTitle.append(kitIcon('respaldo'), 'Respaldo y recuperación'); backup.append(backupTitle, el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'));
   const actions = el('div', 'settings-actions');
   actions.append(button('Descargar JSON', 'outline-button', 'export-json'), button('Descargar CSV', 'outline-button', 'export-csv'), button('Guardar en archivo', 'outline-button', 'save-file'), button('Importar JSON', 'outline-button', 'import-json'), button('Importar CSV', 'outline-button', 'import-csv'), button('Restaurar copia previa', 'text-button', 'restore-before-import'));
   if (migrationRecovery) actions.append(button(migrationRecovery === 'before-v6' ? 'Revisar copia anterior a 4B' : migrationRecovery === 'before-v5' ? 'Revisar copia anterior a 4A' : 'Revisar copia anterior a 2B', 'text-button', 'restore-migration'));
@@ -733,7 +749,9 @@ function renderMore() {
     const image = el('img', `brand-logo-${theme}`); image.src = `assets/saldo/marca/logo-vertical-${theme}.svg?v=3`;
     image.alt = ''; image.width = 300; image.height = 290; artwork.append(image);
   }
-  brand.append(artwork, el('p', '', 'Tu dinero, con claridad.'));
+  const lockup = el('div', 'more-brand-lockup');
+  lockup.append(artwork, el('p', '', 'Tu dinero, con claridad.'), el('p', 'more-credit', 'Created by Ramiro Cruz Arcia'));
+  brand.append(lockup);
   main.append(brand);
 }
 
@@ -1694,6 +1712,7 @@ async function registerServiceWorker() {
 }
 
 try {
+  mountNavIcons();
   db = await openDatabase(() => { conflict = true; setStatus('La base de datos cambió en otra pestaña; recargá', 'error'); render(); });
   const workspace = await loadWorkspace(db);
   committed = workspace.committed; draft = workspace.draft; mode = workspace.mode;

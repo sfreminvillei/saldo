@@ -1,0 +1,8 @@
+# I05 — Iconografía y últimos ajustes horizontales (01/12/2026)
+
+- I04B aprobada por el usuario al indicar «excelente, mucho mejor» y autorizar integrar los retoques pendientes con la siguiente faceta. I05 queda **EN_REVISION**; I06 no inicia sin aprobación.
+- Se copiaron los 15 diseños prioritarios y sus cuatro variantes del kit corregido: 60 SVG idénticos a la referencia. Navegación superior/lateral e inferior, fondos comunes, cuentas, movimientos, guía y respaldo usan los iconos aplicables. Los tipos de movimiento conservan signo y rótulo. No cambiaron IDs, categorías ni cálculos.
+- Inventario de huecos: `alimentacion` y `transporte` están instalados, pero no se asignan por nombre a categorías personalizadas. El icono existente `heart` permanece como fallback de un fondo sin equivalente explícito; ajustes/devoluciones/transferencias usan icono de contexto más signo y texto. No se creó una biblioteca nueva.
+- Correcciones trasladadas por el usuario: filtros de Movimientos contenidos en horizontal; acciones de tarjetas Más ajustadas a su ancho; bloque de marca final con crédito **Created by Ramiro Cruz Arcia**.
+- `npm test`: 50/50 (nueva prueba de 15×4 recursos), sintaxis/diff correctos. Chromium 390/701/768/844/1024/1440 px: filtros y botones sin desbordamiento. Las cuatro apariencias mostraron una sola variante por icono. Capturas de Movimientos y Más a 844 px inspeccionadas. SW v48 reabrió Más sin conexión y precarga 95 recursos, 570 030 bytes sin comprimir; no existe límite fijo.
+- Revisión manual: Android e iPhone horizontales en Movimientos/Más; navegación y signos en movimientos; cuatro apariencias; crédito al pie; apertura sin conexión. Safari físico, teclado y zoom 200 % continúan pendientes de revisión.
