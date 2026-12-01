@@ -380,3 +380,20 @@ main[data-route=mas]>.settings-card p{margin:0 0 8px}
 .home-ring-total small{font:700 12px/1.15 var(--saldo-sans)}
 .home-ring-total strong{font:700 clamp(12px,1.7vw,18px)/1.15 var(--saldo-sans);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 @media(min-width:701px) and (max-width:1100px){.register-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.register-card:last-child{grid-column:1/-1}.register-card button{white-space:nowrap}.home-trend-values{grid-template-columns:1fr}.category-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:4px 8px;padding:10px 0}.category-item span:nth-child(2){grid-column:2/-1}.category-item button:first-of-type{grid-column:3}.category-item button:last-of-type{grid-column:4}}
+
+/* Corrección I04B: navegación anclada y privacidad compacta. */
+.sidebar{position:fixed;inset:0 auto 0 0;width:220px;height:100dvh;overflow-y:auto}
+.app-shell>main{grid-column:2;min-width:0}
+.side-footer{display:flex;justify-content:flex-end}
+.privacy-toggle{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;text-align:center}
+.privacy-eye{position:relative;display:block;width:23px;height:15px;border:2px solid currentColor;border-radius:50% / 65%}
+.privacy-eye::before{content:"";position:absolute;left:7px;top:3px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.privacy-toggle[aria-pressed="true"] .privacy-eye::after{content:"";position:absolute;left:-5px;top:5px;width:29px;height:3px;border:1px solid var(--saldo-paper);background:currentColor;transform:rotate(-35deg)}
+.privacy-card{position:relative}
+.privacy-card h2{padding-right:56px}
+.privacy-card .privacy-toggle{position:absolute;top:22px;right:22px}
+.more-brand{align-items:flex-end;padding-right:4px}
+.more-brand-art,.more-brand p{width:100px}
+.more-brand p{text-align:center}
+@media(min-width:701px) and (max-width:1000px){.sidebar{width:190px}}
+@media(max-width:700px){.sidebar{display:none}.app-shell>main{grid-column:auto}}

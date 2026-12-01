@@ -39,3 +39,10 @@
 - Se quitó Aldo de la barra lateral. La marca vertical al final de Más se alineó a la izquierda y recibió «Tu dinero, con claridad.»; se conservan los archivos oficiales para fases posteriores. El código de moneda y el importe del anillo ocupan líneas separadas para evitar cortes de dígitos.
 - En la anchura horizontal del iPhone, Registrar usa dos columnas con la tercera tarjeta a lo ancho, la lista de gasto diario usa una columna y las acciones de categorías pasan a otra fila cuando la tarjeta es estrecha.
 - `npm test`: 49/49; sintaxis/diff correctos. Chromium aislado 4202/4203: 390/701/844/1024/1440 px sin desbordamiento; botones de Registrar sin corte, categoría «Comida» con Editar/Archivar dentro de la tarjeta, anillo 10 % para CRC 3.000/30.000, marca en Más y sin marca lateral. SW v46 reabrió Inicio y Más sin conexión. Shell: 35 recursos, 539 787 bytes. Safari físico, teclado, zoom y revisión visual completa siguen pendientes. I04B continúa **EN_REVISION**.
+
+## Cuarta corrección solicitada (01/12/2026)
+
+- La barra lateral se fijó al viewport para que el scroll del contenido no la desplace. La columna de contenido conserva su espacio en la cuadrícula; en móvil se mantiene la navegación inferior.
+- Privacidad usa un ojo compacto de 44 px, abierto al mostrar y tachado al ocultar, con `aria-label`, `aria-pressed` y foco. En vertical aparece dentro de la tarjeta «Privacidad visual» de Más; no se añadió un control flotante sobre el contenido.
+- La marca vertical al final de Más está alineada a la derecha; el eslogan queda centrado bajo el ancho de la marca.
+- `npm test`: 49/49; sintaxis y diff correctos. Chromium aislado 4204 a 390/844/1440 px: barra fija tras desplazar hasta el final, contenido en su columna, ojo alterna estado, móvil sin desbordamiento, marca/eslogan alineados; capturas inspeccionadas. SW v47 abrió Más sin conexión. Shell: 35 recursos, 541 674 bytes sin comprimir. Safari físico, teclado, zoom y revisión de cuatro temas siguen pendientes. I04B continúa **EN_REVISION**.

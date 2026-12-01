@@ -187,3 +187,7 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 
 - `npm test`: 49/49; sintaxis JS y `git diff --check`: correctos. Chromium 4202/4203 a 390/701/844/1024/1440 px sin desbordamiento; botones de Registrar sin corte y acciones de categoría contenidas a 844 px.
 - Fondo CRC 30.000 y gasto CRC 3.000 sin categoría: anillo 10 % de la asignación, desglose de categoría 100 %, cifra central en dos líneas. Marca con eslogan a la izquierda al final de Más, sin símbolo lateral. SW v46 permitió recarga offline de Inicio y Más. Shell: 35 recursos/539 787 bytes sin comprimir. Safari físico pendiente.
+
+### Cuarta corrección I04B
+
+- `npm test`: 49/49; sintaxis JS y `git diff --check`: correctos. Chromium 4204 a 390/844/1440 px: barra lateral fija tras scroll, contenido en segunda columna, ojo accesible en barra y tarjeta móvil con cambio de estado, marca y eslogan a la derecha; sin desbordamiento. Capturas inspeccionadas. SW v47 reabrió Más sin conexión. Shell: 35 recursos/541 674 bytes. Safari físico pendiente.

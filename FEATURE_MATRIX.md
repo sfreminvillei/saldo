@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+I04B sigue en revisión tras cuarta corrección: lateral fijo durante scroll, privacidad visual con ojo accesible también en Más móvil y marca/eslogan alineados a la derecha; 49/49 pruebas y SW v47 sin conexión. Safari físico pendiente.
+
 I04B sigue en revisión tras tercera corrección: anillo de gasto mensual frente a asignación en fondos de la misma moneda, desglose por categorías, botones horizontales contenidos y marca con eslogan en Más; 49/49 pruebas y SW v46 sin conexión. Safari físico pendiente.
 
 I04B sigue en revisión tras segunda corrección: navegación lateral horizontal, Aldo estático oficial, privacidad lateral, CRC/USD/EUR en importes y gráfico mensual con total y «Sin categoría»; 49/49 pruebas y SW v45 sin conexión. Safari físico pendiente.

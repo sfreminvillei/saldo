@@ -644,7 +644,14 @@ function renderMore() {
   const guide = el('section', 'card settings-card'); guide.append(el('h2', '', 'Primeros pasos'), el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
   const privacy = el('section', 'card settings-card');
   privacy.append(el('h2', '', 'Privacidad visual'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'));
-  privacy.append(button(privacyHidden ? 'Mostrar cantidades' : 'Ocultar cantidades', 'outline-button', 'toggle-privacy'));
+  privacy.classList.add('privacy-card');
+  const privacyAction = button('', 'privacy-toggle', 'toggle-privacy');
+  privacyAction.setAttribute('aria-label', privacyHidden ? 'Mostrar cantidades' : 'Ocultar cantidades');
+  privacyAction.setAttribute('title', privacyAction.getAttribute('aria-label'));
+  privacyAction.setAttribute('aria-pressed', String(privacyHidden));
+  privacyAction.append(el('span', 'privacy-eye'));
+  privacyAction.querySelector('.privacy-eye').setAttribute('aria-hidden', 'true');
+  privacy.append(privacyAction);
   main.append(privacy);
   const view = el('section', 'card settings-card'); view.append(el('h2', '', 'Modo de uso'), el('p', 'muted', state.preferences.viewMode === 'advanced' ? 'Modo avanzado: límites recurrentes, estadísticas y categorías anidadas.' : 'Modo simple: fondos y movimientos claros. Podés activar las herramientas avanzadas cuando las necesités.'));
   view.append(button(state.preferences.viewMode === 'advanced' ? 'Usar modo simple' : 'Activar modo avanzado', 'outline-button', 'toggle-view'));
@@ -752,7 +759,9 @@ function render() {
   if (!state) return;
   updateTheme();
   const privacyToggle = document.querySelector('.sidebar .privacy-toggle');
-  privacyToggle.textContent = privacyHidden ? '◉ Mostrar cantidades' : '◌ Ocultar cantidades';
+  const privacyLabel = privacyHidden ? 'Mostrar cantidades' : 'Ocultar cantidades';
+  privacyToggle.setAttribute('aria-label', privacyLabel);
+  privacyToggle.setAttribute('title', privacyLabel);
   privacyToggle.setAttribute('aria-pressed', String(privacyHidden));
   main.replaceChildren();
   renderNotices();
