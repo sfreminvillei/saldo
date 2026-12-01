@@ -156,3 +156,10 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 
 - Tras subir I03 a `sfreminvillei/Sanident:saldo/i03-preview`, se repitió `npm test`: 49/49. La rama original `Sanident/main` permaneció en `9a171fd` y `saldo/main` en `2a16a11`.
 - La ejecución de Actions `46692074949` en `deploy/sanident-pages` llegó a `actions/configure-pages@v5` y falló al intentar crear el sitio: `Resource not accessible by integration`. No se verificó URL pública de Pages. Pendiente habilitar Pages con permisos de administración y comprobar el despliegue.
+
+## I04A — navegación e Inicio (01/12/2026)
+
+- El usuario renombró Sanident a `sfreminvillei/saldo-preview`, configuró publicación por rama y revisó las cuatro apariencias de I03. Aprobó seguir; señaló que el signo de colones aún no le convence. El acceso de este entorno a `github.io` falló con `ERR_TUNNEL_CONNECTION_FAILED`; no se afirma verificación remota propia.
+- `npm test`: 49/49; `node --check src/app.js`, `node --check sw.js` y `git diff --check`: correctos. Benchmark existente 10k: validación 61 ms, resúmenes 26 ms.
+- Chromium aislado en `127.0.0.1:4195`: a 320/390/768/1440 px, Inicio y Planificación sin desbordamiento ni errores JS; Registrar abrió el diálogo de gasto y Más abrió Planificación. Capturas de 390 y 1440 px inspeccionadas. En el mismo origen, fondo sintético ₡100 y gasto ₡25 dieron ₡75 en Inicio; anillo ₡25 brutos y serie de siete días; recarga conservó ₡75; privacidad ocultó los gráficos.
+- Origen aislado `127.0.0.1:4196`: tras control del SW v42, `#registrar` reabrió sin servidor. Shell: 34 archivos, 531 833 bytes sin comprimir. Pendientes teléfono físico, teclado, zoom 200 % y revisión de la demo pública.

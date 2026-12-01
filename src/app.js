@@ -137,6 +137,49 @@ function summaryCard(summary) {
   return card;
 }
 
+function renderHomeCharts(currency) {
+  const charts = el('section', 'home-charts');
+  if (privacyHidden) {
+    const hidden = el('article', 'card home-chart-card');
+    hidden.append(el('h2', '', 'Gráficos ocultos'), el('p', 'muted', 'Mostrá las cantidades para ver la distribución y la evolución de gastos.'));
+    charts.append(hidden); main.append(charts); return;
+  }
+  const range = monthRange(todayLocal().slice(0, 7));
+  const report = reportSummary(state, { currency, ...range });
+  const ring = el('article', 'card home-chart-card');
+  ring.append(el('h2', '', `Gastos del mes · ${currency}`));
+  if (report.grossMinor > 0 && report.grossByCategory.size) {
+    const [categoryId, amount] = [...report.grossByCategory.entries()].sort((a, b) => b[1] - a[1])[0];
+    const share = Number(BigInt(amount) * 10000n / BigInt(report.grossMinor)) / 100;
+    const circle = el('div', 'home-ring'); circle.style.setProperty('--share', `${share}%`);
+    circle.setAttribute('role', 'img'); circle.setAttribute('aria-label', `${categoryName(categoryId)}: ${share.toFixed(1)} % del gasto bruto de ${money(report.grossMinor, currency)}`);
+    circle.append(el('span', '', `${share.toFixed(1)} %`));
+    ring.append(circle, el('p', 'muted', `Categoría principal: ${categoryName(categoryId)} · ${money(amount, currency)} de ${money(report.grossMinor, currency)} brutos. Las devoluciones se reflejan en el reporte neto.`));
+  } else ring.append(el('p', 'muted', `Aún no hay gastos en ${currency} este mes.`));
+  charts.append(ring);
+
+  const trend = el('article', 'card home-chart-card');
+  trend.append(el('h2', '', `Gasto diario · ${currency}`));
+  const today = todayLocal();
+  const days = Array.from({ length: 7 }, (_, index) => addDays(today, index - 6));
+  const values = days.map(date => reportSummary(state, { currency, start: date, endExclusive: addDays(date, 1) }).grossMinor);
+  const maximum = Math.max(...values);
+  if (maximum > 0) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 420 160'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Gasto bruto diario de los últimos siete días en ${currency}; cifras en la lista siguiente`);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    line.setAttribute('points', values.map((value, index) => `${20 + index * 63},${140 - value / maximum * 120}`).join(' '));
+    line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--saldo-mid)'); line.setAttribute('stroke-width', '4'); line.setAttribute('stroke-linecap', 'round'); line.setAttribute('stroke-linejoin', 'round');
+    svg.append(line); trend.append(svg);
+    const details = el('ul', 'home-trend-values');
+    days.forEach((date, index) => details.append(el('li', '', `${formatDate(date)}: ${money(values[index], currency)}`)));
+    trend.append(details);
+  } else trend.append(el('p', 'muted', `Sin gastos en ${currency} durante los últimos siete días.`));
+  charts.append(trend);
+  main.append(charts);
+}
+
 function renderHome() {
   const active = state.funds.filter(fund => !fund.archivedAt);
   main.append(pageHeader('Tus números, en calma', 'Cada fondo muestra cuánto queda disponible.', button('+ Nuevo fondo', 'primary-button', 'new-fund')));
@@ -156,7 +199,9 @@ function renderHome() {
     } else hero.append(amountElement('p', 'hero-value', Number(total), currency));
   }
   hero.append(el('p', 'hero-note', 'Asignaciones virtuales · no representa el saldo de cuentas bancarias'));
-  main.append(hero, el('div', 'section-heading', 'Tus fondos'));
+  main.append(hero);
+  renderHomeCharts(active[0].currency);
+  main.append(el('div', 'section-heading', 'Tus fondos'));
   const grid = el('section', 'fund-grid'); active.forEach(fund => grid.append(summaryCard(fundSummary(state, fund.id)))); main.append(grid);
   }
   const activeAccounts = state.accounts.filter(account => !account.archivedAt);
@@ -172,6 +217,24 @@ function renderHome() {
     const list = el('section', 'card period-list');
     upcoming.slice(0, 4).forEach(item => { const template = state.recurringTemplates.find(entry => entry.id === item.templateId); const row = el('div', 'period-row'); row.append(el('strong', '', template?.name || 'Recurrencia'), el('span', 'muted', `${formatDate(item.dueDate)} · ${money(item.amountMinor, template.currency)}`)); list.append(row); }); main.append(list);
   }
+}
+
+function renderRegister() {
+  main.append(pageHeader('Registrar', 'Elegí una acción para tus datos reales o fondos virtuales.'));
+  const choices = el('section', 'register-grid');
+  const expense = el('article', 'card register-card');
+  expense.append(el('h2', '', 'Gasto'), el('p', 'muted', 'Podés asociarlo a un fondo, una cuenta o ambos.'), button('Registrar gasto', 'primary-button', 'new-expense'));
+  choices.append(expense);
+  const funds = el('article', 'card register-card');
+  funds.append(el('h2', '', 'Fondo'), el('p', 'muted', 'Separá una cantidad para un propósito.'), button('Crear fondo', 'outline-button', 'new-fund'));
+  choices.append(funds);
+  const accounts = state.accounts.filter(account => !account.archivedAt);
+  const income = el('article', 'card register-card');
+  income.append(el('h2', '', 'Ingreso'), el('p', 'muted', accounts.length ? 'Elegí la cuenta donde recibiste el dinero.' : 'Primero creá una cuenta real para registrar un ingreso.'));
+  if (accounts.length) accounts.forEach(account => income.append(button(`Ingreso en ${account.name} (${account.currency})`, 'outline-button', 'new-income', account.id)));
+  else income.append(button('Abrir cuentas', 'outline-button', 'open-accounts'));
+  choices.append(income);
+  main.append(choices);
 }
 
 function renderPlans() {
@@ -672,8 +735,9 @@ function render() {
   main.replaceChildren();
   renderNotices();
   const current = route();
-  document.querySelectorAll('[data-nav]').forEach(link => { const active = link.dataset.nav === ((current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion', 'guia'].includes(current)) ? 'mas' : current)); link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-nav]').forEach(link => { let active = (current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion', 'guia'].includes(current)) ? 'mas' : current); if (active === 'planes' && link.closest('.bottom-nav')) active = 'mas'; link.classList.toggle('active', link.dataset.nav === active); if (link.dataset.nav === active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
   if (current === 'inicio') renderHome();
+  else if (current === 'registrar') renderRegister();
   else if (current === 'fondos') renderFunds();
   else if (current.startsWith('fondo/')) renderFund(current.slice(6));
   else if (current.startsWith('limite/')) renderLimit(current.slice(7));

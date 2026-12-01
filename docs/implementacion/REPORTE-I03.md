@@ -17,3 +17,7 @@
 
 - Revisar las cuatro apariencias en móvil y escritorio, foco, zoom 200 %, importes largos y `₡`, y el icono instalado. El ajuste manual de proporciones/espaciado del logotipo sigue pendiente de archivos del usuario.
 - El usuario autorizó usar su repositorio público `sfreminvillei/Sanident` como destino de prueba. Se verificó que `main` contiene la página Sanident original (`9a171fd`) y se conservó sin cambios. SALDO I03 se subió a `saldo/i03-preview`; una rama separada `deploy/sanident-pages` intentó activar Pages tras ejecutar las pruebas. La ejecución `46692074949` falló en `actions/configure-pages@v5`: `Resource not accessible by integration` al crear el sitio. El conector GitHub tiene acceso al repositorio, pero no expone renombrado ni configuración de Pages, y Cloud Browser sigue sin sesión. Por tanto, aún no hay URL pública de demo ni se ha renombrado Sanident. I03 permanece BLOQUEADA hasta habilitar Pages y verificar el despliegue. `npm test` repetido tras subir la rama: 49/49.
+
+## Resolución posterior (01/12/2026)
+
+El usuario renombró el destino a `sfreminvillei/saldo-preview`, configuró GitHub Pages desde la rama de prueba, revisó las apariencias y autorizó seguir con I04A. Señaló el signo de colones como ajuste pendiente, además del logotipo. El entorno confirmó el cambio de nombre por GitHub, pero no pudo abrir `github.io` por restricción de red; la revisión pública es evidencia comunicada por el usuario, no una comprobación remota propia.
