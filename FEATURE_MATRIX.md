@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+I04B continúa en revisión: gráfico mensual con desglose incluido «Sin categoría», privacidad en Más y selector Fecha contenido; 49/49 pruebas y SW v44 sin conexión. Safari físico pendiente. Ver `docs/implementacion/REPORTE-I04B.md`.
+
 | Requisito | Fase | Estado | Prueba/evidencia |
 |---|---:|---|---|
 | Modelo, reglas monetarias y fixture aislado | 0 | Hecho | 7 subpruebas en `tests/domain.test.js` |

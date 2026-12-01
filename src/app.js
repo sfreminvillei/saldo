@@ -149,12 +149,21 @@ function renderHomeCharts(currency) {
   const ring = el('article', 'card home-chart-card');
   ring.append(el('h2', '', `Gastos del mes · ${currency}`));
   if (report.grossMinor > 0 && report.grossByCategory.size) {
-    const [categoryId, amount] = [...report.grossByCategory.entries()].sort((a, b) => b[1] - a[1])[0];
+    const categories = [...report.grossByCategory.entries()].sort((a, b) => b[1] - a[1]);
+    const [categoryId, amount] = categories[0];
     const share = Number(BigInt(amount) * 10000n / BigInt(report.grossMinor)) / 100;
     const circle = el('div', 'home-ring'); circle.style.setProperty('--share', `${share}%`);
     circle.setAttribute('role', 'img'); circle.setAttribute('aria-label', `${categoryName(categoryId)}: ${share.toFixed(1)} % del gasto bruto de ${money(report.grossMinor, currency)}`);
     circle.append(el('span', '', `${share.toFixed(1)} %`));
-    ring.append(circle, el('p', 'muted', `Categoría principal: ${categoryName(categoryId)} · ${money(amount, currency)} de ${money(report.grossMinor, currency)} brutos. Las devoluciones se reflejan en el reporte neto.`));
+    ring.append(circle, el('p', 'muted', `Total bruto: ${money(report.grossMinor, currency)}. Incluye gastos sin categoría; las devoluciones se reflejan en el reporte neto.`));
+    const breakdown = el('ul', 'home-category-breakdown');
+    for (const [id, gross] of categories) {
+      const percent = Number(BigInt(gross) * 1000n / BigInt(report.grossMinor)) / 10;
+      const item = el('li');
+      item.append(el('span', '', categoryName(id)), el('strong', '', `${money(gross, currency)} · ${percent.toFixed(1)} %`));
+      breakdown.append(item);
+    }
+    ring.append(breakdown);
   } else ring.append(el('p', 'muted', `Aún no hay gastos en ${currency} este mes.`));
   charts.append(ring);
 
@@ -729,9 +738,6 @@ function renderNotices() {
 function render() {
   if (!state) return;
   updateTheme();
-  const privacyToggle = document.querySelector('.privacy-toggle');
-  privacyToggle.textContent = privacyHidden ? '◉ Mostrar cantidades' : '◌ Ocultar cantidades';
-  privacyToggle.setAttribute('aria-pressed', String(privacyHidden));
   main.replaceChildren();
   renderNotices();
   const current = route();
@@ -756,7 +762,13 @@ function render() {
   else location.hash = '#inicio';
 }
 
-function field(label, input) { const wrapper = el('label', 'form-field'); wrapper.append(el('span', '', label), input); return wrapper; }
+function field(label, input) {
+  const wrapper = el('label', 'form-field');
+  const control = input.type === 'date' ? el('span', 'date-input-shell') : null;
+  if (control) control.append(input);
+  wrapper.append(el('span', '', label), control || input);
+  return wrapper;
+}
 function input(name, type = 'text', required = true) { const node = el('input'); node.name = name; node.type = type; node.required = required; if (type === 'number') { node.min = '0'; node.step = '0.01'; } return node; }
 function select(name, choices) { const node = el('select'); node.name = name; node.required = true; choices.forEach(([value, label]) => node.append(option(value, label))); return node; }
 function formShell(title, guidance = '') {

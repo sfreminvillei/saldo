@@ -17,3 +17,11 @@
 ## Revisión pendiente
 
 - Comprobar en Safari del teléfono el ancho de Fecha, el desplazamiento del diálogo y las acciones Guardar/Cancelar; alta/edición/cancelación con datos sintéticos; tarjetas de fondos y movimientos; accesos de Más y respaldos; cuatro apariencias. No se tocaron los ajustes pendientes del signo de colones ni del logotipo.
+
+## Corrección solicitada tras la revisión en iPhone (01/12/2026)
+
+- Safari seguía mostrando Fecha más ancha que los demás campos. Se añadió un contenedor que define el borde y limita el ancho del selector nativo sin sustituirlo; el alto exterior ahora coincide con los demás controles. La verificación en Safari físico continúa pendiente.
+- El anillo ya incluía los gastos sin categoría en el cálculo, pero su único porcentaje representaba la categoría mayor. Ahora muestra el total bruto y un desglose de todas las categorías, incluida «Sin categoría»; el cálculo financiero no cambió.
+- Se quitó «Ocultar cantidades» de la barra superior. La misma acción permanece en Más. Entre 701 y 1000 px la navegación se compactó en una fila.
+- `npm test`: 49/49; `node --check` de app y SW, `git diff --check`: correctos. Chromium aislado en 4199: Fecha y Cantidad con igual borde exterior a 320/390/768/1024/1440 px, sin desbordamiento ni errores JS. Navegación de una fila a 701/768/844/1000/1024 px. Fondo y gasto sintéticos sin categoría: el anillo y desglose mostraron ₡20 y 100,0 %; privacidad desde Más ocultó los gráficos. Origen aislado 4200: SW v44 controló y reabrió Registrar y Fecha sin conexión. Shell: 34 archivos, 535 559 bytes sin comprimir, sin límite fijo.
+- Sigue **EN_REVISION**. El usuario debe comprobar Fecha en Safari vertical y horizontal, barra superior horizontal, desglose con gastos categorizados y sin categoría, y control de privacidad en Más. No se inicia I05 hasta la aprobación.

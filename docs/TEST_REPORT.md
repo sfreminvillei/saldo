@@ -171,3 +171,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - Chromium aislado en `127.0.0.1:4197` a 320/390/768/1440 px: bordes izquierdos y derechos de Fecha y Cantidad coincidieron con diferencia menor de 1 px; Más no desbordó. Se inspeccionaron capturas de formulario claro y Horizonte oscuro, Más y Movimientos a 390 px. Safari físico queda pendiente de revisión manual.
 - En el mismo origen sintético, fondo ₡100 y gasto ₡25 asignado dejaron ₡75; edición del gasto a ₡20 dejó ₡80; cancelar otra edición y recargar conservó ₡80. Ocultar cantidades enmascaró el importe de Movimientos. Cuentas, Planes, Búsqueda, Distribución y Guía abrieron sin errores JS.
 - En origen aislado `127.0.0.1:4198`, SW v43 controló la página y Registrar y el formulario reabrieron tras detener el servidor.
+
+### Corrección I04B tras revisión en iPhone
+
+- `npm test`: 49/49; sintaxis de `src/app.js` y `sw.js`, y `git diff --check`: correctos. Shell v44: 34 archivos, 535 559 bytes sin comprimir.
+- Chromium aislado 4199: Fecha y Cantidad con el mismo borde exterior a 320/390/768/1024/1440 px y alto de 47 px; sin desbordamiento ni errores JS. Barra superior en una fila a 701/768/844/1000/1024 px.
+- Fondo y gasto sintéticos ₡20 sin categoría: el gráfico mostró total ₡20 y fila «Sin categoría · ₡20 · 100,0 %». Ocultar cantidades desde Más ocultó los gráficos. En origen aislado 4200, SW v44 controló y permitió recargar y abrir el formulario sin conexión. Safari físico pendiente.
