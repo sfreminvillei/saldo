@@ -1,7 +1,7 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v42';
+const CACHE = 'saldo-shell-v43';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=18', './styles/brand.css?v=4', './styles/theme.css?v=2', './src/startup.js?v=1', './src/app.js?v=27',
+  './', './index.html', './styles/app.css?v=19', './styles/brand.css?v=4', './styles/theme.css?v=2', './src/startup.js?v=1', './src/app.js?v=28',
   './src/ui/appearance.js?v=1', './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=13', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
   './src/data/repository.js?v=14', './src/data/migrations.js?v=13', './src/data/backup.js?v=14', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=15', './src/data/drive-auth.js?v=15',
   './manifest.webmanifest?v=1',

@@ -657,7 +657,7 @@ function renderMore() {
   appearance.append(field('Apariencia', theme), el('p', 'muted', 'Al elegir una apariencia verás sus colores de inmediato. Aplicar guarda la elección en este navegador.'), button('Aplicar apariencia', 'outline-button', 'apply-theme'));
   if (['light', 'dark', 'system'].includes(state.preferences.theme)) appearance.append(el('p', 'muted', 'La preferencia anterior y su acento permanecen en tus datos hasta que elijas guardar una apariencia oficial.'));
   main.append(appearance);
-  const backup = el('section', 'card settings-card'); backup.append(el('h2', '', 'Respaldo y recuperación'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'));
+  const backup = el('section', 'card settings-card backup-card'); backup.append(el('h2', '', 'Respaldo y recuperación'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'));
   const actions = el('div', 'settings-actions');
   actions.append(button('Descargar JSON', 'outline-button', 'export-json'), button('Descargar CSV', 'outline-button', 'export-csv'), button('Guardar en archivo', 'outline-button', 'save-file'), button('Importar JSON', 'outline-button', 'import-json'), button('Importar CSV', 'outline-button', 'import-csv'), button('Restaurar copia previa', 'text-button', 'restore-before-import'));
   if (migrationRecovery) actions.append(button(migrationRecovery === 'before-v6' ? 'Revisar copia anterior a 4B' : migrationRecovery === 'before-v5' ? 'Revisar copia anterior a 4A' : 'Revisar copia anterior a 2B', 'text-button', 'restore-migration'));
@@ -735,6 +735,7 @@ function render() {
   main.replaceChildren();
   renderNotices();
   const current = route();
+  main.dataset.route = current;
   document.querySelectorAll('[data-nav]').forEach(link => { let active = (current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion', 'guia'].includes(current)) ? 'mas' : current); if (active === 'planes' && link.closest('.bottom-nav')) active = 'mas'; link.classList.toggle('active', link.dataset.nav === active); if (link.dataset.nav === active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
   if (current === 'inicio') renderHome();
   else if (current === 'registrar') renderRegister();
@@ -758,8 +759,9 @@ function render() {
 function field(label, input) { const wrapper = el('label', 'form-field'); wrapper.append(el('span', '', label), input); return wrapper; }
 function input(name, type = 'text', required = true) { const node = el('input'); node.name = name; node.type = type; node.required = required; if (type === 'number') { node.min = '0'; node.step = '0.01'; } return node; }
 function select(name, choices) { const node = el('select'); node.name = name; node.required = true; choices.forEach(([value, label]) => node.append(option(value, label))); return node; }
-function formShell(title) {
+function formShell(title, guidance = '') {
   form.replaceChildren(); form.append(el('h2', '', title)); form.querySelector('h2').id = 'dialog-title';
+  if (guidance) form.append(el('p', 'form-intro', guidance));
   const fields = el('div', 'form-fields'); form.append(fields);
   const error = el('p', 'form-error'); error.id = 'form-error'; error.setAttribute('role', 'alert'); form.append(error);
   const actions = el('div', 'form-actions'); const cancel = el('button', 'outline-button', 'Cancelar'); cancel.type = 'button'; cancel.addEventListener('click', () => dialog.close()); const submit = el('button', 'primary-button', 'Guardar'); submit.type = 'submit'; actions.append(cancel, submit); form.append(actions);
@@ -789,7 +791,7 @@ function fillAccountOptions(node, currency, selected) {
 }
 
 function openFund(item) {
-  const fields = formShell(item ? 'Editar fondo' : 'Crear fondo'); form.dataset.kind = 'fund'; form.dataset.id = item?.id || '';
+  const fields = formShell(item ? 'Editar fondo' : 'Crear fondo', 'Definí un nombre, monto inicial y moneda. Revisá los datos antes de guardar.'); form.dataset.kind = 'fund'; form.dataset.id = item?.id || '';
   const name = input('name'); name.maxLength = 100; fields.append(field('Nombre', name));
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; fields.append(field('Monto inicial', amount));
   const currency = select('currency', [['CRC', 'Colón costarricense (CRC)'], ['USD', 'Dólar (USD)'], ['EUR', 'Euro (EUR)']]); fields.append(field('Moneda', currency));
@@ -846,7 +848,7 @@ function openPeriodCorrection(period) {
 }
 
 function openAccount(item) {
-  const fields = formShell(item ? 'Editar cuenta' : 'Crear cuenta'); form.dataset.kind = 'account'; form.dataset.id = item?.id || '';
+  const fields = formShell(item ? 'Editar cuenta' : 'Crear cuenta', 'Elegí el tipo y la moneda de la cuenta; comprobá el saldo inicial antes de guardar.'); form.dataset.kind = 'account'; form.dataset.id = item?.id || '';
   const name = input('name'); name.maxLength = 100; fields.append(field('Nombre', name));
   const type = select('accountType', [['cash', 'Efectivo'], ['bank', 'Banco'], ['savings', 'Ahorro'], ['credit', 'Crédito']]); fields.append(field('Tipo', type));
   const currency = select('currency', [['CRC', 'Colón costarricense (CRC)'], ['USD', 'Dólar (USD)'], ['EUR', 'Euro (EUR)']]); fields.append(field('Moneda', currency));
@@ -861,7 +863,7 @@ function openAccount(item) {
 function openAccountEntry(kind, accountId, item) {
   const account = state.accounts.find(entry => entry.id === accountId);
   if (!account) throw new TypeError('Elegí una cuenta');
-  const fields = formShell(item ? `Editar ${typeLabel[kind].toLowerCase()}` : typeLabel[kind]); form.dataset.kind = kind; form.dataset.id = item?.id || '';
+  const fields = formShell(item ? `Editar ${typeLabel[kind].toLowerCase()}` : typeLabel[kind], 'Comprobá cantidad, cuenta, concepto y fecha antes de guardar.'); form.dataset.kind = kind; form.dataset.id = item?.id || '';
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; fields.append(field('Cantidad', amount));
   if (kind === 'adjustment') fields.append(field('Efecto en el saldo', select('direction', [['positive', 'Aumentar'], ['negative', 'Disminuir']])));
   const accountSelect = select('accountId', []); fillAccountOptions(accountSelect, account.currency, accountId); accountSelect.required = true; fields.append(field('Cuenta', accountSelect));
@@ -1064,7 +1066,7 @@ function updateSplitTotal(container, currency) {
 }
 
 function openEntry(kind, fundId, item, accountId = null) {
-  const fields = formShell(item ? `Editar ${typeLabel[kind].toLowerCase()}` : typeLabel[kind]);
+  const fields = formShell(item ? `Editar ${typeLabel[kind].toLowerCase()}` : typeLabel[kind], kind === 'expense' || kind === 'refund' ? 'Comprobá cantidad, destino, concepto y fecha. La cuenta real es opcional.' : 'Comprobá cantidad, fondo, concepto y fecha antes de guardar.');
   form.dataset.kind = kind; form.dataset.id = item?.id || ''; form.dataset.split = 'false';
   const currency = state.funds.find(fund => fund.id === fundId)?.currency || state.accounts.find(account => account.id === accountId)?.currency || item?.currency || 'CRC';
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; amount.placeholder = '0,00'; const amountField = field('Cantidad', amount); fields.append(amountField);

@@ -324,3 +324,27 @@ main{padding:28px 18px 125px}
 #editor-form .form-field input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--accent)}
 :root[data-resolved-theme=dark] .explanation-card,:root[data-resolved-theme=dark] .csv-preview{background:#213a2a;border-color:#41664a}
 :root[data-resolved-theme=dark] .explanation-card h2,:root[data-resolved-theme=dark] .explanation-card p{color:#d4e6d6}
+
+/* I04B: tarjetas compactas y formularios que caben en Safari móvil. */
+.fund-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.fund-card{padding:18px}
+.fund-amount{margin-top:16px}
+.fund-card>.muted{margin-bottom:14px}
+.fund-foot{flex-wrap:wrap}
+.card-actions{gap:6px}
+#transaction-list{display:grid;gap:10px;padding:0;background:transparent;border:0;box-shadow:none}
+#transaction-list .entry-row{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--saldo-paper);min-width:0}
+#transaction-list .entry-row:last-child{border-bottom:1px solid var(--line)}
+#transaction-list .entry-actions{flex-wrap:wrap}
+main[data-route=mas]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:16px}
+main[data-route=mas]>.page-header,main[data-route=mas]>.notice,main[data-route=mas]>.drive-card,main[data-route=mas]>.backup-card,main[data-route=mas]>.danger-zone{grid-column:1/-1}
+main[data-route=mas]>.settings-card,main[data-route=mas]>.info-card{min-width:0;margin:0}
+main[data-route=mas]>.settings-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+main[data-route=mas]>.settings-card .form-field,main[data-route=mas]>.settings-card .settings-actions,main[data-route=mas]>.settings-card .category-list,main[data-route=mas]>.settings-card .drive-list{width:100%}
+main[data-route=mas]>.settings-card p{margin:0 0 8px}
+.primary-button,.outline-button{border-radius:999px}
+#editor-form,.form-fields,.form-field{min-width:0}
+#editor-form .form-field input,#editor-form .form-field select{display:block;box-sizing:border-box;inline-size:100%;min-inline-size:0;max-inline-size:100%}
+#editor-form .form-field input[type=date]{width:100%;min-width:0;max-width:100%;-webkit-min-logical-width:0}
+.form-intro{font-size:14px;line-height:1.5;margin:-7px 0 20px;color:var(--saldo-muted)}
+@media(max-width:700px){main[data-route=mas]{grid-template-columns:1fr}main[data-route=mas]>.page-header,main[data-route=mas]>.notice,main[data-route=mas]>.drive-card,main[data-route=mas]>.backup-card,main[data-route=mas]>.danger-zone{grid-column:auto}}

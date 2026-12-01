@@ -163,3 +163,11 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test`: 49/49; `node --check src/app.js`, `node --check sw.js` y `git diff --check`: correctos. Benchmark existente 10k: validación 61 ms, resúmenes 26 ms.
 - Chromium aislado en `127.0.0.1:4195`: a 320/390/768/1440 px, Inicio y Planificación sin desbordamiento ni errores JS; Registrar abrió el diálogo de gasto y Más abrió Planificación. Capturas de 390 y 1440 px inspeccionadas. En el mismo origen, fondo sintético ₡100 y gasto ₡25 dieron ₡75 en Inicio; anillo ₡25 brutos y serie de siete días; recarga conservó ₡75; privacidad ocultó los gráficos.
 - Origen aislado `127.0.0.1:4196`: tras control del SW v42, `#registrar` reabrió sin servidor. Shell: 34 archivos, 531 833 bytes sin comprimir. Pendientes teléfono físico, teclado, zoom 200 % y revisión de la demo pública.
+
+## I04B — fondos, movimientos, Más y formularios (01/12/2026)
+
+- El usuario revisó I04A en teléfono, la aprobó para avanzar e informó que Fecha sobresalía del ancho de los demás campos en el formulario de gasto. Se corrigió en I04B sin quitar el selector nativo ni modificar datos.
+- `npm test`: 49/49; sintaxis de `src/app.js`, `sw.js` y diff correctos. Shell v43: 34 archivos, 534 503 bytes sin comprimir.
+- Chromium aislado en `127.0.0.1:4197` a 320/390/768/1440 px: bordes izquierdos y derechos de Fecha y Cantidad coincidieron con diferencia menor de 1 px; Más no desbordó. Se inspeccionaron capturas de formulario claro y Horizonte oscuro, Más y Movimientos a 390 px. Safari físico queda pendiente de revisión manual.
+- En el mismo origen sintético, fondo ₡100 y gasto ₡25 asignado dejaron ₡75; edición del gasto a ₡20 dejó ₡80; cancelar otra edición y recargar conservó ₡80. Ocultar cantidades enmascaró el importe de Movimientos. Cuentas, Planes, Búsqueda, Distribución y Guía abrieron sin errores JS.
+- En origen aislado `127.0.0.1:4198`, SW v43 controló la página y Registrar y el formulario reabrieron tras detener el servidor.

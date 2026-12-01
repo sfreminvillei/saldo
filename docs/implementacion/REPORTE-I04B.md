@@ -1,0 +1,19 @@
+# I04B — Fondos, movimientos, Más y formularios (01/12/2026)
+
+## Cambios
+
+- El usuario aprobó I04A tras revisarla en teléfono. Señaló que el selector de fecha del formulario de gasto sobresalía respecto de los demás campos; esa corrección se incorporó en I04B.
+- Fondos más compactos, movimientos en tarjetas individuales, Más en tarjetas modulares de dos columnas cuando hay espacio y una columna en móvil, y botones principales redondeados. Se utilizaron los tokens de los cuatro temas oficiales, sin recursos nuevos.
+- El formulario de gasto y otros formularios de dinero muestran una indicación breve antes de sus campos. Todos los campos, acciones y validaciones existentes permanecen. El input de fecha y los demás controles usan ancho máximo del contenedor y ancho mínimo cero para evitar el desbordamiento nativo en Safari móvil.
+- Shell offline v43: 34 archivos, 534 503 bytes sin comprimir. No existe límite fijo.
+
+## Verificación
+
+- `npm test`: 49/49. `node --check` de `src/app.js` y `sw.js`, `git diff --check`: correctos.
+- Chromium aislado a 320, 390, 768 y 1440 px: el borde derecho del campo Fecha coincidió con Cantidad en cada ancho; Más no desbordó. Se inspeccionaron capturas de formulario claro/oscuro, Más y Movimientos a 390 px. Esta prueba no sustituye la verificación en Safari físico.
+- En origen sintético: fondo ₡100, gasto ₡25, edición a ₡20, cancelación de una nueva edición y recarga: disponible ₡80. La privacidad enmascaró el importe de Movimientos. Cuentas, Planes, Búsqueda, Distribución y Guía abrieron sin errores JS.
+- En origen aislado distinto, shell v43 controló la página y reabrió Registrar y el formulario sin servidor.
+
+## Revisión pendiente
+
+- Comprobar en Safari del teléfono el ancho de Fecha, el desplazamiento del diálogo y las acciones Guardar/Cancelar; alta/edición/cancelación con datos sintéticos; tarjetas de fondos y movimientos; accesos de Más y respaldos; cuatro apariencias. No se tocaron los ajustes pendientes del signo de colones ni del logotipo.
