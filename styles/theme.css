@@ -1,0 +1,42 @@
+/* Paleta aprobada del SALDO Essential Design Kit v1.0 corregido. */
+:root,[data-saldo-theme="ec"]{--saldo-bg:#F5F1E7;--saldo-paper:#FFFCF6;--saldo-ink:#172A40;--saldo-brand:#172A40;--saldo-mid:#345D83;--saldo-track:#BDCFE3;--saldo-accent:#B69A69;--saldo-muted:#43566a}
+[data-saldo-theme="hc"]{--saldo-bg:#F5F1E7;--saldo-paper:#FFFCF6;--saldo-ink:#164B47;--saldo-brand:#164B47;--saldo-mid:#498078;--saldo-track:#D8E7DF;--saldo-accent:#C9A36D;--saldo-muted:#365e58}
+[data-saldo-theme="ed"]{--saldo-bg:#263748;--saldo-paper:#354B60;--saldo-ink:#EDF3FA;--saldo-brand:#EDF3FA;--saldo-mid:#829FBD;--saldo-track:#526D89;--saldo-accent:#B69A69;--saldo-muted:#c1d1df}
+[data-saldo-theme="hd"]{--saldo-bg:#28413C;--saldo-paper:#38534B;--saldo-ink:#E8F0E7;--saldo-brand:#E8F0E7;--saldo-mid:#91B1A1;--saldo-track:#56796D;--saldo-accent:#C9A36D;--saldo-muted:#c1d8cd}
+:root[data-saldo-theme]{--saldo-serif:"SALDO Bodoni Moda","SALDO Colón",Georgia,serif;--saldo-sans:"SALDO DM Sans","SALDO Colón",system-ui,sans-serif;--saldo-positive:#527B69;--saldo-warning:#A58B53;--saldo-alert:#A35D60;--accent:var(--saldo-ink);--surface-soft:color-mix(in srgb,var(--saldo-paper),var(--saldo-bg) 40%);--line:color-mix(in srgb,var(--saldo-ink) 18%,var(--saldo-paper));color:var(--saldo-ink);background:var(--saldo-bg);font-family:var(--saldo-sans);font-synthesis:none}
+:root[data-saldo-theme="ed"],:root[data-saldo-theme="hd"]{color-scheme:dark}
+:root[data-saldo-theme="ec"],:root[data-saldo-theme="hc"]{color-scheme:light}
+:root[data-saldo-theme] body{background:var(--saldo-bg)}
+:root[data-saldo-theme] :focus-visible{outline:2px solid var(--saldo-ink);outline-offset:3px}
+:root[data-saldo-theme] .sidebar,:root[data-saldo-theme] .card,:root[data-saldo-theme] .bottom-nav,:root[data-saldo-theme] dialog,:root[data-saldo-theme] .save-status{background:var(--saldo-paper);color:var(--saldo-ink);border-color:var(--line)}
+:root[data-saldo-theme] .brand small,:root[data-saldo-theme] .mobile-brand span,:root[data-saldo-theme] .muted,:root[data-saldo-theme] .subtitle,:root[data-saldo-theme] .empty p,:root[data-saldo-theme] .entry-main small,:root[data-saldo-theme] .fund-foot,:root[data-saldo-theme] .notice p,:root[data-saldo-theme] .file-state,:root[data-saldo-theme] .side-note,:root[data-saldo-theme] .limit-notice,:root[data-saldo-theme] .period-row small,:root[data-saldo-theme] .bar-label span,:root[data-saldo-theme] .report-stat span,:root[data-saldo-theme] .search-result small{color:var(--saldo-muted)}
+:root[data-saldo-theme] .eyebrow,:root[data-saldo-theme] .search-result-kind{color:var(--saldo-muted)}
+:root[data-saldo-theme] .side-nav a,:root[data-saldo-theme] .bottom-nav a,:root[data-saldo-theme] .text-button,:root[data-saldo-theme] .back-link,:root[data-saldo-theme] .icon-button{color:var(--saldo-ink)}
+:root[data-saldo-theme] .side-nav a:hover,:root[data-saldo-theme] .side-nav a.active,:root[data-saldo-theme] .bottom-nav a.active,:root[data-saldo-theme] .privacy-toggle:hover,:root[data-saldo-theme] .outline-button:hover{background:var(--surface-soft);color:var(--saldo-ink);box-shadow:inset 4px 0 var(--saldo-accent)}
+:root[data-saldo-theme] .primary-button,:root[data-saldo-theme] .hero,:root[data-saldo-theme] .detail-hero{background:var(--saldo-ink);color:var(--saldo-paper);border-color:var(--saldo-ink)}
+:root[data-saldo-theme] .primary-button:hover{background:var(--saldo-ink);color:var(--saldo-paper);text-decoration:underline}
+:root[data-saldo-theme] .hero-label,:root[data-saldo-theme] .hero-note,:root[data-saldo-theme] .stat span{color:var(--saldo-paper)}
+:root[data-saldo-theme] .outline-button,:root[data-saldo-theme] .privacy-toggle,:root[data-saldo-theme] .filters input,:root[data-saldo-theme] .filters select,:root[data-saldo-theme] .form-field input,:root[data-saldo-theme] .form-field select,:root[data-saldo-theme] .settings-card .form-field select,:root[data-saldo-theme] .drive-card .form-field input{background:var(--saldo-paper);color:var(--saldo-ink);border-color:var(--line)}
+:root[data-saldo-theme] .form-field,:root[data-saldo-theme] .choice-group legend{color:var(--saldo-ink)}
+:root[data-saldo-theme] .currency-tag,:root[data-saldo-theme] .empty-symbol,:root[data-saldo-theme] .guide-number,:root[data-saldo-theme] .entry-icon,:root[data-saldo-theme] .notice,:root[data-saldo-theme] .explanation-card,:root[data-saldo-theme] .csv-preview,:root[data-saldo-theme] .drive-state,:root[data-saldo-theme] .split-editor{background:var(--surface-soft);color:var(--saldo-ink);border-color:var(--line)}
+:root[data-saldo-theme] .explanation-card h2,:root[data-saldo-theme] .explanation-card p,:root[data-saldo-theme] .guide-number,:root[data-saldo-theme] .entry-icon.expense,:root[data-saldo-theme] .entry-icon.withdrawal{color:var(--saldo-ink)}
+:root[data-saldo-theme] .progress-track,:root[data-saldo-theme] .trend-track{background:var(--saldo-track)}
+:root[data-saldo-theme] .progress-fill,:root[data-saldo-theme] .trend-fill{background:var(--saldo-mid)}
+:root[data-saldo-theme] .entry-row,:root[data-saldo-theme] .category-item,:root[data-saldo-theme] .card-actions,:root[data-saldo-theme] .period-row,:root[data-saldo-theme] .choice-group,:root[data-saldo-theme] .drive-list,:root[data-saldo-theme] .drive-item,:root[data-saldo-theme] .search-result,:root[data-saldo-theme] .split-line{border-color:var(--line)}
+:root[data-saldo-theme] .split-line{background:var(--saldo-paper)}
+:root[data-saldo-theme] .distribution{--ring-base:var(--saldo-track)}
+:root[data-saldo-theme] .entry-amount,:root[data-saldo-theme] .text-button.strong,:root[data-saldo-theme] .back-link,:root[data-saldo-theme] .save-status.saved{color:var(--saldo-ink)}
+:root[data-saldo-theme] .danger-button,:root[data-saldo-theme] .deficit,:root[data-saldo-theme] .entry-amount.outflow,:root[data-saldo-theme] .form-error,:root[data-saldo-theme] .save-status.error{color:var(--saldo-ink);text-decoration-color:var(--saldo-alert)}
+:root[data-saldo-theme] .danger-zone,:root[data-saldo-theme] .danger-notice,:root[data-saldo-theme] .save-status.error{border-color:var(--saldo-alert)}
+:root[data-saldo-theme] .danger-zone h2{color:var(--saldo-ink)}
+:root[data-saldo-theme] .drive-state.pending,:root[data-saldo-theme] .drive-issue,:root[data-saldo-theme] .drive-conflict,:root[data-saldo-theme] .save-status.pending{background:var(--surface-soft);color:var(--saldo-ink);border-color:var(--saldo-warning)}
+:root[data-saldo-theme] .side-note-dot{background:var(--saldo-positive)}
+:root[data-saldo-theme] .fund-dot{color:var(--saldo-ink)}
+:root[data-saldo-theme] .fund-amount,:root[data-saldo-theme] .hero-value,:root[data-saldo-theme] .plan-amount,:root[data-saldo-theme] .daily-card strong,:root[data-saldo-theme] .report-stat strong,:root[data-saldo-theme] .stat strong,:root[data-saldo-theme] .entry-amount,:root[data-saldo-theme] .period-row strong{font-family:var(--saldo-serif);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:normal}
+:root[data-saldo-theme] .saldo-amount{display:inline;font-family:var(--saldo-serif);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:root[data-saldo-theme] .saldo-amount small{font-size:.55em;vertical-align:baseline}
+:root[data-saldo-theme] .fund-amount,:root[data-saldo-theme] .hero-value,:root[data-saldo-theme] .plan-amount,:root[data-saldo-theme] .daily-card strong,:root[data-saldo-theme] .report-stat strong{overflow-wrap:anywhere}
+:root[data-saldo-theme] .startup-help{font-family:var(--saldo-sans)}
+:root[data-saldo-theme] .startup-help h1{font-family:var(--saldo-serif);font-weight:600}
+:root[data-saldo-theme] .brand img,:root[data-saldo-theme] .mobile-brand img,:root[data-saldo-theme] .startup-help img{display:none}
+:root[data-saldo-theme="ec"] .brand img.brand-logo-ec,:root[data-saldo-theme="hc"] .brand img.brand-logo-hc,:root[data-saldo-theme="ed"] .brand img.brand-logo-ed,:root[data-saldo-theme="hd"] .brand img.brand-logo-hd,:root[data-saldo-theme="ec"] .mobile-brand img.brand-logo-ec,:root[data-saldo-theme="hc"] .mobile-brand img.brand-logo-hc,:root[data-saldo-theme="ed"] .mobile-brand img.brand-logo-ed,:root[data-saldo-theme="hd"] .mobile-brand img.brand-logo-hd,:root[data-saldo-theme="ec"] .startup-help img.brand-logo-ec,:root[data-saldo-theme="hc"] .startup-help img.brand-logo-hc,:root[data-saldo-theme="ed"] .startup-help img.brand-logo-ed,:root[data-saldo-theme="hd"] .startup-help img.brand-logo-hd{display:block}

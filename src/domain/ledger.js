@@ -11,7 +11,7 @@ export const ACCENTS = Object.freeze(['#176b52', '#284f9c', '#7a3f83', '#9a4d29'
 export const DEFAULT_PREFERENCES = Object.freeze({ theme: 'system', accent: '#176b52', viewMode: 'simple' });
 export function newState(id = crypto.randomUUID()) {
   return { schemaVersion: SCHEMA_VERSION, datasetId: id, revision: 0, snapshotId: crypto.randomUUID(), parentSnapshotId: null, updatedAt: new Date().toISOString(),
-    accounts: [], funds: [], limits: [], periods: [], categories: [], transactions: [], allocationEvents: [], transfers: [], goals: [], goalEvents: [], debts: [], debtEvents: [], recurringTemplates: [], occurrences: [], distributions: [], audit: [], preferences: { ...DEFAULT_PREFERENCES } };
+    accounts: [], funds: [], limits: [], periods: [], categories: [], transactions: [], allocationEvents: [], transfers: [], goals: [], goalEvents: [], debts: [], debtEvents: [], recurringTemplates: [], occurrences: [], distributions: [], audit: [], preferences: { ...DEFAULT_PREFERENCES, theme: 'ec' } };
 }
 
 const text = (value, field, max = 100) => {
@@ -31,7 +31,7 @@ const hasRef = (state, kind, id) => kind === 'account'
 export function validateState(state) {
   if (!state || state.schemaVersion !== SCHEMA_VERSION) throw new TypeError('Versión de datos desconocida');
   if (typeof state.datasetId !== 'string' || !state.datasetId || !Number.isSafeInteger(state.revision) || state.revision < 0 || typeof state.snapshotId !== 'string' || !state.snapshotId || (state.parentSnapshotId != null && typeof state.parentSnapshotId !== 'string')) throw new TypeError('Metadatos inválidos');
-  if (!state.preferences || !['system', 'light', 'dark'].includes(state.preferences.theme) || !ACCENTS.includes(state.preferences.accent) || !['simple', 'advanced'].includes(state.preferences.viewMode)) throw new TypeError('Preferencias inválidas');
+  if (!state.preferences || !['system', 'light', 'dark', 'ec', 'hc', 'ed', 'hd'].includes(state.preferences.theme) || !ACCENTS.includes(state.preferences.accent) || !['simple', 'advanced'].includes(state.preferences.viewMode)) throw new TypeError('Preferencias inválidas');
   if (!Array.isArray(state.audit) || state.audit.length > 100) throw new TypeError('Auditoría inválida');
   for (const entry of state.audit) if (!entry || typeof entry.action !== 'string' || typeof entry.at !== 'string') throw new TypeError('Auditoría inválida');
   const collections = ['accounts', 'funds', 'limits', 'periods', 'categories', 'transactions', 'allocationEvents', 'transfers', 'goals', 'goalEvents', 'debts', 'debtEvents', 'recurringTemplates', 'occurrences', 'distributions'];

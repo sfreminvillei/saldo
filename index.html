@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CR">
+<html lang="es-CR" data-saldo-theme="ec" data-resolved-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,12 +11,13 @@
   <title>SALDO — Tu dinero, con claridad</title>
   <link rel="stylesheet" href="styles/app.css?v=17">
   <link rel="stylesheet" href="styles/brand.css?v=4">
+  <link rel="stylesheet" href="styles/theme.css?v=2">
 </head>
 <body>
   <div class="app-shell">
-    <div class="mobile-brand"><img class="brand-logo-light" src="assets/saldo/marca/logo-vertical-ec.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-dark" src="assets/saldo/marca/logo-vertical-ed.svg?v=3" alt="saldo." width="300" height="290"><span>Tu dinero, con claridad.</span></div>
+    <div class="mobile-brand"><img class="brand-logo-ec" src="assets/saldo/marca/logo-vertical-ec.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-hc" src="assets/saldo/marca/logo-vertical-hc.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-ed" src="assets/saldo/marca/logo-vertical-ed.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-hd" src="assets/saldo/marca/logo-vertical-hd.svg?v=3" alt="saldo." width="300" height="290"><span>Tu dinero, con claridad.</span></div>
     <aside class="sidebar" aria-label="Navegación principal">
-      <div class="brand"><img class="brand-logo-light" src="assets/saldo/marca/logo-vertical-ec.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-dark" src="assets/saldo/marca/logo-vertical-ed.svg?v=3" alt="saldo." width="300" height="290"><small>Tu dinero, con claridad.</small></div>
+      <div class="brand"><img class="brand-logo-ec" src="assets/saldo/marca/logo-vertical-ec.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-hc" src="assets/saldo/marca/logo-vertical-hc.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-ed" src="assets/saldo/marca/logo-vertical-ed.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-hd" src="assets/saldo/marca/logo-vertical-hd.svg?v=3" alt="saldo." width="300" height="290"><small>Tu dinero, con claridad.</small></div>
       <nav class="side-nav">
         <a href="#inicio" data-nav="inicio"><span aria-hidden="true">◫</span> Inicio</a>
         <a href="#fondos" data-nav="fondos"><span aria-hidden="true">▥</span> Presupuestos</a>
@@ -31,7 +32,7 @@
     </aside>
     <main id="main" tabindex="-1">
       <section class="startup-help card" aria-labelledby="startup-title">
-        <img class="brand-logo-light" src="assets/saldo/marca/logo-vertical-ec.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-dark" src="assets/saldo/marca/logo-vertical-ed.svg?v=3" alt="saldo." width="300" height="290">
+        <img class="brand-logo-ec" src="assets/saldo/marca/logo-vertical-ec.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-hc" src="assets/saldo/marca/logo-vertical-hc.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-ed" src="assets/saldo/marca/logo-vertical-ed.svg?v=3" alt="saldo." width="300" height="290"><img class="brand-logo-hd" src="assets/saldo/marca/logo-vertical-hd.svg?v=3" alt="saldo." width="300" height="290">
         <h1 id="startup-title">Tu dinero, con claridad.</h1>
         <p>Cargando SALDO…</p>
         <p class="startup-file-help" hidden>Para abrir SALDO, ejecutá <code>npm start</code> en esta carpeta y visitá <a href="http://localhost:4173/">http://localhost:4173/</a>. No abras <code>index.html</code> como archivo.</p>
@@ -51,6 +52,6 @@
   <input id="csv-input" type="file" accept=".csv,text/csv,text/plain" hidden aria-label="Seleccionar CSV de movimientos">
   <dialog id="editor-dialog" aria-labelledby="dialog-title"><form id="editor-form" method="dialog" novalidate></form></dialog>
   <script src="src/startup.js?v=1"></script>
-  <script type="module" src="src/app.js?v=25"></script>
+  <script type="module" src="src/app.js?v=26"></script>
 </body>
 </html>

@@ -1,18 +1,19 @@
 import { parseMoney, formatMoney, minorToInput, sumMinor } from './domain/money.js';
 import { todayLocal, formatDate } from './domain/dates.js';
-import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=12';
+import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=13';
 import { periodSummary, needsPeriodAdvance, addDays } from './domain/budgets.js?v=8';
 import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans.js?v=2';
 import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=1';
 import { searchAll } from './domain/search.js?v=2';
 import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=9';
-import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=13';
-import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=13';
+import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=14';
+import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=14';
 import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=1';
-import { migrateState } from './data/migrations.js?v=12';
+import { migrateState } from './data/migrations.js?v=13';
 import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
-import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=14';
-import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=14';
+import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=15';
+import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=15';
+import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 
 const main = document.querySelector('#main');
 const status = document.querySelector('#save-status');
@@ -63,14 +64,27 @@ const button = (label, className, action, id) => {
 };
 const option = (value, label) => { const node = el('option', '', label); node.value = value; return node; };
 const money = (amount, currency) => privacyHidden ? '••••' : formatMoney(amount, currency);
+const amountElement = (tag, className, amount, currency) => {
+  const node = el(tag, className);
+  const formatted = money(amount, currency);
+  const value = el('span', 'saldo-amount');
+  const decimal = privacyHidden ? null : formatted.match(/,[0-9]{2}$/);
+  if (decimal) {
+    value.setAttribute('aria-label', formatted);
+    value.append(el('span', '', formatted.slice(0, -decimal[0].length)), el('small', '', decimal[0]));
+    for (const part of value.children) part.setAttribute('aria-hidden', 'true');
+  } else value.textContent = formatted;
+  node.append(value);
+  return node;
+};
 const route = () => location.hash.slice(1) || 'inicio';
 const setStatus = (message, kind = '') => { status.textContent = message; status.className = `save-status ${kind}`; };
-const updateTheme = () => {
-  document.documentElement.dataset.theme = state.preferences.theme;
-  const dark = state.preferences.theme === 'dark' || (state.preferences.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.resolvedTheme = dark ? 'dark' : 'light';
-  document.documentElement.style.setProperty('--accent', state.preferences.accent);
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#122019' : '#f6f7f3';
+const updateTheme = (choice = state.preferences.theme) => {
+  const appearance = resolveAppearance(choice, state.preferences.accent, matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.saldoTheme = appearance;
+  document.documentElement.dataset.resolvedTheme = appearance.endsWith('d') ? 'dark' : 'light';
+  document.documentElement.dataset.theme = choice;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--saldo-bg').trim();
 };
 const typeLabel = { expense: 'Gasto', refund: 'Devolución', topUp: 'Añadir fondos', withdrawal: 'Retiro', income: 'Ingreso', adjustment: 'Ajuste', transfer: 'Transferencia', transferOut: 'Transferencia enviada', transferIn: 'Transferencia recibida', debtPayment: 'Pago de deuda' };
 const accountTypeLabel = { cash: 'Efectivo', bank: 'Banco', savings: 'Ahorro', credit: 'Crédito' };
@@ -109,7 +123,7 @@ function summaryCard(summary) {
   const top = el('div', 'fund-card-top');
   const dot = el('span', 'fund-dot'); dot.style.background = fund.color; dot.append(fundIcon(fund.icon));
   top.append(dot, el('span', 'fund-name', fund.name), el('span', 'currency-tag', fund.currency));
-  card.append(top, el('p', 'fund-amount', money(summary.availableMinor, fund.currency)), el('p', 'muted', 'Disponible'));
+  card.append(top, amountElement('p', 'fund-amount', summary.availableMinor, fund.currency), el('p', 'muted', 'Disponible'));
   const track = el('div', 'progress-track');
   const fill = el('div', 'progress-fill'); fill.style.width = `${Math.min(100, Math.max(0, summary.percent ?? 0))}%`;
   track.append(fill); card.append(track);
@@ -139,7 +153,7 @@ function renderHome() {
     const total = summaries.reduce((sum, item) => sum + BigInt(item.availableMinor), 0n);
     if (total > BigInt(Number.MAX_SAFE_INTEGER) || total < -BigInt(Number.MAX_SAFE_INTEGER)) {
       hero.append(el('p', 'hero-value', `${currency}: total fuera de rango`));
-    } else hero.append(el('p', 'hero-value', money(Number(total), currency)));
+    } else hero.append(amountElement('p', 'hero-value', Number(total), currency));
   }
   hero.append(el('p', 'hero-note', 'Asignaciones virtuales · no representa el saldo de cuentas bancarias'));
   main.append(hero, el('div', 'section-heading', 'Tus fondos'));
@@ -167,7 +181,7 @@ function renderPlans() {
   if (!goals.length) main.append(empty('Definí una meta', 'Podés seguir el progreso de un fondo existente o llevar aportes separados.', button('Crear meta', 'outline-button', 'new-goal')));
   else { const grid = el('section', 'fund-grid'); goals.forEach(goal => {
     const summary = goalSummary(state, goal, goal.fundId ? fundSummary(state, goal.fundId).availableMinor : null);
-    const card = el('article', 'card plan-card'); card.append(el('p', 'eyebrow', goal.fundId ? 'META VINCULADA A FONDO' : 'META INDEPENDIENTE'), el('h3', '', goal.name), el('p', 'plan-amount', money(summary.savedMinor, goal.currency)), el('p', 'muted', `de ${money(goal.targetMinor, goal.currency)} · ${summary.percent?.toFixed(1) || '0.0'} %`));
+    const card = el('article', 'card plan-card'); card.append(el('p', 'eyebrow', goal.fundId ? 'META VINCULADA A FONDO' : 'META INDEPENDIENTE'), el('h3', '', goal.name), amountElement('p', 'plan-amount', summary.savedMinor, goal.currency), el('p', 'muted', `de ${money(goal.targetMinor, goal.currency)} · ${summary.percent?.toFixed(1) || '0.0'} %`));
     const track = el('div', 'progress-track'); const fill = el('div', 'progress-fill'); fill.style.width = `${Math.max(0, Math.min(100, summary.percent || 0))}%`; track.append(fill); card.append(track);
     if (goal.dueDate) card.append(el('p', 'muted', `Fecha objetivo: ${formatDate(goal.dueDate)}`));
     card.append(button('Ver meta', 'text-button strong', 'open-goal', goal.id)); grid.append(card);
@@ -175,7 +189,7 @@ function renderPlans() {
   const debtHeading = el('div', 'section-heading'); debtHeading.append(el('span', '', 'Deudas'), button('+ Nueva deuda', 'text-button strong', 'new-debt')); main.append(debtHeading);
   const debts = state.debts.filter(item => !item.archivedAt);
   if (!debts.length) main.append(empty('Sin deudas registradas', 'Llevá el principal y los pagos parciales sin mezclarlos con gastos de consumo.', button('Registrar deuda', 'outline-button', 'new-debt')));
-  else { const grid = el('section', 'fund-grid'); debts.forEach(debt => { const summary = debtSummary(state, debt); const card = el('article', 'card plan-card'); card.append(el('p', 'eyebrow', debt.direction === 'owe' ? 'DEBO' : 'ME DEBEN'), el('h3', '', debt.counterparty), el('p', 'plan-amount', money(summary.remainingMinor, debt.currency)), el('p', 'muted', summary.settled ? 'Liquidada' : `Pendiente de ${money(debt.principalMinor, debt.currency)}`)); if (debt.dueDate) card.append(el('p', 'muted', `Vence: ${formatDate(debt.dueDate)}`)); card.append(button('Ver deuda', 'text-button strong', 'open-debt', debt.id)); grid.append(card); }); main.append(grid); }
+  else { const grid = el('section', 'fund-grid'); debts.forEach(debt => { const summary = debtSummary(state, debt); const card = el('article', 'card plan-card'); card.append(el('p', 'eyebrow', debt.direction === 'owe' ? 'DEBO' : 'ME DEBEN'), el('h3', '', debt.counterparty), amountElement('p', 'plan-amount', summary.remainingMinor, debt.currency), el('p', 'muted', summary.settled ? 'Liquidada' : `Pendiente de ${money(debt.principalMinor, debt.currency)}`)); if (debt.dueDate) card.append(el('p', 'muted', `Vence: ${formatDate(debt.dueDate)}`)); card.append(button('Ver deuda', 'text-button strong', 'open-debt', debt.id)); grid.append(card); }); main.append(grid); }
   const recurringHeading = el('div', 'section-heading'); recurringHeading.append(el('span', '', 'Recurrencias'), button('+ Nueva recurrencia', 'text-button strong', 'new-recurring')); main.append(recurringHeading);
   const templates = state.recurringTemplates.filter(item => !item.archivedAt);
   if (!templates.length) main.append(empty('Sin pagos recurrentes', 'Prepará una suscripción o ingreso periódico. Cada vencimiento requiere confirmación.', button('Crear recurrencia', 'outline-button', 'new-recurring')));
@@ -196,7 +210,7 @@ function renderGoal(id) {
   const summary = goalSummary(state, goal, goal.fundId ? fundSummary(state, goal.fundId).availableMinor : null);
   main.append(pageHeader(goal.name, goal.fundId ? `Vinculada a ${state.funds.find(item => item.id === goal.fundId)?.name}` : 'Meta independiente', button('Editar meta', 'outline-button', 'edit-goal', id)));
   const back = el('a', 'back-link', '← Planificación'); back.href = '#planes'; main.append(back);
-  const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'PROGRESO'), el('p', 'hero-value', money(summary.savedMinor, goal.currency)), el('p', 'hero-note', `${summary.percent?.toFixed(1) || '0.0'} % de ${money(goal.targetMinor, goal.currency)} · faltan ${money(summary.remainingMinor, goal.currency)}`)); main.append(hero);
+  const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'PROGRESO'), amountElement('p', 'hero-value', summary.savedMinor, goal.currency), el('p', 'hero-note', `${summary.percent?.toFixed(1) || '0.0'} % de ${money(goal.targetMinor, goal.currency)} · faltan ${money(summary.remainingMinor, goal.currency)}`)); main.append(hero);
   const actions = el('div', 'action-bar');
   if (goal.fundId) actions.append(button('Abrir fondo vinculado', 'outline-button', 'open-fund', goal.fundId));
   else if (!goal.archivedAt) actions.append(button('Añadir aporte', 'primary-button', 'goal-contribution', id), button('Retirar', 'outline-button', 'goal-withdrawal', id));
@@ -214,7 +228,7 @@ function renderDebt(id) {
   const summary = debtSummary(state, debt);
   main.append(pageHeader(debt.counterparty, debt.direction === 'owe' ? 'Dinero que debo' : 'Dinero que me deben', button('Editar deuda', 'outline-button', 'edit-debt', id)));
   const back = el('a', 'back-link', '← Planificación'); back.href = '#planes'; main.append(back);
-  const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'RESTANTE'), el('p', 'hero-value', money(summary.remainingMinor, debt.currency)), el('p', 'hero-note', `Principal ${money(debt.principalMinor, debt.currency)} · pagado ${money(summary.paidMinor, debt.currency)}${debt.dueDate ? ` · vence ${formatDate(debt.dueDate)}` : ''}`)); main.append(hero);
+  const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'RESTANTE'), amountElement('p', 'hero-value', summary.remainingMinor, debt.currency), el('p', 'hero-note', `Principal ${money(debt.principalMinor, debt.currency)} · pagado ${money(summary.paidMinor, debt.currency)}${debt.dueDate ? ` · vence ${formatDate(debt.dueDate)}` : ''}`)); main.append(hero);
   const actions = el('div', 'action-bar'); if (!summary.settled && !debt.archivedAt) actions.append(button(debt.direction === 'owe' ? 'Registrar pago' : 'Registrar cobro', 'primary-button', 'new-debt-payment', id)); actions.append(button(debt.archivedAt ? 'Reactivar deuda' : 'Archivar deuda', 'text-button', 'archive-debt', id)); main.append(actions);
   main.append(el('p', 'muted account-note', 'El principal no se cuenta como gasto o ingreso de consumo. Un pago vinculado a cuenta cambia su saldo real.'));
   main.append(el('h2', 'section-heading', 'Pagos registrados'));
@@ -271,10 +285,10 @@ function limitCard(limit) {
   const period = currentPeriod(limit);
   const card = el('article', 'fund-card card');
   const top = el('div', 'fund-card-top'); top.append(el('span', 'account-symbol', '◎'), el('span', 'fund-name', limit.name), el('span', 'currency-tag', limit.currency)); card.append(top);
-  if (!period) card.append(el('p', 'fund-amount', money(limit.defaultMinor, limit.currency)), el('p', 'muted', `Comienza ${formatDate(limit.startDate)}`));
+  if (!period) card.append(amountElement('p', 'fund-amount', limit.defaultMinor, limit.currency), el('p', 'muted', `Comienza ${formatDate(limit.startDate)}`));
   else {
     const summary = periodSummary(state, period);
-    card.append(el('p', 'fund-amount', money(summary.availableMinor, limit.currency)), el('p', 'muted', `Disponible · ${formatDate(period.start)} al ${formatDate(addDays(period.endExclusive, -1))}`));
+    card.append(amountElement('p', 'fund-amount', summary.availableMinor, limit.currency), el('p', 'muted', `Disponible · ${formatDate(period.start)} al ${formatDate(addDays(period.endExclusive, -1))}`));
     const track = el('div', 'progress-track'); const fill = el('div', 'progress-fill'); fill.style.width = `${Math.min(100, Math.max(0, summary.percent ?? 0))}%`; track.append(fill); card.append(track);
     const foot = el('div', 'fund-foot'); foot.append(el('span', '', `${summary.percent == null ? 'N/D' : `${summary.percent.toFixed(2)} %`} usado`), el('span', '', `${money(summary.netMinor, limit.currency)} de ${money(summary.effectiveMinor, limit.currency)}`)); card.append(foot);
     if (summary.availableMinor < 0) card.append(el('p', 'deficit', 'Límite excedido'));
@@ -302,7 +316,7 @@ function renderLimit(id) {
   const period = currentPeriod(limit);
   if (period) {
     const summary = periodSummary(state, period);
-    const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'DISPONIBLE EN ESTE PERÍODO'), el('p', 'hero-value', money(summary.availableMinor, limit.currency)), el('p', 'hero-note', `${formatDate(period.start)} al ${formatDate(addDays(period.endExclusive, -1))} · ${rolloverName[period.rollover]}`));
+    const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'DISPONIBLE EN ESTE PERÍODO'), amountElement('p', 'hero-value', summary.availableMinor, limit.currency), el('p', 'hero-note', `${formatDate(period.start)} al ${formatDate(addDays(period.endExclusive, -1))} · ${rolloverName[period.rollover]}`));
     const stats = el('div', 'stat-grid');
     for (const [label, amount] of [['Base', period.baseMinor], ['Arrastre', period.carryMinor], ['Gasto bruto', summary.grossMinor], ['Devoluciones', summary.refundsMinor], ['Gasto neto', summary.netMinor], ['Asignación efectiva', summary.effectiveMinor]]) { const stat = el('div', 'stat'); stat.append(el('span', '', label), el('strong', '', money(amount, limit.currency))); stats.append(stat); }
     hero.append(stats); if (summary.availableMinor < 0) hero.append(el('p', 'deficit light', 'Este límite está excedido. Podés seguir registrando gastos reales.')); main.append(hero);
@@ -333,7 +347,7 @@ function accountCard(summary) {
   const { account } = summary;
   const card = el('article', 'fund-card card');
   const top = el('div', 'fund-card-top'); top.append(el('span', 'account-symbol', '◈'), el('span', 'fund-name', account.name), el('span', 'currency-tag', account.currency));
-  card.append(top, el('p', 'fund-amount', money(summary.balanceMinor, account.currency)), el('p', 'muted', summary.balanceMinor < 0 ? 'Saldo negativo' : accountTypeLabel[account.type]));
+  card.append(top, amountElement('p', 'fund-amount', summary.balanceMinor, account.currency), el('p', 'muted', summary.balanceMinor < 0 ? 'Saldo negativo' : accountTypeLabel[account.type]));
   card.append(button('Ver movimientos', 'text-button strong', 'open-account', account.id));
   if (account.archivedAt) card.append(el('p', 'muted', 'Archivada'));
   return card;
@@ -353,7 +367,7 @@ function renderAccount(id) {
   const summary = accountSummary(state, id);
   main.append(pageHeader(account.name, `${accountTypeLabel[account.type]} · ${account.currency}`, button('Editar cuenta', 'outline-button', 'edit-account', id)));
   const back = el('a', 'back-link', '← Todas las cuentas'); back.href = '#cuentas'; main.append(back);
-  const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'SALDO REAL'), el('p', 'hero-value', money(summary.balanceMinor, account.currency)), el('p', 'hero-note', summary.balanceMinor < 0 ? 'Saldo negativo: revisá tus movimientos.' : 'No incluye asignaciones virtuales a fondos.')); main.append(hero);
+  const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'SALDO REAL'), amountElement('p', 'hero-value', summary.balanceMinor, account.currency), el('p', 'hero-note', summary.balanceMinor < 0 ? 'Saldo negativo: revisá tus movimientos.' : 'No incluye asignaciones virtuales a fondos.')); main.append(hero);
   const actions = el('div', 'action-bar');
   if (!account.archivedAt) actions.append(button('+ Gasto', 'primary-button', 'account-expense', id), button('+ Ingreso', 'outline-button', 'new-income', id), button('Devolución', 'outline-button', 'account-refund', id), button('Ajustar saldo', 'outline-button', 'new-adjustment', id), button('Transferir', 'outline-button', 'account-transfer', id));
   actions.append(button(account.archivedAt ? 'Reactivar cuenta' : 'Archivar cuenta', 'text-button', 'archive-account', id)); main.append(actions);
@@ -370,7 +384,7 @@ function renderFund(id) {
   main.append(pageHeader(fund.name, `Fondo en ${fund.currency}`, button('Editar fondo', 'outline-button', 'edit-fund', id)));
   const back = el('a', 'back-link', '← Todos los fondos'); back.href = '#fondos'; main.append(back);
   const hero = el('section', 'detail-hero card');
-  hero.append(el('p', 'hero-label', 'DISPONIBLE'), el('p', 'hero-value', money(summary.availableMinor, fund.currency)));
+  hero.append(el('p', 'hero-label', 'DISPONIBLE'), amountElement('p', 'hero-value', summary.availableMinor, fund.currency));
   if (summary.availableMinor < 0) hero.append(el('p', 'deficit light', 'Déficit: revisá tus próximos gastos'));
   const stats = el('div', 'stat-grid');
   for (const [label, amount] of [['Asignado', summary.assignedMinor], ['Gasto bruto', summary.grossMinor], ['Devoluciones', summary.refundsMinor], ['Gasto neto', summary.netMinor]]) {
@@ -494,7 +508,7 @@ function renderReports() {
   try { range = monthRange(reportFilter.month); } catch { reportFilter.month = todayLocal().slice(0, 7); range = monthRange(reportFilter.month); }
   const report = reportSummary(state, { currency: reportFilter.currency, ...range, accountId: reportFilter.account, categoryId: reportFilter.category });
   const cards = el('section', 'report-summary-grid');
-  for (const [label, amount] of [['Gasto bruto', report.grossMinor], ['Devoluciones', report.refundsMinor], ['Gasto neto', report.netMinor]]) { const card = el('article', 'card report-stat'); card.append(el('span', '', label), el('strong', '', money(amount, reportFilter.currency))); cards.append(card); }
+  for (const [label, amount] of [['Gasto bruto', report.grossMinor], ['Devoluciones', report.refundsMinor], ['Gasto neto', report.netMinor]]) { const card = el('article', 'card report-stat'); card.append(el('span', '', label), amountElement('strong', '', amount, reportFilter.currency)); cards.append(card); }
   main.append(cards);
   const projected = linearProjection(report, todayLocal());
   main.append(el('p', 'muted report-note', projected == null ? 'Proyección no disponible: requiere al menos 7 días transcurridos y gastos en 2 días distintos del período actual.' : `Proyección lineal orientativa del gasto neto al cierre: ${money(projected, reportFilter.currency)}. No es un gasto registrado.`));
@@ -576,9 +590,10 @@ function renderMore() {
   if (draft && !recoveryChoice && !conflict) { const row = el('div', 'settings-actions'); row.append(button('Guardar ahora', 'primary-button', 'save-now'), button('Descartar borrador', 'outline-button', 'discard-draft')); save.append(row); }
   main.append(save);
   const appearance = el('section', 'card settings-card'); appearance.append(el('h2', '', 'Apariencia'));
-  const theme = select('theme', [['system', 'Usar sistema'], ['light', 'Claro'], ['dark', 'Oscuro']]); theme.id = 'theme-select'; theme.value = state.preferences.theme;
-  const accent = select('accent', [['#176b52', 'Bosque'], ['#284f9c', 'Azul'], ['#7a3f83', 'Ciruela'], ['#9a4d29', 'Terracota']]); accent.id = 'accent-input'; accent.value = state.preferences.accent;
-  appearance.append(field('Tema', theme), field('Color de acento', accent), button('Aplicar apariencia', 'outline-button', 'apply-theme')); main.append(appearance);
+  const theme = select('theme', [['ec', 'Editorial claro'], ['hc', 'Horizonte claro'], ['ed', 'Editorial oscuro'], ['hd', 'Horizonte oscuro'], ['system', 'Seguir sistema (familia anterior)']]); theme.id = 'theme-select'; theme.value = appearanceForPicker(state.preferences.theme, state.preferences.accent, matchMedia('(prefers-color-scheme: dark)').matches);
+  appearance.append(field('Apariencia', theme), el('p', 'muted', 'Al elegir una apariencia verás sus colores de inmediato. Aplicar guarda la elección en este navegador.'), button('Aplicar apariencia', 'outline-button', 'apply-theme'));
+  if (['light', 'dark', 'system'].includes(state.preferences.theme)) appearance.append(el('p', 'muted', 'La preferencia anterior y su acento permanecen en tus datos hasta que elijas guardar una apariencia oficial.'));
+  main.append(appearance);
   const backup = el('section', 'card settings-card'); backup.append(el('h2', '', 'Respaldo y recuperación'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'));
   const actions = el('div', 'settings-actions');
   actions.append(button('Descargar JSON', 'outline-button', 'export-json'), button('Descargar CSV', 'outline-button', 'export-csv'), button('Guardar en archivo', 'outline-button', 'save-file'), button('Importar JSON', 'outline-button', 'import-json'), button('Importar CSV', 'outline-button', 'import-csv'), button('Restaurar copia previa', 'text-button', 'restore-before-import'));
@@ -1437,7 +1452,7 @@ document.addEventListener('click', async event => {
       setStatus('Último cambio deshecho', 'saved'); broadcastRevision(); queueFileBackup(committed); scheduleDriveBackup(); render(); return;
     }
     if (action === 'apply-theme') {
-      await commit({ action: 'preferences.update', theme: document.querySelector('#theme-select').value, accent: document.querySelector('#accent-input').value }); return;
+      await commit({ action: 'preferences.update', theme: document.querySelector('#theme-select').value }); return;
     }
     if (action === 'toggle-view') { await commit({ action: 'preferences.update', viewMode: state.preferences.viewMode === 'advanced' ? 'simple' : 'advanced' }); return; }
     if (action === 'open-reports') { location.hash = '#estadisticas'; return; }
@@ -1524,6 +1539,10 @@ document.addEventListener('click', async event => {
 });
 document.addEventListener('input', event => { if (event.target.id === 'search') { filter.query = event.target.value; refreshTransactions(); } if (event.target.id === 'universal-search') { universalQuery = event.target.value; refreshSearch(); } });
 document.addEventListener('change', async event => {
+  if (event.target.id === 'theme-select') {
+    updateTheme(event.target.value);
+    return;
+  }
   if (event.target.id === 'type-filter') { filter.type = event.target.value; refreshTransactions(); }
   if (event.target.id === 'fund-filter') { filter.fund = event.target.value; refreshTransactions(); }
   if (event.target.id === 'account-filter') { filter.account = event.target.value; refreshTransactions(); }

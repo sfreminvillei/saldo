@@ -1,5 +1,11 @@
 # Pruebas ejecutadas — fases 0, 1A y 1B
 
+## Integración I03 — 2026-12-01
+
+- `npm test`: 49/49; `node --check` en app, ledger, repositorio, migraciones, backup, Drive, Drive Auth, apariencia y SW, más `git diff --check`: exit 0. Prueba del shell y de mapeo de apariencias: 6/6.
+- Shell v41: 36 entradas, 35 archivos, 529 840 bytes sin comprimir; sin límite fijo. Contraste calculado de pares principales en ec/hc/ed/hd: texto principal/papel 7,20:1 como mínimo; secundario/papel 5,57:1; selección/papel mezclado 8,03:1. Falta auditoría visual completa de foco y zoom 200 %.
+- Chromium en origen aislado `127.0.0.1:4194`: cambio inmediato entre ec/hc/ed/hd con fondo y logo correspondientes; aplicación de hd persistió al recargar; con `data-sw-state=controlled` y servidor detenido, la recarga conservó tema y logo. Fondo sintético «Prueba I03» CRC 125,50 guardado: texto y etiqueta accesible `₡125,50`, decimal `,50` subordinado, fuente Bodoni Moda 600. Sin datos reales. No se comprobó instalación física ni Firefox/iOS.
+
 ## Integración I02 — 2026-11-30
 
 - Segunda corrección visual en rama `implementacion/i02-marca-ajuste`: `npm test` 46/46, prueba focalizada del shell 3/3, `node --check` de SW y test y `git diff --check` sin errores. Las cuatro variantes tienen transformaciones consistentes y no contienen `<text>`. Shell `v39`: 33 entradas, 32 archivos, 518 187 bytes sin comprimir. Chromium en origen limpio `127.0.0.1:4193` mostró wordmark más grande y centrado, Aldo separado, navegación y control de privacidad visibles. No se repitió en v39 la prueba sin servidor ni se verificó instalación física.
