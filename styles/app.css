@@ -372,3 +372,11 @@ main[data-route=mas]>.settings-card p{margin:0 0 8px}
 @media(min-width:701px) and (max-width:1000px){.app-shell{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:14px 10px;gap:12px}.sidebar .brand img{width:68px;height:68px}.side-nav{display:grid;gap:6px}.side-nav a{padding:8px 10px;gap:9px;font-size:13px}.side-nav a span{width:23px;font-size:18px}}
 @media(min-width:701px) and (max-height:500px){.sidebar{padding-top:4px;padding-bottom:4px;gap:2px}.sidebar .brand img{width:36px;height:36px}.side-nav{gap:2px}.side-nav a{min-height:40px;padding:5px 10px}.privacy-toggle{min-height:40px;padding:6px 9px}}
 @media(max-width:700px){.app-shell{display:block}.sidebar{display:none}.more-brand{grid-column:auto}}
+.sidebar{justify-content:flex-start}
+.more-brand{justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:5px;padding:22px 4px 6px}
+.more-brand img{width:100px}
+.more-brand p{margin:0;color:var(--saldo-muted);font:12px/1.4 var(--saldo-sans)}
+.home-ring .home-ring-total{display:flex;flex-direction:column;justify-content:center;gap:1px;white-space:nowrap;overflow-wrap:normal;padding:4px}
+.home-ring-total small{font:700 12px/1.15 var(--saldo-sans)}
+.home-ring-total strong{font:700 clamp(12px,1.7vw,18px)/1.15 var(--saldo-sans);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+@media(min-width:701px) and (max-width:1100px){.register-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.register-card:last-child{grid-column:1/-1}.register-card button{white-space:nowrap}.home-trend-values{grid-template-columns:1fr}.category-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:4px 8px;padding:10px 0}.category-item span:nth-child(2){grid-column:2/-1}.category-item button:first-of-type{grid-column:3}.category-item button:last-of-type{grid-column:4}}

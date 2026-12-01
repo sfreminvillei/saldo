@@ -182,3 +182,8 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 
 - `npm test`: 49/49; `node --check` de app y SW, `git diff --check`: correctos. Se añadió prueba de formato `CRC` manteniendo las otras comprobaciones monetarias.
 - Chromium 4201 a 390/701/844/1024/1440 px: navegación lateral, Aldo oficial y privacidad; sin desbordamiento ni errores JS. Fondo y gasto sintéticos CRC 12,50 sin categoría: total visible en el anillo y desglose; privacidad lateral ocultó los gráficos. Un gasto sin fondo ni cuenta fue rechazado por validación existente. Logo vertical al final de Más. SW v45 reabrió Inicio y Más sin conexión. Shell: 39 recursos, 540 081 bytes sin comprimir. Safari físico pendiente.
+
+### Tercera corrección I04B
+
+- `npm test`: 49/49; sintaxis JS y `git diff --check`: correctos. Chromium 4202/4203 a 390/701/844/1024/1440 px sin desbordamiento; botones de Registrar sin corte y acciones de categoría contenidas a 844 px.
+- Fondo CRC 30.000 y gasto CRC 3.000 sin categoría: anillo 10 % de la asignación, desglose de categoría 100 %, cifra central en dos líneas. Marca con eslogan a la izquierda al final de Más, sin símbolo lateral. SW v46 permitió recarga offline de Inicio y Más. Shell: 35 recursos/539 787 bytes sin comprimir. Safari físico pendiente.

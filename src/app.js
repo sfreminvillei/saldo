@@ -150,12 +150,15 @@ function renderHomeCharts(currency) {
   ring.append(el('h2', '', `Gastos del mes · ${currency}`));
   if (report.grossMinor > 0 && report.grossByCategory.size) {
     const categories = [...report.grossByCategory.entries()].sort((a, b) => b[1] - a[1]);
-    const [categoryId, amount] = categories[0];
-    const share = Number(BigInt(amount) * 10000n / BigInt(report.grossMinor)) / 100;
-    const circle = el('div', 'home-ring'); circle.style.setProperty('--share', `${share}%`);
-    circle.setAttribute('role', 'img'); circle.setAttribute('aria-label', `Gasto bruto del mes: ${money(report.grossMinor, currency)}. ${categoryName(categoryId)}: ${share.toFixed(1)} %`);
-    circle.append(el('span', '', money(report.grossMinor, currency)));
-    ring.append(circle, el('p', 'muted', 'Distribución del gasto bruto. Incluye gastos sin categoría; las devoluciones se reflejan en el reporte neto.'));
+    const assigned = state.funds.filter(item => !item.archivedAt && item.currency === currency).reduce((sum, fund) => sum + BigInt(fundSummary(state, fund.id).assignedMinor), 0n);
+    const share = assigned > 0n ? Number(BigInt(report.grossMinor) * 10000n / assigned) / 100 : null;
+    const circle = el('div', 'home-ring'); circle.style.setProperty('--share', `${Math.min(100, share ?? 0)}%`);
+    circle.setAttribute('role', 'img'); circle.setAttribute('aria-label', `Gasto bruto del mes: ${money(report.grossMinor, currency)}. ${share == null ? 'Sin fondos asignados como referencia' : `${share.toFixed(1)} % de lo asignado en fondos`}`);
+    const total = el('span', 'home-ring-total');
+    total.append(el('small', '', currency), el('strong', '', money(report.grossMinor, currency).replace(/^\S+\s*/, '')));
+    circle.append(total);
+    const reference = assigned > 0n && assigned <= BigInt(Number.MAX_SAFE_INTEGER) ? ` de ${money(Number(assigned), currency)} asignados en fondos (${share.toFixed(1)} %).` : ' Sin fondos asignados como referencia.';
+    ring.append(circle, el('p', 'muted', `Gasto bruto del mes${reference} Incluye gastos sin categoría. Las devoluciones se reflejan en el reporte neto.`));
     const breakdown = el('ul', 'home-category-breakdown');
     for (const [id, gross] of categories) {
       const percent = Number(BigInt(gross) * 1000n / BigInt(report.grossMinor)) / 10;
@@ -718,11 +721,12 @@ function renderMore() {
   const reset = el('section', 'card settings-card danger-zone'); reset.append(el('h2', '', 'Borrar datos de este dispositivo'), el('p', 'muted', 'Elimina los datos, borradores, configuraciones y copias pendientes guardadas en este navegador. No borra los JSON descargados, archivos vinculados ni copias ya subidas a Drive.')); reset.append(button('Borrar datos locales…', 'outline-button danger-button', 'open-reset')); main.append(reset);
   const info = el('section', 'card info-card'); info.append(el('h2', '', 'Tus datos'), el('p', '', 'El guardado local funciona sin conexión. Conservá un respaldo JSON si querés recuperar todos tus datos en otro navegador.')); main.append(info);
   const brand = el('section', 'more-brand');
-  brand.setAttribute('role', 'img'); brand.setAttribute('aria-label', 'saldo.');
+  const artwork = el('div', 'more-brand-art'); artwork.setAttribute('role', 'img'); artwork.setAttribute('aria-label', 'saldo.');
   for (const theme of ['ec', 'hc', 'ed', 'hd']) {
     const image = el('img', `brand-logo-${theme}`); image.src = `assets/saldo/marca/logo-vertical-${theme}.svg?v=3`;
-    image.alt = ''; image.width = 300; image.height = 290; brand.append(image);
+    image.alt = ''; image.width = 300; image.height = 290; artwork.append(image);
   }
+  brand.append(artwork, el('p', '', 'Tu dinero, con claridad.'));
   main.append(brand);
 }
 
