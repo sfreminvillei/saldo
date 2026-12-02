@@ -247,3 +247,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test` 57/57; sintaxis de los módulos nuevos, app y SW, y diff correctos. Siete modelos cotejados con el HTML original; cálculos de reserva, patrimonio y proyección con fixtures. Shell v55: 133 recursos / 7 150 795 bytes sin comprimir, excluida la entrada raíz.
 - Chromium aislado, cinco secciones a 320/390/844/1440 px sin desbordamiento ni errores JS; cuatro apariencias aplicadas desde Más y Brújula comprobada en móvil. Edición de porcentajes, cambio de modelo, exportación e importación JSON, privacidad visual y caso de almacenamiento local inválido verificados. Snapshot de IndexedDB de SALDO idéntico antes/después.
 - SW controlando y red desactivada: Brújula reabrió con escenario y pestañas, ilustración oficial decodificada. Navegación indicativa: primera 421 ms, repetida 133 ms, offline 123 ms. Android/Safari físicos pendientes.
+
+### Corrección de I08A tras revisión del usuario
+
+- Inicio y Aprender unidos, con ilustración aprobada y sin cifras simuladas en portada. Distribución muestra un anillo con segmentos del mismo color que su leyenda; las cifras de ejemplo permanecen en Distribución y Autonomía. La pestaña Aprender de escenarios guardados migra a Inicio y conserva valores.
+- `npm test` **58/58**, `node --check` en UI, dominio, app y SW, y `git diff --check` correctos. Chromium aislado: cuatro pestañas sin desbordamiento a 320/390/844/1440 px; siete métodos con colores distintos, anillo legible en cuatro apariencias, dos CTA horizontales, imagen a la derecha en escritorio. Recarga offline controlada por SW sin errores JS.
+- Shell v56: **132 recursos / 7 152 184 bytes** excluida la raíz; +1 389 bytes respecto a v55. Navegación indicativa aislada: primera **466 ms**, repetida **143 ms**, offline **153 ms**. Android/Safari físicos pendientes; resultados de navegación de ejecuciones distintas no son comparación controlada.

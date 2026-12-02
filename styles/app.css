@@ -442,13 +442,20 @@ main[data-route=mas] .settings-facts li+li{margin-top:4px}
 .compass-card h2{font-size:21px;margin:0}
 .compass-card h3{font-size:16px;margin:8px 0 0}
 .compass-card p{margin:0;line-height:1.5}
-.compass-hero-art{width:100%;max-width:420px;margin:0}
+.compass-intro-hero{grid-template-columns:minmax(0,1fr) minmax(220px,42%);align-items:center;gap:20px}
+.compass-intro-hero h2{margin:0 0 12px}
+.compass-hero-art{width:100%;max-width:none;margin:0}
+.compass-section-title{font-size:clamp(22px,3vw,28px);margin:12px 0 0}
+.compass-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.compass-choices button{width:100%;min-width:0}
 .compass-field{display:grid;gap:5px;font-weight:700;font-size:13px;min-width:0}
 .compass-field input,.compass-field select,.compass-allocation input{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;background:var(--saldo-paper);color:var(--saldo-ink);padding:10px 12px;font:inherit}
 .compass-check{display:flex;align-items:center;gap:8px;font-size:14px}
-.compass-ring{width:148px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--saldo-mid) var(--filled),var(--line) 0)}
+.compass-ring{width:148px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--line)}
 .compass-ring strong{width:68%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--saldo-paper);font-size:19px}
-.compass-breakdown{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.compass-breakdown{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.compass-breakdown li{display:flex;align-items:flex-start;gap:8px}
+.compass-swatch{width:12px;height:12px;flex:none;border-radius:3px;margin-top:4px}
 .compass-allocations{display:grid;gap:4px}
 .compass-allocation{display:grid;grid-template-columns:minmax(0,1fr) 82px minmax(100px,auto);align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .compass-allocation strong{text-align:right;overflow-wrap:anywhere}
@@ -465,7 +472,7 @@ main[data-route=mas] .settings-facts li+li{margin-top:4px}
 .compass-disclaimer{font-size:12px;padding:12px 0}
 .compass-card details{border-top:1px solid var(--line);padding:10px 0}
 .compass-card summary{cursor:pointer;font-weight:700}
-@media(max-width:700px){.compass-tabs{flex-wrap:wrap;overflow:visible}.compass-tab{font-size:13px;padding:7px 11px}.compass-grid{grid-template-columns:1fr}.compass-allocation{grid-template-columns:minmax(0,1fr) 70px minmax(78px,auto);gap:6px;font-size:12px}}
+@media(max-width:700px){.compass-tabs{flex-wrap:wrap;overflow:visible}.compass-tab{font-size:13px;padding:7px 11px}.compass-grid,.compass-intro-hero{grid-template-columns:1fr}.compass-allocation{grid-template-columns:minmax(0,1fr) 70px minmax(78px,auto);gap:6px;font-size:12px}}
 .filters,.filters input,.filters select{min-width:0;max-width:100%;box-sizing:border-box}
 main[data-route=mas] .settings-card button,main[data-route=mas] .settings-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 main[data-route=mas] .settings-actions{min-width:0;flex-wrap:wrap}

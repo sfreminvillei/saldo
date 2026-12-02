@@ -55,3 +55,11 @@ test('el respaldo de Brújula valida datos sin tocar el conjunto de SALDO', () =
   assert.throws(() => validateCompass({ ...original, years: 1.5 }), /years/);
   assert.equal(original.currency, 'CRC');
 });
+
+test('un escenario guardado en Aprender abre el nuevo Inicio sin perder sus valores', () => {
+  const saved = { ...compassDefaults(), tab: 'biblioteca', income: 640000, reserve: 120000 };
+  const next = validateCompass(saved);
+  assert.equal(next.tab, 'inicio');
+  assert.equal(next.income, 640000);
+  assert.equal(next.reserve, 120000);
+});

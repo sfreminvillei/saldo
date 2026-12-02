@@ -17,7 +17,7 @@ export const COMPASS_METHODS = Object.freeze({
 
 export const COMPASS_FIELDS = Object.freeze(['income', 'actual', 'essentials', 'reserve', 'reserveAdd', 'reserveMonths', 'expenses', 'passive', 'withdraw', 'capital', 'investAdd', 'returnRate', 'years']);
 const BOUNDS = { reserveMonths: [1, 120], withdraw: [0.1, 20], returnRate: [-99, 100], years: [1, 80] };
-export const COMPASS_TABS = Object.freeze(['inicio', 'simulador', 'libertad', 'biblioteca', 'datos']);
+export const COMPASS_TABS = Object.freeze(['inicio', 'simulador', 'libertad', 'datos']);
 
 export function compassDefaults() {
   return { version: 1, tab: 'inicio', currency: 'CRC', income: 1000000, actual: 500000,
@@ -46,7 +46,7 @@ export function validateCompass(input) {
     next[key] = input[key];
   }
   next.currency = input.currency; next.method = input.method;
-  next.tab = COMPASS_TABS.includes(input.tab) ? input.tab : 'inicio';
+  next.tab = input.tab === 'biblioteca' ? 'inicio' : COMPASS_TABS.includes(input.tab) ? input.tab : 'inicio';
   return next;
 }
 

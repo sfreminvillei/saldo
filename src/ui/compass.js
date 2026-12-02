@@ -1,7 +1,8 @@
 import { COMPASS_CATEGORIES, COMPASS_METHODS, COMPASS_TABS, compassDefaults, validateCompass, simulateCompass, redirectDebt, calculateFreedom, futureValue } from '../domain/compass.js';
 
 const KEY = 'saldo-brujula-v1';
-const names = { inicio: 'Inicio', simulador: 'Distribución', libertad: 'Autonomía', biblioteca: 'Aprender', datos: 'Datos' };
+const names = { inicio: 'Inicio y aprender', simulador: 'Distribución', libertad: 'Autonomía', datos: 'Datos' };
+const colors = { needs: 'var(--saldo-mid)', fun: 'var(--saldo-accent)', debt: 'var(--saldo-alert)', save: 'var(--saldo-track)', invest: 'var(--saldo-positive)', education: 'var(--saldo-warning)', give: 'color-mix(in srgb,var(--saldo-accent) 65%,var(--saldo-mid))', mixed: 'color-mix(in srgb,var(--saldo-track) 60%,var(--saldo-mid))', business: 'var(--saldo-ink)' };
 const stages = [
   ['Estabilización', 'Conocé gastos, cubrí obligaciones y creá una reserva inicial.'],
   ['Protección', 'Reducí deuda de alto interés y apuntá a 3–6 meses de gastos esenciales según tu situación.'],
@@ -68,23 +69,21 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
   const go = tab => { scenario.tab = tab; message = ''; save(); draw(); };
 
   function intro() {
-    pageTitle('Brújula financiera', 'Diseñá tu libertad económica. Probá escenarios sin mover un solo colón de SALDO.');
-    const hero = card('Tu dinero, con propósito');
+    pageTitle('Brújula financiera', 'Aprendé a organizar ingresos y explorar tu autonomía con escenarios hipotéticos. Ningún cálculo mueve dinero de SALDO.');
+    const hero = node('section', 'card compass-card compass-intro-hero');
+    const copy = node('div'); copy.append(node('h2', '', 'Tu dinero, con propósito'), node('p', '', 'Primero conocé los métodos y sus límites. Después elegí si querés probar una distribución de ingresos o medir el tiempo y patrimonio que podría darte autonomía.'));
     const artwork = node('figure', 'saldo-illustration compass-hero-art'); const image = node('img');
     image.src = 'assets/saldo/ilustraciones/brujula-financiera.webp?v=1'; image.srcset = 'assets/saldo/ilustraciones/brujula-financiera-480.webp?v=1 480w, assets/saldo/ilustraciones/brujula-financiera.webp?v=1 829w';
     image.sizes = '(max-width: 700px) calc(100vw - 48px), 420px'; image.alt = 'Brújula sobre un mapa, con montañas al fondo.'; image.loading = 'lazy'; image.decoding = 'async'; artwork.append(image);
-    hero.append(node('p', '', 'Aprendé a distribuir tus ingresos, protegé tu capacidad de elegir y construí patrimonio. Los resultados son escenarios, no garantías.'), artwork, action('Empezar a simular', () => go('simulador'), 'primary-button')); host.append(hero);
-    const calc = calculateFreedom(scenario); const overview = grid();
-    for (const [title, value, note] of [['Ingreso mensual de ejemplo / actual', money(scenario.income), COMPASS_METHODS[scenario.method].name], ['Meses de autonomía', calc.runway === null ? '—' : number(calc.runway), 'Reserva líquida ÷ gasto esencial'], ['Patrimonio objetivo', money(calc.target), `Escenario de retiro al ${percent(scenario.withdraw)}`]]) {
-      const item = card(title); item.append(node('p', 'compass-metric', value), node('p', 'muted', note)); overview.append(item);
-    }
-    host.append(overview);
+    hero.append(copy, artwork); host.append(hero);
     const items = grid();
     for (const [title, text] of [['Estabilidad · cubrir lo esencial', 'Conocer tu costo de vida, pagar obligaciones y evitar deudas de alto interés.'], ['Autonomía · comprar tiempo', 'Una reserva líquida y fuentes de ingreso propias te permiten elegir sin depender inmediatamente de un salario.'], ['Independencia · construir patrimonio', 'Activos e ingresos sostenibles capaces de cubrir tus gastos sin exigir trabajo activo.']]) {
       const item = card(title); item.append(node('p', 'muted', text)); items.append(item);
     }
     host.append(items);
-    const how = card('Cómo utilizar Brújula'); how.append(node('p', '', 'Primero registrá ingresos netos y gastos reales. Después compará distribuciones, ajustá porcentajes hasta sumar 100% y proyectá cuánto tiempo de autonomía y patrimonio podrías construir. Los resultados son escenarios, no garantías.'), action('Explorar metodologías', () => go('biblioteca')), action('Calcular autonomía', () => go('libertad'))); host.append(how);
+    learningContent();
+    const how = card('Cómo utilizar Brújula'); how.append(node('p', '', 'Primero conocé tus ingresos netos y gastos esenciales. En Distribución compará métodos y ajustá porcentajes hasta sumar 100%. En Autonomía probá una reserva y una proyección. Son escenarios, no garantías.'));
+    const choices = node('div', 'compass-choices'); choices.append(action('Distribución de ingresos', () => go('simulador'), 'primary-button'), action('Calcular autonomía', () => go('libertad'))); how.append(choices); host.append(how);
   }
 
   function distribution() {
@@ -99,9 +98,18 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
     config.append(action('Reasignar pagos extra de deuda', () => { try { scenario.alloc = redirectDebt(scenario); message = 'Pagos adicionales reasignados.'; save(); draw(); } catch (error) { message = error.message; draw(); } }));
     const result = simulateCompass(scenario);
     config.append(node('p', result.fit < 0 ? 'compass-warning' : 'muted', `Necesidades asignadas: ${money(result.needs)}. ${result.fit >= 0 ? 'Margen' : 'Déficit'} frente a gastos esenciales: ${money(Math.abs(result.fit))}. ${result.fit < 0 ? 'Ajustá antes de invertir.' : ''}`));
-    const map = card('Tu mapa de dinero'); const ring = node('div', 'compass-ring'); ring.style.setProperty('--filled', `${Math.min(100, result.totalBps / 100)}%`); ring.append(node('strong', '', percent(result.totalBps / 100))); map.append(ring);
+    const map = card('Tu mapa de dinero'); const ring = node('div', 'compass-ring');
+    let position = 0; const denominator = Math.max(10000, result.totalBps);
+    const stops = result.rows.filter(row => row.percent > 0).map(row => {
+      const start = position; position += Math.round(row.percent * 100);
+      return `${colors[row.key]} ${start / denominator * 100}% ${position / denominator * 100}%`;
+    });
+    if (position < denominator) stops.push(`var(--line) ${position / denominator * 100}% 100%`);
+    ring.style.background = `conic-gradient(${stops.join(',')})`;
+    ring.setAttribute('role', 'img'); ring.setAttribute('aria-label', `Distribución hipotética: ${result.rows.map(row => `${COMPASS_CATEGORIES[row.key]} ${percent(row.percent)}`).join(', ')}. Total ${percent(result.totalBps / 100)}.`);
+    ring.append(node('strong', '', percent(result.totalBps / 100))); map.append(ring);
     const breakdown = node('ul', 'compass-breakdown');
-    for (const row of result.rows) breakdown.append(node('li', '', `${COMPASS_CATEGORIES[row.key]} · ${percent(row.percent)} · ${money(row.amount)}`));
+    for (const row of result.rows) { const item = node('li'); const swatch = node('span', 'compass-swatch'); swatch.style.background = colors[row.key]; swatch.setAttribute('aria-hidden', 'true'); item.append(swatch, node('span', '', `${COMPASS_CATEGORIES[row.key]} · ${percent(row.percent)} · ${money(row.amount)}`)); breakdown.append(item); }
     map.append(breakdown, node('p', '', `Total mensual: ${money(result.allocated)}`), node('p', '', `Por asignar: ${money(result.remaining)}`), node('p', result.balanced ? 'compass-ok' : 'compass-warning', result.balanced ? 'Presupuesto equilibrado: 100% asignado.' : `Ajustá ${percent(Math.abs(100 - result.totalBps / 100))}: ${result.totalBps > 10000 ? 'estás por encima del ingreso' : 'todavía queda por asignar'}.`));
     columns.append(config, map); host.append(columns);
     const allocations = card('Asignaciones editables'); const rows = node('div', 'compass-allocations');
@@ -156,8 +164,9 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
     projection.append(metrics, projectionSvg(calc), node('p', 'muted', 'Simulación mensual con aportes al final del mes, rendimiento real constante y valores en poder adquisitivo actual. No incorpora volatilidad, impuestos adicionales ni comisiones; usá una tasa real neta razonable como hipótesis, no como pronóstico.')); host.append(projection);
   }
 
-  function library() {
-    pageTitle('Entendé antes de elegir', 'Los métodos de presupuesto son marcos de decisión. Ninguno garantiza la independencia financiera.');
+  function learningContent() {
+    host.append(node('h2', 'compass-section-title', 'Aprendé antes de elegir'));
+    host.append(node('p', 'muted', 'Los métodos de presupuesto son marcos de decisión. Ninguno garantiza la independencia financiera.'));
     const models = grid(); for (const [key, model] of Object.entries(COMPASS_METHODS)) { const item = card(model.name); item.append(node('p', '', Object.entries(model.a).map(([cat, value]) => `${value}% ${COMPASS_CATEGORIES[cat]}`).join(' · ')), node('p', 'muted', model.desc), action('Probar este método', () => { scenario.method = key; scenario.alloc = { ...model.a }; scenario.tab = 'simulador'; save(); draw(); })); models.append(item); } host.append(models);
     const route = card('Ruta de seis etapas'); for (const [index, [title, text]] of stages.entries()) route.append(node('h3', '', `${index + 1}. ${title}`), node('p', 'muted', text)); host.append(route);
     const basics = card('Conceptos esenciales'); for (const [index, [title, text]] of concepts.entries()) basics.append(detail(title, text, index === 0)); host.append(basics);
@@ -195,7 +204,7 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
     host.append(nav);
     if (message) { const note = node('p', 'compass-message', message); note.setAttribute('role', 'status'); host.append(note); }
     if (privacyHidden) host.append(node('p', 'muted', 'Privacidad visual activa: los importes de Brújula están ocultos.'));
-    ({ inicio: intro, simulador: distribution, libertad: freedom, biblioteca: library, datos: data })[scenario.tab]();
+    ({ inicio: intro, simulador: distribution, libertad: freedom, datos: data })[scenario.tab]();
     host.append(node('p', 'muted compass-disclaimer', 'BRÚJULA / 1.0 · Educación financiera y escenarios hipotéticos; no asesoría financiera individual. Ninguna simulación modifica SALDO.'));
   }
   draw();

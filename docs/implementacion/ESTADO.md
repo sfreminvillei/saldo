@@ -4,8 +4,8 @@
 - Estado: EN_REVISION. El usuario cerró I07 y autorizó únicamente I08A (02/12/2026). I08B aún NO_INICIADA.
 - Última fase aprobada: I07 (02/12/2026).
 - Siguiente fase después de aprobación: I08B.
-- Rama / base / checkpoint: `implementacion/i08a-brujula` desde I07 aprobado `2f8b1af`; vista previa `saldo/i08a-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
-- Evidencias / tests / bloqueos: Brújula 1.0 portada a módulos nativos, siete modelos, distribución editable y tres cálculos de autonomía, biblioteca y respaldo separado. `npm test` 57/57; sintaxis y diff correctos. Chromium 320/390/844/1440 en cinco secciones sin desbordamiento; edición, privacidad, JSON, conjunto financiero intacto y recarga offline verificados. Shell v55: 133 recursos / 7 150 795 bytes sin comprimir, excluida la entrada raíz. Revisión física del usuario pendiente; ver `REPORTE-I08A.md`.
+- Rama / base / checkpoint: `implementacion/i08a-brujula` desde I07 aprobado `2f8b1af`; vista previa actual `saldo/i08a-ajuste-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
+- Evidencias / tests / bloqueos: Brújula 1.0 con Inicio y Aprender unidos, cifras simuladas en Distribución y Autonomía, anillo multicolor, respaldo separado y escenario anterior preservado. `npm test` 58/58; sintaxis y diff correctos. Chromium 320/390/844/1440 en cuatro secciones sin desbordamiento; siete modelos, cuatro apariencias, privacidad/JSON previamente validados y recarga offline verificados. Shell v56: 132 recursos / 7 152 184 bytes sin comprimir, excluida la entrada raíz. Revisión física del usuario pendiente; ver `REPORTE-I08A.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Expansión editorial complementaria
@@ -30,6 +30,6 @@
 | I05 | APROBADA CON RETOQUES ASIGNADOS A I06 | Iconos oficiales 15×4, filtros/botones horizontales, crédito; shell v48, 50/50, navegador y offline. | 02/12/2026, «me gusta mucho… los iconos se quedan bien… como falta la siguiente faceta» |
 | I06 | APROBADA | Aldo oficial, ojo/crédito centrados, cifras Bodoni 700; shell v49, 50/50, navegador y offline. | 02/12/2026, «OK, apruebo esta versión, sigamos pues con la siguiente faceta» |
 | I07 | APROBADA | Ilustraciones oficiales WebP, variantes 480; EXT-D validó su disposición. Cierre con eje Y, shell v54, 52/52; `REPORTE-I07.md`. | 02/12/2026, «Termina de aplicar lo que quedó pendiente de esa faceta I07… si no, pues ya la aprobás»; criterios verificados. |
-| I08A | EN_REVISION | Brújula nativa, siete modelos, autonomía, biblioteca y respaldo aislado; shell v55, 57/57; `REPORTE-I08A.md`. | Pendiente |
+| I08A | EN_REVISION | Brújula nativa corregida: Inicio/Aprender unidos, anillo por categoría; shell v56, 58/58; `REPORTE-I08A.md`. | Pendiente |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

@@ -15,7 +15,7 @@ import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } fr
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=15';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
-import { mountCompass } from './ui/compass.js?v=1';
+import { mountCompass } from './ui/compass.js?v=2';
 
 const main = document.querySelector('#main');
 const status = document.querySelector('#save-status');
