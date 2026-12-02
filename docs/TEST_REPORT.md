@@ -228,3 +228,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - Chromium aislado `127.0.0.1:4211`: cuatro apariencias oficiales × cinco anchos (320/390/768/1024/1440) × cuatro rutas (Más, Guía, Planificación, Movimientos). Imágenes decodificadas, alt presente, sin desbordamiento ni errores JS. El botón de privacidad pasó a `aria-pressed=true` en las cuatro apariencias.
 - Con SW v52 controlando y DPR 2: Más, Guía y Planificación recargaron offline con 12/8/1 imágenes respectivamente, sin roturas. Medidas indicativas en Chromium aislado: primera carga de Más 1062 ms (incluye instalación y decodificación), repetida 16 ms; offline Más 16 ms, Guía 124 ms, Planificación 31 ms. No son mediciones de un teléfono físico.
 - `npm test`: 52/52; `git diff --check` correcto. Shell sin cambios respecto a EXT-C: 128 recursos y 6 576 058 bytes sin comprimir; sin límite fijo. Safari/Android físicos y revisión humana pendientes.
+
+### Corrección EXT-D (02/12/2026)
+
+- `npm test`: 52/52; sintaxis de app/SW y diff correctos. Shell v53: 131 recursos, 7 111 130 bytes sin comprimir, excluida la entrada raíz.
+- Chromium en cuatro apariencias y anchos 320/390/844/1440: Guía, Más e Inicio sin desbordamiento ni errores JS; cuadrícula y siete fechas del gráfico verificadas con gasto sintético, incluida la fecha e importe del pico. Privacidad oculta el gráfico.
+- SW controlando, DPR 2 y red desactivada: Guía (7 imágenes) y Más (11) recargaron con imágenes decodificadas. Tarjeta unificada de respaldo y gráfico inspeccionados visualmente. Safari/Android físicos pendientes.

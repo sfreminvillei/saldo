@@ -13,9 +13,9 @@
 - EXT-A **APROBADA** por el usuario tras revisar la galería («Sí, lo revisé y me gustaría que lo aplicaras en la página»); checkpoint `aae8e1e`.
 - EXT-B **APROBADA**: el usuario revisó la página y pidió continuar («Sí se ve bien continúa con la siguiente fase»); checkpoint `1a3041a`.
 - EXT-C **APROBADA**: el usuario revisó las imágenes y pidió seguir («Todo se ve bien. Podemos seguir con la siguiente»); checkpoint `9c2f53d`. Imágenes adicionales quedaron como idea futura, sin ampliar esta expansión.
-- Subfase actual: **EXT-D EN_REVISION** en rama `implementacion/ext-d-validacion`. Sin cambios de producto: cuatro apariencias × cinco anchos × cuatro rutas, privacidad, imágenes, alt y recarga offline verificados; `npm test` 52/52. Shell v52: 128 recursos / 6 576 058 bytes. Prueba física del usuario pendiente; ver `REPORTE-EXT-D.md`. No avanzar automáticamente al plan maestro.
+- Subfase actual: **EXT-D EN_REVISION** en rama `implementacion/ext-d-validacion`. Corrección solicitada: Guía sin brújula final ni ilustración repetida en el paso 2; brújula en Modo de uso; respaldo local y Drive reunidos en una tarjeta con una sola imagen; gráfico diario con cuadrícula, fechas y pico. `npm test` 52/52; cuatro apariencias, anchos 320–1440, privacidad y recarga offline comprobados en Chromium. Shell v53: 131 recursos / 7 111 130 bytes sin comprimir (sin contar la entrada raíz). Vista previa nueva: `saldo/ext-d-ajuste-preview` en `saldo-preview`. Revisión física del usuario pendiente; ver `REPORTE-EXT-D.md`. No avanzar automáticamente al plan maestro.
 - Referencia fuera del repositorio: `/workspace/saldo-reference/expansion/paquete/SALDO-Expansion-Ilustraciones-v1.0/`. Diez obras nuevas: ocho usadas, dos alternativas no copiadas; ocho WebP v1 idénticos a los aprobados. Pendiente logotipo oficial de Google Drive (no incluido en el paquete).
-- Observación del usuario: en escritorio horizontal, la ilustración actual de Planificación deja una gran zona vacía a la derecha. Resolver disposición integral y sin recorte en EXT-C; en EXT-A no se cambia CSS.
+- La composición horizontal de Planificación se resolvió en EXT-C y fue revisada por el usuario.
 
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
 | Fase | Estado | Evidencia y checkpoint | Aprobación explícita |

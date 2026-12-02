@@ -222,12 +222,33 @@ function renderHomeCharts(currency) {
   const maximum = Math.max(...values);
   if (maximum > 0) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 420 160'); svg.setAttribute('role', 'img');
+    svg.setAttribute('viewBox', '0 0 420 180'); svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', `Gasto bruto diario de los últimos siete días en ${currency}; cifras en la lista siguiente`);
+    for (const y of [20, 80, 140]) {
+      const grid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      grid.setAttribute('x1', '20'); grid.setAttribute('x2', '398'); grid.setAttribute('y1', String(y)); grid.setAttribute('y2', String(y));
+      grid.setAttribute('stroke', 'var(--line)'); grid.setAttribute('stroke-width', '1'); svg.append(grid);
+    }
+    days.forEach((date, index) => {
+      const x = 20 + index * 63;
+      const grid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      grid.setAttribute('x1', String(x)); grid.setAttribute('x2', String(x)); grid.setAttribute('y1', '20'); grid.setAttribute('y2', '140');
+      grid.setAttribute('stroke', 'var(--line)'); grid.setAttribute('stroke-width', '1'); svg.append(grid);
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', String(x)); label.setAttribute('y', '163'); label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('fill', 'var(--saldo-muted)'); label.setAttribute('font-size', '13');
+      label.textContent = `${date.slice(8)}/${date.slice(5, 7)}`; svg.append(label);
+    });
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     line.setAttribute('points', values.map((value, index) => `${20 + index * 63},${140 - value / maximum * 120}`).join(' '));
     line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--saldo-mid)'); line.setAttribute('stroke-width', '4'); line.setAttribute('stroke-linecap', 'round'); line.setAttribute('stroke-linejoin', 'round');
-    svg.append(line); trend.append(svg);
+    svg.append(line);
+    values.forEach((value, index) => {
+      const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      point.setAttribute('cx', String(20 + index * 63)); point.setAttribute('cy', String(140 - value / maximum * 120));
+      point.setAttribute('r', '4'); point.setAttribute('fill', 'var(--saldo-mid)'); svg.append(point);
+    });
+    trend.append(svg, el('p', 'home-trend-peak', `Pico: ${formatDate(days[values.indexOf(maximum)])} · ${money(maximum, currency)}`));
     const details = el('ul', 'home-trend-values');
     days.forEach((date, index) => details.append(el('li', '', `${formatDate(date)}: ${money(values[index], currency)}`)));
     trend.append(details);
@@ -684,13 +705,12 @@ function renderGuide() {
     const link = el('a', 'text-button strong', `${linkText} →`); link.href = href; card.append(link); list.append(card);
   }
   list.children[0]?.prepend(editorialIllustration('cuentas-reales', 'Billetera, tarjeta, efectivo y libro contable.'));
-  list.children[1]?.prepend(illustration('ahorro-fondos', 'Frasco con monedas y una planta.'));
+  list.children[1]?.prepend(editorialIllustration('primeros-pasos', 'Escalones con billetera, ahorro, lista de tareas y bandera.'));
   list.children[2]?.prepend(illustration('gastos-control', 'Cuaderno financiero, calculadora y pluma.'));
   list.children[3]?.prepend(editorialIllustration('distribucion-ingresos', 'Monedas que se distribuyen por varios canales hacia recipientes.'));
   list.children[4]?.prepend(illustration('metas-planes', 'Escalones de piedra conducen a una bandera dorada.'));
   list.children[5]?.prepend(editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'));
   main.append(list);
-  const compass = illustration('brujula-financiera', 'Brújula sobre un mapa, con montañas al fondo.'); compass.classList.add('guide-compass'); main.append(compass);
   main.append(el('p', 'muted account-note', 'Podés recorrer la guía cuando quieras. No altera tus datos ni requiere completar pasos.'));
 }
 
@@ -709,7 +729,7 @@ function renderMore() {
   privacy.append(privacyAction);
   main.append(privacy);
   const view = el('section', 'card settings-card'); view.append(el('h2', '', 'Modo de uso'), el('p', 'muted', state.preferences.viewMode === 'advanced' ? 'Modo avanzado: límites recurrentes, estadísticas y categorías anidadas.' : 'Modo simple: fondos y movimientos claros. Podés activar las herramientas avanzadas cuando las necesités.'));
-  view.append(illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), editorialFacts('Modo simple: fondos y movimientos.', 'Modo avanzado: límites, estadísticas y categorías anidadas.'), button(state.preferences.viewMode === 'advanced' ? 'Usar modo simple' : 'Activar modo avanzado', 'outline-button', 'toggle-view'));
+  view.append(illustration('brujula-financiera', 'Brújula sobre un mapa, con montañas al fondo.'), editorialFacts('Modo simple: fondos y movimientos.', 'Modo avanzado: límites, estadísticas y categorías anidadas.'), button(state.preferences.viewMode === 'advanced' ? 'Usar modo simple' : 'Activar modo avanzado', 'outline-button', 'toggle-view'));
   if (state.preferences.viewMode === 'advanced') { const links = el('div', 'settings-actions'); links.append(button('Ver estadísticas', 'text-button strong', 'open-reports'), button('Ver límites', 'text-button strong', 'open-limits')); view.append(links); }
   main.append(view);
   const accounts = el('section', 'card settings-card'); accounts.append(el('h2', '', 'Cuentas reales'), editorialIllustration('cuentas-reales', 'Billetera, tarjeta, efectivo y libro contable.'), el('p', 'muted', 'La cuenta muestra dónde está tu dinero (banco o efectivo). Los fondos muestran cuánto reservaste para cada propósito. Un gasto puede afectar ambos, sin duplicarse.'), editorialFacts('La cuenta representa dinero real.', 'Un gasto vinculado puede afectar cuenta y fondo una sola vez.'), button('Abrir cuentas', 'outline-button', 'open-accounts')); main.append(accounts);
@@ -746,7 +766,7 @@ function renderMore() {
   const persist = button('Solicitar almacenamiento persistente', 'text-button', 'persist-storage');
   backup.append(persist, el('p', 'muted', 'Borrar los datos de este sitio o cambiar de navegador puede quitar acceso a la copia local. Conservá un respaldo JSON.'));
   main.append(backup);
-  const drive = el('section', 'card settings-card drive-card'); drive.append(el('h2', '', 'Respaldo opcional en Google Drive'), editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'));
+  const drive = el('section', 'drive-subsection'); drive.append(el('h3', '', 'Respaldo opcional en Google Drive'));
   drive.append(el('p', 'muted', 'Se envían solo versiones confirmadas. Los archivos contienen tus finanzas sin cifrar. SALDO no guarda la sesión de Google y nunca elimina copias remotas.'));
   drive.append(editorialFacts('Solo se envían versiones confirmadas.', 'Los archivos remotos no están cifrados.'));
   const client = input('driveClientId', 'text', false); client.id = 'drive-client-id'; client.value = driveSettings.clientId; client.placeholder = 'ID de cliente OAuth web'; client.autocomplete = 'off'; client.spellcheck = false;
@@ -782,7 +802,7 @@ function renderMore() {
     }
     drive.append(list);
   }
-  main.append(drive);
+  backup.append(drive);
   const reset = el('section', 'card settings-card danger-zone'); reset.append(el('h2', '', 'Borrar datos de este dispositivo'), el('p', 'muted', 'Elimina los datos, borradores, configuraciones y copias pendientes guardadas en este navegador. No borra los JSON descargados, archivos vinculados ni copias ya subidas a Drive.')); reset.append(button('Borrar datos locales…', 'outline-button danger-button', 'open-reset')); main.append(reset);
   const info = el('section', 'card info-card'); info.append(el('h2', '', 'Tus datos'), editorialIllustration('guardado-local', 'Teléfono con carpeta confirmada y documentos almacenados.'), el('p', '', 'El guardado local funciona sin conexión. Conservá un respaldo JSON si querés recuperar todos tus datos en otro navegador.'), editorialFacts('Los datos locales funcionan sin conexión.', 'Conservá un JSON para recuperar todo en otro navegador.')); main.append(info);
   const brand = el('section', 'more-brand');

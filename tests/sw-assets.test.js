@@ -79,8 +79,8 @@ test('las cuatro ilustraciones y sus variantes 480 están disponibles sin conexi
   }
 });
 
-test('la expansión usada en Más tiene tres variantes WebP precargadas', () => {
-  for (const name of ['apariencia', 'categorias', 'cuentas-reales', 'distribucion-ingresos', 'guardado-local', 'planificacion', 'privacidad-visual', 'respaldo-recuperacion']) {
+test('las ilustraciones editoriales usadas tienen tres variantes WebP precargadas', () => {
+  for (const name of ['apariencia', 'categorias', 'cuentas-reales', 'distribucion-ingresos', 'guardado-local', 'planificacion', 'primeros-pasos', 'privacidad-visual', 'respaldo-recuperacion']) {
     for (const suffix of ['-480', '-960', '']) {
       const path = `./assets/saldo/ilustraciones/expansion/${name}${suffix}.webp?v=1`;
       assert.ok(assets.includes(path), `${path} debe estar disponible sin conexión`);
