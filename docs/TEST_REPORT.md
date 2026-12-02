@@ -234,3 +234,4 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test`: 52/52; sintaxis de app/SW y diff correctos. Shell v53: 131 recursos, 7 111 130 bytes sin comprimir, excluida la entrada raíz.
 - Chromium en cuatro apariencias y anchos 320/390/844/1440: Guía, Más e Inicio sin desbordamiento ni errores JS; cuadrícula y siete fechas del gráfico verificadas con gasto sintético, incluida la fecha e importe del pico. Privacidad oculta el gráfico.
 - SW controlando, DPR 2 y red desactivada: Guía (7 imágenes) y Más (11) recargaron con imágenes decodificadas. Tarjeta unificada de respaldo y gráfico inspeccionados visualmente. Safari/Android físicos pendientes.
+- El usuario aprobó EXT-D tras la revisión física el 02/12/2026; solicitó referencias monetarias en el eje Y del gráfico para una fase posterior autorizada. Los datos y pruebas del checkpoint `3822853` no se modificaron.

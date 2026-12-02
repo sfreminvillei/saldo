@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-EXT-D en revisión tras corrección: ilustraciones redistribuidas en Guía y Modo de uso sin duplicados próximos; respaldo local y Drive comparten tarjeta e imagen; Gasto diario identifica fechas y pico con cuadrícula. Cuatro apariencias, varios anchos, privacidad y offline comprobados; 52/52 pruebas. Ver `docs/implementacion/REPORTE-EXT-D.md`.
+EXT-D aprobada por el usuario: ilustraciones redistribuidas en Guía y Modo de uso; respaldo local y Drive comparten tarjeta e imagen; Gasto diario identifica fechas y pico con cuadrícula. Eje Y monetario solicitado para la siguiente fase autorizada. Cuatro apariencias, varios anchos, privacidad y offline comprobados; 52/52 pruebas. Ver `docs/implementacion/REPORTE-EXT-D.md`.
 
 EXT-C en revisión: seis pasos de Guía ilustrados, cabecera compartida con Primeros pasos y composición responsiva de Planificación. Movimientos no recibe bloque ficticio. Sin cambios financieros; 52/52 y offline. Ver `docs/implementacion/REPORTE-EXT-C.md`.
 

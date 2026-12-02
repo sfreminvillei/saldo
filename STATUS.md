@@ -1,6 +1,6 @@
 # SALDO — estado
 
-- EXT-D en revisión tras corrección solicitada: Guía sin brújula final ni imagen repetida en paso 2, brújula en Modo de uso, respaldo y Drive en una tarjeta con una imagen, y Gasto diario con guías/fechas/pico. Cuatro apariencias, 320–1440 px, privacidad y offline comprobados en Chromium; 52/52 pruebas. Prueba física pendiente. Ver `docs/implementacion/REPORTE-EXT-D.md`.
+- EXT-D aprobada por el usuario tras corregir Guía, Modo de uso, respaldo/Drive y Gasto diario; checkpoint `3822853`, 52/52 pruebas, privacidad y offline comprobados en Chromium. El eje Y monetario de Gasto diario queda solicitado para la siguiente fase autorizada. I07 del plan maestro sigue EN_REVISION. Ver `docs/implementacion/REPORTE-EXT-D.md`.
 - EXT-C en revisión: Guía con seis ilustraciones de pasos y cabecera coherente con Primeros pasos; Planificación integra imagen y encabezado en escritorio horizontal. Movimientos conserva su contenido vigente. 52/52 pruebas, Chromium y offline. Ver `docs/implementacion/REPORTE-EXT-C.md`.
 - EXT-B en revisión: imágenes editoriales y viñetas comprobables integradas en Más, sin tocar borrado ni lógica financiera; 52/52 pruebas, SW v51 y recarga offline de las imágenes. Logo oficial de Drive pendiente de obtener. Ver `docs/implementacion/REPORTE-EXT-B.md`.
 - Expansión editorial: EXT-A aprobada por el usuario. Tres volúmenes 7z, ZIP y 54 hashes verificados; diez obras inventariadas, 24 WebP necesarios preparados sin cambios de interfaz ni SW. I07 continúa EN_REVISION. Ver `docs/implementacion/REPORTE-EXT-A.md`.

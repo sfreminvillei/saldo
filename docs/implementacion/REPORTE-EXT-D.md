@@ -1,6 +1,6 @@
 # EXT-D — Validación integral (02/12/2026, Costa Rica)
 
-Estado: **EN_REVISION**. EXT-C aprobada por el usuario; base `9c2f53d`. Rama local `implementacion/ext-d-validacion`; corrección para `saldo/ext-d-ajuste-preview` en `sfreminvillei/saldo-preview`. I07 del plan maestro permanece EN_REVISION.
+Estado: **APROBADA** por el usuario el 02/12/2026 tras revisar la corrección («Sí, quedó bien, quedó excelente. Entonces ya apruebo esta faceta»). EXT-C aprobada antes; base `9c2f53d`, corrección en `3822853`. Rama de prueba `saldo/ext-d-ajuste-preview` de `sfreminvillei/saldo-preview`. I07 del plan maestro permanece EN_REVISION.
 
 ## Resultados
 
@@ -24,4 +24,4 @@ Estado: **EN_REVISION**. EXT-C aprobada por el usuario; base `9c2f53d`. Rama loc
 3. En Más, verificar que Respaldo y recuperación contiene al final el respaldo opcional de Drive, con una sola imagen y todos los controles.
 4. Con gastos recientes, comprobar guías, fechas y pico en Inicio → Gasto diario. Activar el ojo de privacidad. Tras cargar en línea, abrir Más y Guía sin conexión.
 
-Pendiente: validación física del usuario y aprobación de EXT-D. Después, resolver el estado de I07 del plan maestro antes de I08A; no avanzar automáticamente. Modelo recomendado para I08A por `MODELOS.md`: **Sol Medio**.
+La revisión física de EXT-D quedó aprobada por el usuario. Pidió añadir referencias monetarias al eje Y de Gasto diario durante la siguiente fase autorizada; ese ajuste no forma parte del checkpoint aprobado. Resolver el estado de I07 del plan maestro antes de I08A; no avanzar automáticamente. Modelo recomendado para I08A por `MODELOS.md`: **Sol Medio**.
