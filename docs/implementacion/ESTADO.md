@@ -8,6 +8,12 @@
 - Evidencias / tests / bloqueos: cuatro originales WebP y cuatro variantes 480 del kit corregido, comparación byte a byte. `npm test` 51/51, sintaxis y diff, Chromium 390/844/1440 sin desbordamiento y recarga offline con variantes 480 y originales. Shell v50: 104 recursos / 1 262 092 bytes. Revisión física del usuario pendiente; sin bloqueo técnico. Ver `REPORTE-I07.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
+## Expansión editorial complementaria
+- Solicitud nueva (02/12/2026): EXT-A → EXT-B → EXT-C → EXT-D, sin sustituir el plan maestro ni aprobar I07 automáticamente.
+- Subfase actual: **EXT-A BLOQUEADA** en rama local `implementacion/ext-a-inventario` desde I07 `3e63019`. El ZIP de Drive está identificado (`SALDO-Expansion-Ilustraciones-v1.0.zip`, 35 388 160 bytes), pero no está extraído en el proyecto ni fue posible transferirlo a este entorno. Faltan `docs/CODEX.md`, `docs/MAPEO.md`, galería e imágenes para inventario y validación; ver `REPORTE-EXT-A.md`.
+- Ubicación de referencia recomendada, fuera de la app y del repositorio: `/workspace/saldo-reference/expansion/SALDO-Expansion-Ilustraciones-v1.0.zip`; extraer en `/workspace/saldo-reference/expansion/paquete/`. Copiar a `assets/saldo/ilustraciones/expansion/` únicamente los recursos que indique el mapeo validado en EXT-B/C.
+- Observación del usuario: en escritorio horizontal, la ilustración actual de Planificación deja una gran zona vacía a la derecha. Resolver disposición integral y sin recorte en EXT-C; en EXT-A no se cambia CSS.
+
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
 | Fase | Estado | Evidencia y checkpoint | Aprobación explícita |
 |---|---|---|---|

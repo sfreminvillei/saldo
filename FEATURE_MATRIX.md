@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+Expansión editorial EXT-A: inventario pendiente por inaccesibilidad del ZIP; sin nuevas imágenes ni cambios funcionales. Se documentó el espacio vacío de Planificación horizontal para EXT-C. Ver `docs/implementacion/REPORTE-EXT-A.md`.
+
 I07 en revisión: cuatro ilustraciones oficiales WebP y variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y SW v50. 51/51 pruebas, variantes adaptativas y offline verificadas en Chromium. Ver `docs/implementacion/REPORTE-I07.md`.
 
 I06 en revisión: Aldo del kit montado en host dedicado; confirmación y privacidad explícitas, retorno, movimiento reducido y desmontaje. Ojo/crédito centrados y cifras Bodoni 700 en prueba. 50/50 pruebas, SW v49 offline. Ver `docs/implementacion/REPORTE-I06.md`.

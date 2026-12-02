@@ -1,5 +1,6 @@
 # SALDO — estado
 
+- Expansión editorial solicitada: EXT-A bloqueada hasta disponer del ZIP extraído y poder leer `docs/CODEX.md`/`docs/MAPEO.md`. I07 continúa EN_REVISION; la interfaz no se modificó. Ver `docs/implementacion/REPORTE-EXT-A.md`.
 - I07 en revisión: cuatro ilustraciones oficiales WebP con variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y caché offline v50. Shell: 104 recursos/1 262 092 bytes sin máximo fijo; 51/51 pruebas, Chromium 390/844/1440 y recarga offline. Revisión física pendiente. Ver `docs/implementacion/REPORTE-I07.md`.
 - I06 en revisión: Aldo oficial por eventos en encabezado, confirmación de creación y privacidad, transición 280 ms y desmontaje; ojo lateral y marca/crédito centrados, cifras Bodoni 700 para comparar. Shell v49: 96 recursos/575 529 bytes, 50/50 pruebas, Chromium 320–1440 y offline verificados. Revisión física pendiente. Ver `docs/implementacion/REPORTE-I06.md`.
 - I05 en revisión: 15 iconos oficiales × cuatro temas, navegación/fondos/movimientos y contextos de Más; filtros y botones horizontales contenidos; crédito Created by Ramiro Cruz Arcia. Shell v48: 95 recursos/570 030 bytes, 50/50 pruebas, Chromium 390–1440, cuatro temas y offline verificados. Android/iPhone físicos pendientes. Ver `docs/implementacion/REPORTE-I05.md`.
