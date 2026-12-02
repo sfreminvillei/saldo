@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+EXT-D en revisión: expansión editorial validada en cuatro apariencias y cinco anchos; imágenes con alt y sin roturas, control de privacidad y recarga offline comprobados. Sin cambios funcionales; 52/52 pruebas. Ver `docs/implementacion/REPORTE-EXT-D.md`.
+
 EXT-C en revisión: seis pasos de Guía ilustrados, cabecera compartida con Primeros pasos y composición responsiva de Planificación. Movimientos no recibe bloque ficticio. Sin cambios financieros; 52/52 y offline. Ver `docs/implementacion/REPORTE-EXT-C.md`.
 
 EXT-B en revisión: Más muestra imágenes en Privacidad, Modo de uso, Cuentas, Planificación, Distribución, Categorías, Guardado, Apariencia, Respaldo, Drive y Tus datos; Primeros pasos conserva la imagen aprobada. Borrar datos no recibe imagen ambigua. Sin cambios de datos/controles; 52/52 y offline comprobado. Ver `docs/implementacion/REPORTE-EXT-B.md`.
