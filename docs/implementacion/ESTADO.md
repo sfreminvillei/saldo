@@ -1,11 +1,11 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
-- Fase actual: I07
-- Estado: APROBADA. El usuario autorizó cerrar I07 si sus criterios estaban cumplidos y solicitó completar el eje Y de Gasto diario (02/12/2026). I08A aún NO_INICIADA.
+- Fase actual: I08A
+- Estado: EN_REVISION. El usuario cerró I07 y autorizó únicamente I08A (02/12/2026). I08B aún NO_INICIADA.
 - Última fase aprobada: I07 (02/12/2026).
-- Siguiente fase: I08A, pendiente de inicio en otro turno.
-- Rama / base / checkpoint: `implementacion/i07-cierre-eje-y` desde EXT-D aprobada `6a0d85a`; vista previa `saldo/i07-cierre-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
-- Evidencias / tests / bloqueos: las cuatro ilustraciones oficiales de I07 y variantes 480 permanecen sin edición; EXT-D aprobada confirmó su uso y disponibilidad offline. Cierre I07: eje Y del gasto diario con 0, mitad aproximada y máximo en la moneda del gráfico; último día sin recorte; selector de Drive coherente con la tarjeta unificada. `npm test` 52/52, sintaxis y diff correctos; Chromium 320/390/844/1440 sin desbordamiento, privacidad y recarga offline comprobadas. Shell v54: 131 recursos / 7 112 117 bytes sin comprimir, excluida la entrada raíz. Revisión física del eje Y pendiente; ver `REPORTE-I07.md`.
+- Siguiente fase después de aprobación: I08B.
+- Rama / base / checkpoint: `implementacion/i08a-brujula` desde I07 aprobado `2f8b1af`; vista previa `saldo/i08a-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
+- Evidencias / tests / bloqueos: Brújula 1.0 portada a módulos nativos, siete modelos, distribución editable y tres cálculos de autonomía, biblioteca y respaldo separado. `npm test` 57/57; sintaxis y diff correctos. Chromium 320/390/844/1440 en cinco secciones sin desbordamiento; edición, privacidad, JSON, conjunto financiero intacto y recarga offline verificados. Shell v55: 133 recursos / 7 150 795 bytes sin comprimir, excluida la entrada raíz. Revisión física del usuario pendiente; ver `REPORTE-I08A.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Expansión editorial complementaria
@@ -17,6 +17,7 @@
 - Ajuste solicitado tras EXT-D: referencias monetarias del eje Y de Gasto diario implementadas en el cierre de I07; importes exactos, privacidad y diseño adaptable conservados.
 - Referencia fuera del repositorio: `/workspace/saldo-reference/expansion/paquete/SALDO-Expansion-Ilustraciones-v1.0/`. Diez obras nuevas: nueve usadas tras la corrección de EXT-D, una alternativa no copiada; ocho WebP v1 idénticos a los aprobados. Pendiente logotipo oficial de Google Drive (no incluido en el paquete).
 - La composición horizontal de Planificación se resolvió en EXT-C y fue revisada por el usuario.
+- Empaquetado APK: el usuario decidió posponerlo hasta tener la versión final de la aplicación; no forma parte de I08A.
 
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
 | Fase | Estado | Evidencia y checkpoint | Aprobación explícita |
@@ -29,5 +30,6 @@
 | I05 | APROBADA CON RETOQUES ASIGNADOS A I06 | Iconos oficiales 15×4, filtros/botones horizontales, crédito; shell v48, 50/50, navegador y offline. | 02/12/2026, «me gusta mucho… los iconos se quedan bien… como falta la siguiente faceta» |
 | I06 | APROBADA | Aldo oficial, ojo/crédito centrados, cifras Bodoni 700; shell v49, 50/50, navegador y offline. | 02/12/2026, «OK, apruebo esta versión, sigamos pues con la siguiente faceta» |
 | I07 | APROBADA | Ilustraciones oficiales WebP, variantes 480; EXT-D validó su disposición. Cierre con eje Y, shell v54, 52/52; `REPORTE-I07.md`. | 02/12/2026, «Termina de aplicar lo que quedó pendiente de esa faceta I07… si no, pues ya la aprobás»; criterios verificados. |
+| I08A | EN_REVISION | Brújula nativa, siete modelos, autonomía, biblioteca y respaldo aislado; shell v55, 57/57; `REPORTE-I08A.md`. | Pendiente |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

@@ -15,6 +15,7 @@ import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } fr
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=15';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
+import { mountCompass } from './ui/compass.js?v=1';
 
 const main = document.querySelector('#main');
 const status = document.querySelector('#save-status');
@@ -722,11 +723,13 @@ function renderGuide() {
   list.children[5]?.prepend(editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'));
   main.append(list);
   main.append(el('p', 'muted account-note', 'Podés recorrer la guía cuando quieras. No altera tus datos ni requiere completar pasos.'));
+  const compassLink = el('a', 'outline-button', 'Abrir Brújula financiera'); compassLink.href = '#brujula'; main.append(compassLink);
 }
 
 function renderMore() {
   main.append(pageHeader('Más', 'Personalizá la experiencia y cuidá tus datos.'));
-  const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
+  const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide'));
+  const compassLink = el('a', 'text-button strong', 'Explorar Brújula financiera →'); compassLink.href = '#brujula'; guide.append(compassLink); main.append(guide);
   const privacy = el('section', 'card settings-card');
   privacy.append(el('h2', '', 'Privacidad visual'), editorialIllustration('privacidad-visual', 'Tarjetas con cantidades ocultas y un símbolo de ojo tachado.'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'), editorialFacts('Oculta importes solo en pantalla.', 'No cifra los datos guardados ni exportados.'));
   privacy.classList.add('privacy-card');
@@ -858,7 +861,7 @@ function render() {
   renderNotices();
   const current = route();
   main.dataset.route = current;
-  document.querySelectorAll('[data-nav]').forEach(link => { let active = (current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion', 'guia'].includes(current)) ? 'mas' : current); if (active === 'planes' && link.closest('.bottom-nav')) active = 'mas'; link.classList.toggle('active', link.dataset.nav === active); if (link.dataset.nav === active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-nav]').forEach(link => { let active = (current.startsWith('fondo/') || current.startsWith('limite/')) ? 'fondos' : (current.startsWith('meta/') || current.startsWith('deuda/') || current === 'planes') ? 'planes' : (current === 'buscar' ? 'movimientos' : (current.startsWith('cuenta/') || ['cuentas', 'estadisticas', 'distribucion', 'guia', 'brujula'].includes(current)) ? 'mas' : current); if (active === 'planes' && link.closest('.bottom-nav')) active = 'mas'; link.classList.toggle('active', link.dataset.nav === active); if (link.dataset.nav === active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
   if (current === 'inicio') renderHome();
   else if (current === 'registrar') renderRegister();
   else if (current === 'fondos') renderFunds();
@@ -872,6 +875,7 @@ function render() {
   else if (current === 'planes') renderPlans();
   else if (current === 'distribucion') renderDistribution();
   else if (current === 'guia') renderGuide();
+  else if (current === 'brujula') mountCompass(main, { privacyHidden });
   else if (current.startsWith('meta/')) renderGoal(current.slice(5));
   else if (current.startsWith('deuda/')) renderDebt(current.slice(6));
   else if (current === 'mas') renderMore();

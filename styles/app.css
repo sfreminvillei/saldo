@@ -427,6 +427,45 @@ main[data-route=mas]>.settings-card p{margin:0 0 8px}
 main[data-route=mas] .settings-card .saldo-illustration,main[data-route=mas] .info-card .saldo-illustration{width:100%;max-width:480px;margin:8px auto 12px;align-self:center}
 main[data-route=mas] .settings-facts{width:100%;margin:0 0 10px;padding-left:21px;color:var(--saldo-muted);font-size:14px;line-height:1.45}
 main[data-route=mas] .settings-facts li+li{margin-top:4px}
+.compass-page{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.compass-page .back-link{justify-self:start;margin:0}
+.compass-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:701px){.compass-header .privacy-toggle{display:none}}
+.compass-title{margin:0;font-size:clamp(26px,4vw,38px)}
+.compass-tabs{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px 0 8px}
+.compass-tab{border:1px solid var(--line);border-radius:999px;background:var(--saldo-paper);color:var(--saldo-ink);padding:9px 14px;white-space:nowrap;cursor:pointer;font:700 14px var(--saldo-sans)}
+.compass-tab.active{background:var(--saldo-ink);color:var(--saldo-paper)}
+.compass-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+.compass-card{min-width:0;margin:0;padding:clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px}
+.compass-card>*{min-width:0;max-width:100%;box-sizing:border-box}
+.compass-card .outline-button,.compass-card .primary-button{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.compass-card h2{font-size:21px;margin:0}
+.compass-card h3{font-size:16px;margin:8px 0 0}
+.compass-card p{margin:0;line-height:1.5}
+.compass-hero-art{width:100%;max-width:420px;margin:0}
+.compass-field{display:grid;gap:5px;font-weight:700;font-size:13px;min-width:0}
+.compass-field input,.compass-field select,.compass-allocation input{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;background:var(--saldo-paper);color:var(--saldo-ink);padding:10px 12px;font:inherit}
+.compass-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.compass-ring{width:148px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--saldo-mid) var(--filled),var(--line) 0)}
+.compass-ring strong{width:68%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--saldo-paper);font-size:19px}
+.compass-breakdown{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.compass-allocations{display:grid;gap:4px}
+.compass-allocation{display:grid;grid-template-columns:minmax(0,1fr) 82px minmax(100px,auto);align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.compass-allocation strong{text-align:right;overflow-wrap:anywhere}
+.compass-table{overflow:auto;max-width:100%}
+.compass-table table{border-collapse:collapse;min-width:670px;width:100%;font-size:13px}
+.compass-table th,.compass-table td{padding:9px;text-align:left;border-bottom:1px solid var(--line)}
+.compass-metric{font:700 clamp(22px,3vw,30px) var(--saldo-serif);overflow-wrap:anywhere}
+.compass-progress{height:11px;border-radius:99px;background:var(--line);overflow:hidden}
+.compass-progress span{display:block;height:100%;border-radius:99px;background:var(--saldo-mid)}
+.compass-page svg{display:block;width:100%;max-height:300px}
+.compass-actions{display:flex;flex-wrap:wrap;gap:9px}
+.compass-message,.compass-warning{color:var(--saldo-alert);font-weight:700}
+.compass-ok{color:var(--saldo-positive);font-weight:700}
+.compass-disclaimer{font-size:12px;padding:12px 0}
+.compass-card details{border-top:1px solid var(--line);padding:10px 0}
+.compass-card summary{cursor:pointer;font-weight:700}
+@media(max-width:700px){.compass-tabs{flex-wrap:wrap;overflow:visible}.compass-tab{font-size:13px;padding:7px 11px}.compass-grid{grid-template-columns:1fr}.compass-allocation{grid-template-columns:minmax(0,1fr) 70px minmax(78px,auto);gap:6px;font-size:12px}}
 .filters,.filters input,.filters select{min-width:0;max-width:100%;box-sizing:border-box}
 main[data-route=mas] .settings-card button,main[data-route=mas] .settings-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 main[data-route=mas] .settings-actions{min-width:0;flex-wrap:wrap}

@@ -241,3 +241,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - Las ilustraciones oficiales no cambiaron. `npm test`: 52/52; sintaxis de app/SW y diff correctos. Shell v54: 131 recursos / 7 112 117 bytes sin comprimir, excluida la entrada raíz; +987 bytes frente a v53.
 - Chromium aislado con fondo y gasto sintéticos: eje Y con 0, mitad y máximo, siete fechas visibles, incluido el último día completo, a 320/390/844/1440 px. Sin desbordamiento ni errores JavaScript. Privacidad ocultó el gráfico y sus importes.
 - SW controlando y red desactivada: Inicio recargó con referencias del eje Y y datos sintéticos conservados. Navegación indicativa en Chromium aislado: primera 384 ms, repetida 163 ms, offline 145 ms. Safari/Android físicos pendientes.
+
+## I08A — Brújula educativa (02/12/2026)
+
+- `npm test` 57/57; sintaxis de los módulos nuevos, app y SW, y diff correctos. Siete modelos cotejados con el HTML original; cálculos de reserva, patrimonio y proyección con fixtures. Shell v55: 133 recursos / 7 150 795 bytes sin comprimir, excluida la entrada raíz.
+- Chromium aislado, cinco secciones a 320/390/844/1440 px sin desbordamiento ni errores JS; cuatro apariencias aplicadas desde Más y Brújula comprobada en móvil. Edición de porcentajes, cambio de modelo, exportación e importación JSON, privacidad visual y caso de almacenamiento local inválido verificados. Snapshot de IndexedDB de SALDO idéntico antes/después.
+- SW controlando y red desactivada: Brújula reabrió con escenario y pestañas, ilustración oficial decodificada. Navegación indicativa: primera 421 ms, repetida 133 ms, offline 123 ms. Android/Safari físicos pendientes.

@@ -1,5 +1,6 @@
 # SALDO — estado
 
+- I08A en revisión: Brújula educativa integrada con siete modelos fieles, distribución editable, calculadoras de autonomía, biblioteca y respaldo separado. Sin efectos en saldos; 57/57 pruebas, Chromium 320–1440, privacidad y offline. APK diferido hasta la versión final. Ver `docs/implementacion/REPORTE-I08A.md`.
 - I07 aprobada y cerrada tras EXT-D: cuatro ilustraciones oficiales intactas; eje Y monetario añadido a Gasto diario por solicitud del usuario. Shell v54, 52/52 pruebas, Chromium 320–1440, privacidad y offline verificados. I08A no iniciada. Ver `docs/implementacion/REPORTE-I07.md`.
 - EXT-D aprobada por el usuario tras corregir Guía, Modo de uso, respaldo/Drive y Gasto diario; checkpoint `3822853`, 52/52 pruebas, privacidad y offline comprobados en Chromium. El eje Y monetario de Gasto diario queda solicitado para la siguiente fase autorizada. I07 del plan maestro sigue EN_REVISION. Ver `docs/implementacion/REPORTE-EXT-D.md`.
 - EXT-C en revisión: Guía con seis ilustraciones de pasos y cabecera coherente con Primeros pasos; Planificación integra imagen y encabezado en escritorio horizontal. Movimientos conserva su contenido vigente. 52/52 pruebas, Chromium y offline. Ver `docs/implementacion/REPORTE-EXT-C.md`.
