@@ -5,7 +5,7 @@ Estado: **BLOQUEADA**. Rama local `implementacion/ext-a-inventario`, base I07 `3
 ## Fuente y acceso
 
 - Drive identificó `SALDO-Expansion-Ilustraciones-v1.0.zip`, MIME `application/zip`, 35 388 160 bytes, ID `1uRtugLYg7kIDE6nqZzWBgz8pjFYitz3W`.
-- No existe copia extraída en `/workspace`. La descarga autenticada devolvió una referencia temporal que respondió HTTP 403 desde este entorno; la transferencia de archivos subidos admite hasta 32 MiB y rechazó este ZIP; la lectura directa del conector y la apertura en navegador fallaron por transporte/red. No se recibió ningún byte útil del ZIP.
+- No existe copia extraída en `/workspace`. La descarga autenticada devolvió una referencia temporal que respondió HTTP 403 desde este entorno; la transferencia de archivos subidos admite hasta 32 MiB y rechazó este ZIP; la lectura directa del conector y la apertura en navegador fallaron por transporte/red. La política de red del entorno solo habilita registros de paquetes y GitHub; bloquea `sdmntprcentralus.oaiusercontent.com`, dominio temporal de entrega. Se solicitó agregar únicamente ese dominio y el sistema rechazó la solicitud porque la configuración publicada no permite ampliar ese acceso. No se recibió ningún byte útil del ZIP.
 - Por ello **no se han leído** `docs/CODEX.md`, `docs/MAPEO.md` ni la galería; no se pueden confirmar estructura, nombres, número de imágenes, variantes, reutilizaciones ni el uso exacto del logotipo de Google Drive. No inferirlos de la lista de secciones del pedido.
 
 ## Ubicación y preparación

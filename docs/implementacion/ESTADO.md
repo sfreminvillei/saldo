@@ -10,7 +10,7 @@
 
 ## Expansión editorial complementaria
 - Solicitud nueva (02/12/2026): EXT-A → EXT-B → EXT-C → EXT-D, sin sustituir el plan maestro ni aprobar I07 automáticamente.
-- Subfase actual: **EXT-A BLOQUEADA** en rama local `implementacion/ext-a-inventario` desde I07 `3e63019`. El ZIP de Drive está identificado (`SALDO-Expansion-Ilustraciones-v1.0.zip`, 35 388 160 bytes), pero no está extraído en el proyecto ni fue posible transferirlo a este entorno. Faltan `docs/CODEX.md`, `docs/MAPEO.md`, galería e imágenes para inventario y validación; ver `REPORTE-EXT-A.md`.
+- Subfase actual: **EXT-A BLOQUEADA** en rama local `implementacion/ext-a-inventario` desde I07 `3e63019`. El ZIP de Drive está identificado (`SALDO-Expansion-Ilustraciones-v1.0.zip`, 35 388 160 bytes), pero no está extraído ni fue posible transferirlo: la red bloquea el dominio temporal de entrega; la solicitud de habilitarlo fue rechazada por la configuración publicada, y la alternativa de archivos subidos limita cada transferencia a 32 MiB. Faltan `docs/CODEX.md`, `docs/MAPEO.md`, galería e imágenes para inventario; ver `REPORTE-EXT-A.md`.
 - Ubicación de referencia recomendada, fuera de la app y del repositorio: `/workspace/saldo-reference/expansion/SALDO-Expansion-Ilustraciones-v1.0.zip`; extraer en `/workspace/saldo-reference/expansion/paquete/`. Copiar a `assets/saldo/ilustraciones/expansion/` únicamente los recursos que indique el mapeo validado en EXT-B/C.
 - Observación del usuario: en escritorio horizontal, la ilustración actual de Planificación deja una gran zona vacía a la derecha. Resolver disposición integral y sin recorte en EXT-C; en EXT-A no se cambia CSS.
 
