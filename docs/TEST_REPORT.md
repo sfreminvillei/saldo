@@ -211,3 +211,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 
 - `npm test`: 51/51; `git diff --check`: correcto. Código, interfaz y SW sin cambios.
 - Las tres partes 7z subidas abrieron y pasaron `7za t`; ZIP interno pasó `unzip -t`. `sha256sum -c`: 54/54. Diez obras nuevas (30 WebP) y ocho referencias v1; estas últimas idénticas a los assets aprobados. 24 WebP necesarios preparados y comparados byte a byte. Galería inspeccionada. EXT-A EN_REVISION; offline y visual integrado corresponden a EXT-B/C/D.
+
+## EXT-B — Ilustraciones en Más (02/12/2026)
+
+- `npm test`: 52/52; sintaxis de app, SW y test, y `git diff --check`: correctos. Test nuevo exige las 24 variantes WebP de expansión en el shell; cierre de módulos y demás pruebas conservadas.
+- Chromium aislado `127.0.0.1:4209/#mas` a 390/844/1440 px: 12 imágenes visibles decodificadas, 17 botones presentes, sin desbordamiento horizontal ni errores JS. Captura a 844 px inspeccionada.
+- Con SW v51 controlando y red desactivada, Más recargó con 12 imágenes decodificadas a DPR 2. Shell: 128 recursos / 6 576 058 bytes sin comprimir. Logo oficial Drive no descargable desde `www.gstatic.com` en este entorno; no se usó sustituto. Safari/Android físicos y prueba integral quedan pendientes.

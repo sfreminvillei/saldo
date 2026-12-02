@@ -78,3 +78,15 @@ test('las cuatro ilustraciones y sus variantes 480 están disponibles sin conexi
     }
   }
 });
+
+test('la expansión usada en Más tiene tres variantes WebP precargadas', () => {
+  for (const name of ['apariencia', 'categorias', 'cuentas-reales', 'distribucion-ingresos', 'guardado-local', 'planificacion', 'privacidad-visual', 'respaldo-recuperacion']) {
+    for (const suffix of ['-480', '-960', '']) {
+      const path = `./assets/saldo/ilustraciones/expansion/${name}${suffix}.webp?v=1`;
+      assert.ok(assets.includes(path), `${path} debe estar disponible sin conexión`);
+      const data = readFileSync(resolve(root, path.slice(2).split('?')[0]));
+      assert.equal(data.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+});

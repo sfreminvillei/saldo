@@ -74,6 +74,22 @@ function illustration(name, alt) {
   image.sizes = '(max-width: 700px) 100vw, 360px'; image.alt = alt; image.loading = 'lazy'; image.decoding = 'async';
   figure.append(image); return figure;
 }
+function editorialIllustration(name, alt) {
+  const figure = el('figure', 'saldo-illustration settings-illustration');
+  const image = el('img');
+  const path = `assets/saldo/ilustraciones/expansion/${name}`;
+  image.src = `${path}.webp?v=1`;
+  image.srcset = `${path}-480.webp?v=1 480w, ${path}-960.webp?v=1 960w, ${path}.webp?v=1 1672w`;
+  image.sizes = '(max-width: 700px) calc(100vw - 48px), 480px';
+  image.width = 1672; image.height = 941; image.alt = alt;
+  image.loading = 'lazy'; image.decoding = 'async';
+  figure.append(image); return figure;
+}
+function editorialFacts(...items) {
+  const list = el('ul', 'settings-facts');
+  items.forEach(item => list.append(el('li', '', item)));
+  return list;
+}
 function kitIcon(name) {
   const wrap = el('span', 'kit-icon'); wrap.setAttribute('aria-hidden', 'true');
   for (const theme of ['ec', 'hc', 'ed', 'hd']) {
@@ -676,7 +692,7 @@ function renderMore() {
   main.append(pageHeader('Más', 'Personalizá la experiencia y cuidá tus datos.'));
   const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
   const privacy = el('section', 'card settings-card');
-  privacy.append(el('h2', '', 'Privacidad visual'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'));
+  privacy.append(el('h2', '', 'Privacidad visual'), editorialIllustration('privacidad-visual', 'Tarjetas con cantidades ocultas y un símbolo de ojo tachado.'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'), editorialFacts('Oculta importes solo en pantalla.', 'No cifra los datos guardados ni exportados.'));
   privacy.classList.add('privacy-card');
   const privacyAction = button('', 'privacy-toggle', 'toggle-privacy');
   privacyAction.setAttribute('aria-label', privacyHidden ? 'Mostrar cantidades' : 'Ocultar cantidades');
@@ -687,31 +703,33 @@ function renderMore() {
   privacy.append(privacyAction);
   main.append(privacy);
   const view = el('section', 'card settings-card'); view.append(el('h2', '', 'Modo de uso'), el('p', 'muted', state.preferences.viewMode === 'advanced' ? 'Modo avanzado: límites recurrentes, estadísticas y categorías anidadas.' : 'Modo simple: fondos y movimientos claros. Podés activar las herramientas avanzadas cuando las necesités.'));
-  view.append(button(state.preferences.viewMode === 'advanced' ? 'Usar modo simple' : 'Activar modo avanzado', 'outline-button', 'toggle-view'));
+  view.append(illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), editorialFacts('Modo simple: fondos y movimientos.', 'Modo avanzado: límites, estadísticas y categorías anidadas.'), button(state.preferences.viewMode === 'advanced' ? 'Usar modo simple' : 'Activar modo avanzado', 'outline-button', 'toggle-view'));
   if (state.preferences.viewMode === 'advanced') { const links = el('div', 'settings-actions'); links.append(button('Ver estadísticas', 'text-button strong', 'open-reports'), button('Ver límites', 'text-button strong', 'open-limits')); view.append(links); }
   main.append(view);
-  const accounts = el('section', 'card settings-card'); accounts.append(el('h2', '', 'Cuentas reales'), el('p', 'muted', 'La cuenta muestra dónde está tu dinero (banco o efectivo). Los fondos muestran cuánto reservaste para cada propósito. Un gasto puede afectar ambos, sin duplicarse.'), button('Abrir cuentas', 'outline-button', 'open-accounts')); main.append(accounts);
-  const planning = el('section', 'card settings-card'); planning.append(el('h2', '', 'Planificación'), el('p', 'muted', 'Seguí metas, deudas y vencimientos sin confundirlos con dinero ya gastado.'), button('Abrir planificación', 'outline-button', 'open-plans')); main.append(planning);
-  const distribution = el('section', 'card settings-card'); distribution.append(el('h2', '', 'Distribución de ingresos'), el('p', 'muted', 'Después de registrar un ingreso en una cuenta, elegí qué parte querés reservar en cada fondo o meta. El saldo de la cuenta no cambia al organizarlo.'), button('Abrir distribución', 'outline-button', 'open-distribution')); main.append(distribution);
+  const accounts = el('section', 'card settings-card'); accounts.append(el('h2', '', 'Cuentas reales'), editorialIllustration('cuentas-reales', 'Billetera, tarjeta, efectivo y libro contable.'), el('p', 'muted', 'La cuenta muestra dónde está tu dinero (banco o efectivo). Los fondos muestran cuánto reservaste para cada propósito. Un gasto puede afectar ambos, sin duplicarse.'), editorialFacts('La cuenta representa dinero real.', 'Un gasto vinculado puede afectar cuenta y fondo una sola vez.'), button('Abrir cuentas', 'outline-button', 'open-accounts')); main.append(accounts);
+  const planning = el('section', 'card settings-card'); planning.append(el('h2', '', 'Planificación'), editorialIllustration('planificacion', 'Escalera hacia una meta y mapa de etapas.'), el('p', 'muted', 'Seguí metas, deudas y vencimientos sin confundirlos con dinero ya gastado.'), editorialFacts('Reuní metas, deudas y vencimientos.', 'Un vencimiento pendiente no cuenta como gasto.'), button('Abrir planificación', 'outline-button', 'open-plans')); main.append(planning);
+  const distribution = el('section', 'card settings-card'); distribution.append(el('h2', '', 'Distribución de ingresos'), editorialIllustration('distribucion-ingresos', 'Monedas que se distribuyen por varios canales hacia recipientes.'), el('p', 'muted', 'Después de registrar un ingreso en una cuenta, elegí qué parte querés reservar en cada fondo o meta. El saldo de la cuenta no cambia al organizarlo.'), editorialFacts('Primero registrá el ingreso.', 'Distribuirlo no cambia el saldo de la cuenta.'), button('Abrir distribución', 'outline-button', 'open-distribution')); main.append(distribution);
   const card = el('section', 'card settings-card');
-  card.append(el('h2', '', 'Categorías'));
-  const description = el('p', 'muted', 'Clasificá tus gastos y encontralos más fácilmente.'); card.append(description);
+  card.append(el('h2', '', 'Categorías'), editorialIllustration('categorias', 'Objetos cotidianos agrupados por vivienda, alimentación, transporte, salud y ocio.'));
+  const description = el('p', 'muted', 'Clasificá tus gastos y encontralos más fácilmente.'); card.append(description, editorialFacts('Organizá gastos por categoría.', 'Editá o archivá categorías existentes.'));
   const list = el('div', 'category-list');
   categoryChoices(true).forEach(([id, label, depth]) => { const category = state.categories.find(item => item.id === id); const item = el('div', 'category-item'); item.style.paddingLeft = `${Math.min(depth, 4) * 18}px`; const dot = el('span', 'fund-dot'); dot.style.background = category.color; item.append(dot, el('span', '', label), button('Editar', 'text-button', 'edit-category', id), button(category.archivedAt ? 'Reactivar' : 'Archivar', 'text-button', 'archive-category', id)); list.append(item); });
   card.append(list, button('+ Nueva categoría', 'outline-button', 'new-category'));
   main.append(card);
   const save = el('section', 'card settings-card');
-  save.append(el('h2', '', 'Guardado'));
+  save.append(el('h2', '', 'Guardado'), editorialIllustration('guardado-local', 'Teléfono con carpeta confirmada y documentos almacenados.'));
   const modeSelect = select('mode', [['automatic', 'Automático'], ['manual', 'Manual']]); modeSelect.id = 'mode-select'; modeSelect.value = mode;
   save.append(field('Modo de guardado', modeSelect), el('p', 'muted', mode === 'manual' ? 'Cada cambio queda como borrador recuperable en este navegador hasta que elijas Guardar ahora.' : 'Cada operación confirmada se guarda de inmediato en este navegador.'));
+  save.append(editorialFacts('Automático guarda operaciones confirmadas.', 'Manual conserva un borrador hasta que elijas guardar.'));
   if (draft && !recoveryChoice && !conflict) { const row = el('div', 'settings-actions'); row.append(button('Guardar ahora', 'primary-button', 'save-now'), button('Descartar borrador', 'outline-button', 'discard-draft')); save.append(row); }
   main.append(save);
-  const appearance = el('section', 'card settings-card'); appearance.append(el('h2', '', 'Apariencia'));
+  const appearance = el('section', 'card settings-card'); appearance.append(el('h2', '', 'Apariencia'), editorialIllustration('apariencia', 'Muestras de color y escenas de día y noche.'));
   const theme = select('theme', [['ec', 'Editorial claro'], ['hc', 'Horizonte claro'], ['ed', 'Editorial oscuro'], ['hd', 'Horizonte oscuro'], ['system', 'Seguir sistema (familia anterior)']]); theme.id = 'theme-select'; theme.value = appearanceForPicker(state.preferences.theme, state.preferences.accent, matchMedia('(prefers-color-scheme: dark)').matches);
   appearance.append(field('Apariencia', theme), el('p', 'muted', 'Al elegir una apariencia verás sus colores de inmediato. Aplicar guarda la elección en este navegador.'), button('Aplicar apariencia', 'outline-button', 'apply-theme'));
+  appearance.append(editorialFacts('Elegí entre cuatro apariencias oficiales.', 'Aplicar guarda la elección en este navegador.'));
   if (['light', 'dark', 'system'].includes(state.preferences.theme)) appearance.append(el('p', 'muted', 'La preferencia anterior y su acento permanecen en tus datos hasta que elijas guardar una apariencia oficial.'));
   main.append(appearance);
-  const backup = el('section', 'card settings-card backup-card'); const backupTitle = el('h2', 'kit-heading'); backupTitle.append(kitIcon('respaldo'), 'Respaldo y recuperación'); backup.append(backupTitle, el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'));
+  const backup = el('section', 'card settings-card backup-card'); const backupTitle = el('h2', 'kit-heading'); backupTitle.append(kitIcon('respaldo'), 'Respaldo y recuperación'); backup.append(backupTitle, editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'), editorialFacts('JSON conserva el conjunto completo.', 'CSV cubre movimientos simples y no restaura todo SALDO.'));
   const actions = el('div', 'settings-actions');
   actions.append(button('Descargar JSON', 'outline-button', 'export-json'), button('Descargar CSV', 'outline-button', 'export-csv'), button('Guardar en archivo', 'outline-button', 'save-file'), button('Importar JSON', 'outline-button', 'import-json'), button('Importar CSV', 'outline-button', 'import-csv'), button('Restaurar copia previa', 'text-button', 'restore-before-import'));
   if (migrationRecovery) actions.append(button(migrationRecovery === 'before-v6' ? 'Revisar copia anterior a 4B' : migrationRecovery === 'before-v5' ? 'Revisar copia anterior a 4A' : 'Revisar copia anterior a 2B', 'text-button', 'restore-migration'));
@@ -722,8 +740,9 @@ function renderMore() {
   const persist = button('Solicitar almacenamiento persistente', 'text-button', 'persist-storage');
   backup.append(persist, el('p', 'muted', 'Borrar los datos de este sitio o cambiar de navegador puede quitar acceso a la copia local. Conservá un respaldo JSON.'));
   main.append(backup);
-  const drive = el('section', 'card settings-card drive-card'); drive.append(el('h2', '', 'Respaldo opcional en Google Drive'));
+  const drive = el('section', 'card settings-card drive-card'); drive.append(el('h2', '', 'Respaldo opcional en Google Drive'), editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'));
   drive.append(el('p', 'muted', 'Se envían solo versiones confirmadas. Los archivos contienen tus finanzas sin cifrar. SALDO no guarda la sesión de Google y nunca elimina copias remotas.'));
+  drive.append(editorialFacts('Solo se envían versiones confirmadas.', 'Los archivos remotos no están cifrados.'));
   const client = input('driveClientId', 'text', false); client.id = 'drive-client-id'; client.value = driveSettings.clientId; client.placeholder = 'ID de cliente OAuth web'; client.autocomplete = 'off'; client.spellcheck = false;
   drive.append(field('ID de cliente OAuth', client));
   const controls = el('div', 'settings-actions');
@@ -759,7 +778,7 @@ function renderMore() {
   }
   main.append(drive);
   const reset = el('section', 'card settings-card danger-zone'); reset.append(el('h2', '', 'Borrar datos de este dispositivo'), el('p', 'muted', 'Elimina los datos, borradores, configuraciones y copias pendientes guardadas en este navegador. No borra los JSON descargados, archivos vinculados ni copias ya subidas a Drive.')); reset.append(button('Borrar datos locales…', 'outline-button danger-button', 'open-reset')); main.append(reset);
-  const info = el('section', 'card info-card'); info.append(el('h2', '', 'Tus datos'), el('p', '', 'El guardado local funciona sin conexión. Conservá un respaldo JSON si querés recuperar todos tus datos en otro navegador.')); main.append(info);
+  const info = el('section', 'card info-card'); info.append(el('h2', '', 'Tus datos'), editorialIllustration('guardado-local', 'Teléfono con carpeta confirmada y documentos almacenados.'), el('p', '', 'El guardado local funciona sin conexión. Conservá un respaldo JSON si querés recuperar todos tus datos en otro navegador.'), editorialFacts('Los datos locales funcionan sin conexión.', 'Conservá un JSON para recuperar todo en otro navegador.')); main.append(info);
   const brand = el('section', 'more-brand');
   const artwork = el('div', 'more-brand-art'); artwork.setAttribute('role', 'img'); artwork.setAttribute('aria-label', 'saldo.');
   for (const theme of ['ec', 'hc', 'ed', 'hd']) {

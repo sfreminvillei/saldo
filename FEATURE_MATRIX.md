@@ -1,6 +1,8 @@
 # Matriz de funcionalidades
 
-Expansión editorial EXT-A en revisión: 30 WebP nuevos validados, 24 preparados para el mapeo vigente; sin cambios visuales ni funcionales. Vacío de Planificación horizontal asignado a EXT-C. Ver `docs/implementacion/REPORTE-EXT-A.md`.
+EXT-B en revisión: Más muestra imágenes en Privacidad, Modo de uso, Cuentas, Planificación, Distribución, Categorías, Guardado, Apariencia, Respaldo, Drive y Tus datos; Primeros pasos conserva la imagen aprobada. Borrar datos no recibe imagen ambigua. Sin cambios de datos/controles; 52/52 y offline comprobado. Ver `docs/implementacion/REPORTE-EXT-B.md`.
+
+Expansión editorial EXT-A aprobada: 30 WebP nuevos validados, 24 preparados para el mapeo vigente; sin cambios visuales ni funcionales. Vacío de Planificación horizontal asignado a EXT-C. Ver `docs/implementacion/REPORTE-EXT-A.md`.
 
 I07 en revisión: cuatro ilustraciones oficiales WebP y variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y SW v50. 51/51 pruebas, variantes adaptativas y offline verificadas en Chromium. Ver `docs/implementacion/REPORTE-I07.md`.
 
