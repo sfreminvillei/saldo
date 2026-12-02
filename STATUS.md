@@ -1,5 +1,6 @@
 # SALDO — estado
 
+- EXT-C en revisión: Guía con seis ilustraciones de pasos y cabecera coherente con Primeros pasos; Planificación integra imagen y encabezado en escritorio horizontal. Movimientos conserva su contenido vigente. 52/52 pruebas, Chromium y offline. Ver `docs/implementacion/REPORTE-EXT-C.md`.
 - EXT-B en revisión: imágenes editoriales y viñetas comprobables integradas en Más, sin tocar borrado ni lógica financiera; 52/52 pruebas, SW v51 y recarga offline de las imágenes. Logo oficial de Drive pendiente de obtener. Ver `docs/implementacion/REPORTE-EXT-B.md`.
 - Expansión editorial: EXT-A aprobada por el usuario. Tres volúmenes 7z, ZIP y 54 hashes verificados; diez obras inventariadas, 24 WebP necesarios preparados sin cambios de interfaz ni SW. I07 continúa EN_REVISION. Ver `docs/implementacion/REPORTE-EXT-A.md`.
 - I07 en revisión: cuatro ilustraciones oficiales WebP con variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y caché offline v50. Shell: 104 recursos/1 262 092 bytes sin máximo fijo; 51/51 pruebas, Chromium 390/844/1440 y recarga offline. Revisión física pendiente. Ver `docs/implementacion/REPORTE-I07.md`.

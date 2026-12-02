@@ -416,6 +416,11 @@ main[data-route=mas]>.settings-card p{margin:0 0 8px}
 .saldo-illustration{margin:12px 0 20px;max-width:380px;border-radius:18px;overflow:hidden}
 .saldo-illustration img{display:block;width:100%;height:auto;object-fit:contain}
 .guide-card .saldo-illustration{width:100%;margin:2px 0 10px}
+.plan-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,42%);align-items:center;gap:24px;margin-bottom:24px}
+.plan-hero .page-header{margin:0;min-width:0}
+.plan-hero .saldo-illustration{width:100%;max-width:none;margin:0}
+.guide-compass{margin:24px 0 12px;max-width:300px}
+@media(max-width:700px){.plan-hero{grid-template-columns:1fr;gap:18px}.plan-hero .saldo-illustration{max-width:480px}}
 main[data-route=mas] .settings-card .saldo-illustration,main[data-route=mas] .info-card .saldo-illustration{width:100%;max-width:480px;margin:8px auto 12px;align-self:center}
 main[data-route=mas] .settings-facts{width:100%;margin:0 0 10px;padding-left:21px;color:var(--saldo-muted);font-size:14px;line-height:1.45}
 main[data-route=mas] .settings-facts li+li{margin-top:4px}

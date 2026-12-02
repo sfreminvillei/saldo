@@ -217,3 +217,8 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test`: 52/52; sintaxis de app, SW y test, y `git diff --check`: correctos. Test nuevo exige las 24 variantes WebP de expansión en el shell; cierre de módulos y demás pruebas conservadas.
 - Chromium aislado `127.0.0.1:4209/#mas` a 390/844/1440 px: 12 imágenes visibles decodificadas, 17 botones presentes, sin desbordamiento horizontal ni errores JS. Captura a 844 px inspeccionada.
 - Con SW v51 controlando y red desactivada, Más recargó con 12 imágenes decodificadas a DPR 2. Shell: 128 recursos / 6 576 058 bytes sin comprimir. Logo oficial Drive no descargable desde `www.gstatic.com` en este entorno; no se usó sustituto. Safari/Android físicos y prueba integral quedan pendientes.
+
+## EXT-C — Guía y Planificación (02/12/2026)
+
+- `npm test`: 52/52; sintaxis de app/SW y diff correctos. Chromium `127.0.0.1:4210` a 390/844/1440 px: Guía con ocho imágenes (cabecera, seis pasos y brújula), Planificación con una, Movimientos sin imagen añadida; todas decodificadas y sin desbordamiento ni errores JS. Captura de Planificación a 1440 px inspeccionada.
+- SW v52 controló el origen; Guía (ocho imágenes) y Planificación (una) reabrieron offline a DPR 2. Safari/Android físicos, cuatro temas y revisión integral quedan para EXT-D.

@@ -11,7 +11,8 @@
 ## Expansión editorial complementaria
 - Solicitud nueva (02/12/2026): EXT-A → EXT-B → EXT-C → EXT-D, sin sustituir el plan maestro ni aprobar I07 automáticamente.
 - EXT-A **APROBADA** por el usuario tras revisar la galería («Sí, lo revisé y me gustaría que lo aplicaras en la página»); checkpoint `aae8e1e`.
-- Subfase actual: **EXT-B EN_REVISION** en rama local `implementacion/ext-b-mas`. Ilustraciones y viñetas integradas en Más, con la imagen aprobada de Primeros pasos preservada. Shell v51: 128 recursos / 6 576 058 bytes; `npm test` 52/52, Chromium 390/844/1440 y offline. Logo oficial de Drive pendiente por bloqueo de red de `www.gstatic.com`; no se usó sustituto. Ver `REPORTE-EXT-B.md`. EXT-C solo tras aprobación.
+- EXT-B **APROBADA**: el usuario revisó la página y pidió continuar («Sí se ve bien continúa con la siguiente fase»); checkpoint `1a3041a`.
+- Subfase actual: **EXT-C EN_REVISION** en rama `implementacion/ext-c-guia-planificacion`. Guía con seis imágenes de pasos y cabecera igual a Primeros pasos; brújula aprobada conservada al final. Planificación con composición horizontal integrada; Movimientos sin imagen de planificación porque no existe el bloque explicativo indicado en MAPEO.md. `npm test` 52/52; Chromium 390/844/1440 y offline. Ver `REPORTE-EXT-C.md`. EXT-D solo tras aprobación.
 - Referencia fuera del repositorio: `/workspace/saldo-reference/expansion/paquete/SALDO-Expansion-Ilustraciones-v1.0/`. Diez obras nuevas: ocho preparadas, dos alternativas no copiadas; ocho WebP v1 idénticos a los aprobados. Pendiente logotipo oficial de Google Drive (no incluido en el paquete). EXT-B solo tras aprobación de EXT-A.
 - Observación del usuario: en escritorio horizontal, la ilustración actual de Planificación deja una gran zona vacía a la derecha. Resolver disposición integral y sin recorte en EXT-C; en EXT-A no se cambia CSS.
 
