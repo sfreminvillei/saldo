@@ -196,3 +196,7 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 
 - `npm test`: 50/50; `node --check src/app.js`, `node --check sw.js`, `git diff --check`: correctos. Los 60 SVG del kit coinciden byte a byte con la referencia; test nuevo exige los 15 diseños en cuatro temas dentro del shell.
 - Chromium aislado 4205 a 390/701/768/844/1024/1440 px: selectores de Movimientos y botones de Más sin desbordamiento. Las cuatro variantes de iconos cargaron; capturas de Movimientos/Más a 844 px inspeccionadas. Crédito visible. SW v48 reabrió Más sin conexión. Shell: 95 recursos/570 030 bytes sin comprimir. Revisión física pendiente.
+
+## I06 — Aldo y retoques (02/12/2026)
+
+- `npm test`: 50/50; `node --check` de app, Aldo y SW, `git diff --check`: correctos. Chromium 4206: estado original, privacidad y confirmación tras fondo sintético; retorno, navegación y movimiento reducido. 320/390/768/844/1440 px sin desbordamiento. SW v49 reabrió Aldo en Más sin conexión. Shell: 96 recursos/575 529 bytes sin comprimir. Safari físico pendiente.

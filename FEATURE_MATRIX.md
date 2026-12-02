@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+I06 en revisión: Aldo del kit montado en host dedicado; confirmación y privacidad explícitas, retorno, movimiento reducido y desmontaje. Ojo/crédito centrados y cifras Bodoni 700 en prueba. 50/50 pruebas, SW v49 offline. Ver `docs/implementacion/REPORTE-I06.md`.
+
 I05 en revisión: 15 diseños × cuatro temas del kit corregido instalados; navegación, fondos, cuentas, movimientos, guía y respaldo mapeados. Filtros horizontales contenidos y crédito final. 50/50 pruebas; SW v48 offline. Dos diseños de categorías sin asignación automática; fallback `heart` existente. Ver `docs/implementacion/REPORTE-I05.md`.
 
 I04B sigue en revisión tras cuarta corrección: lateral fijo durante scroll, privacidad visual con ojo accesible también en Más móvil y marca/eslogan alineados a la derecha; 49/49 pruebas y SW v47 sin conexión. Safari físico pendiente.

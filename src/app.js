@@ -14,6 +14,7 @@ import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeTo
 import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=15';
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=15';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
+import { mountAldo } from './ui/aldo.js?v=1';
 
 const main = document.querySelector('#main');
 const status = document.querySelector('#save-status');
@@ -38,6 +39,9 @@ let channel = null;
 let fileQueue = Promise.resolve();
 let busy = false;
 let privacyHidden = false;
+let aldo = null;
+let aldoFeedback = null;
+function playAldo(name) { aldoFeedback = { name, until: Date.now() + 1380 }; aldo?.play(name); }
 let driveSettings = { clientId: '', enabled: false, confirmed: null, queue: [] };
 let driveFiles = [];
 let driveReady = false;
@@ -118,7 +122,9 @@ function fundIcon(name) {
 
 function pageHeader(title, subtitle, action) {
   const header = el('header', 'page-header');
-  const copy = el('div'); copy.append(el('p', 'eyebrow', 'SALDO / FINANZAS PERSONALES'), el('h1', '', title));
+  const copy = el('div'); copy.append(el('p', 'eyebrow', 'SALDO / FINANZAS PERSONALES'));
+  const titleRow = el('div', 'page-title-row'); titleRow.append(el('h1', '', title));
+  const host = el('span', 'aldo-host'); host.setAttribute('role', 'img'); host.setAttribute('aria-label', 'Aldo'); titleRow.append(host); copy.append(titleRow);
   if (subtitle) copy.append(el('p', 'subtitle', subtitle));
   header.append(copy);
   if (action) header.append(action);
@@ -776,6 +782,7 @@ function renderNotices() {
 function render() {
   if (!state) return;
   updateTheme();
+  aldo?.destroy(); aldo = null;
   const privacyToggle = document.querySelector('.sidebar .privacy-toggle');
   const privacyLabel = privacyHidden ? 'Mostrar cantidades' : 'Ocultar cantidades';
   privacyToggle.setAttribute('aria-label', privacyLabel);
@@ -803,6 +810,7 @@ function render() {
   else if (current.startsWith('deuda/')) renderDebt(current.slice(6));
   else if (current === 'mas') renderMore();
   else location.hash = '#inicio';
+  const host = main.querySelector('.aldo-host'); if (host) { aldo = mountAldo(host); if (aldoFeedback?.until > Date.now()) aldo.play(aldoFeedback.name); }
 }
 
 function field(label, input) {
@@ -1266,6 +1274,7 @@ async function commit(command) {
       broadcastRevision(); queueFileBackup(committed); scheduleDriveBackup();
     }
     render();
+    if (['fund.create', 'account.create', 'goal.create'].includes(command.action)) playAldo('confirmacion');
     return true;
   } catch (error) {
     if (/Conflicto|otra pestaña|borrador cambió/i.test(error.message)) conflict = true;
@@ -1505,7 +1514,7 @@ document.addEventListener('click', async event => {
   const target = event.target.closest('[data-action]'); if (!target) return;
   const action = target.dataset.action, id = target.dataset.id;
   try {
-    if (action === 'toggle-privacy') { privacyHidden = !privacyHidden; render(); return; }
+    if (action === 'toggle-privacy') { privacyHidden = !privacyHidden; render(); playAldo('privacidad'); return; }
     if (action === 'recover-draft') { state = draft.state; recoveryChoice = false; setStatus('Borrador recuperado · pendiente de confirmar', 'pending'); render(); return; }
     if (action === 'discard-draft') { await discardCurrentDraft(); return; }
     if (action === 'save-now') { await saveNow(); return; }

@@ -418,3 +418,14 @@ main[data-route=mas] .settings-card button,main[data-route=mas] .settings-action
 main[data-route=mas] .settings-actions{min-width:0;flex-wrap:wrap}
 @media(min-width:701px) and (max-width:1100px){main[data-route=movimientos] .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}main[data-route=movimientos] .filters input{grid-column:1/-1;width:100%}main[data-route=movimientos] .filters select{width:100%;min-width:0;max-width:100%}main[data-route=mas] .settings-card,main[data-route=mas] .info-card{min-width:0}main[data-route=mas] .drive-item{flex-wrap:wrap}}
 @media(min-width:701px) and (max-width:800px){main[data-route=movimientos] .filters{grid-template-columns:minmax(0,1fr)}}
+
+/* I06: Aldo en el encabezado y ajustes de revisión. */
+.page-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.aldo-host{display:block;flex:none;width:42px;height:42px;color:var(--saldo-ink)}
+.aldo-host svg{display:block;width:100%;height:100%}
+.saldo-pose{opacity:0;transition:opacity 280ms ease-in-out}
+.saldo-pose.is-active{opacity:1}
+@media(prefers-reduced-motion:reduce){.saldo-pose{transition:none}}
+.side-footer{justify-content:center}
+.privacy-eye{transform:scale(.82)}
+.more-brand{align-items:center}

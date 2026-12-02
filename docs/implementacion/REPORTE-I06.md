@@ -1,0 +1,6 @@
+# I06 — Aldo y retoques aprobados (02/12/2026)
+
+- El usuario aprobó I05 («me gusta mucho… los iconos se quedan bien») y pidió integrar en I06 dos ajustes: ojo más pequeño y centrado en la barra lateral; marca/crédito centrados en Más. Se aplicaron. El área táctil del ojo sigue siendo de 44 px.
+- `mountAldo` se copió sin alterar del kit corregido. Se monta en un host dedicado del encabezado y se destruye al renderizar/navegar. Confirmar la creación de fondo/cuenta/meta activa `confirmacion`; la privacidad activa `privacidad`. No se anima automáticamente un gasto ni se muestra un valor financiero en Aldo. Transición de 280 ms y retorno automático; movimiento reducido sin transición.
+- Las cifras Bodoni Moda pasan de peso 600 a 700 para probar la legibilidad solicitada; la fuente oficial no cambió. El wordmark y sus proporciones no se modificaron.
+- `npm test`: 50/50; sintaxis y diff correctos. Chromium aislado 4206: poses original, privacidad y confirmación; repetición rápida, retorno y navegación sin errores; movimiento reducido con transición 0 s. A 320/390/768/844/1440 px no hubo desbordamiento. SW v49 reabrió Aldo en Más sin conexión; 96 recursos, 575 529 bytes sin comprimir. Revisión física de cuatro temas, tamaño de cifras, teclado y zoom pendiente. I06 **EN_REVISION**.
