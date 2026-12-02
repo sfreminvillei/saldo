@@ -24,4 +24,4 @@ Estado: **APROBADA** por el usuario el 02/12/2026 tras revisar la corrección (�
 3. En Más, verificar que Respaldo y recuperación contiene al final el respaldo opcional de Drive, con una sola imagen y todos los controles.
 4. Con gastos recientes, comprobar guías, fechas y pico en Inicio → Gasto diario. Activar el ojo de privacidad. Tras cargar en línea, abrir Más y Guía sin conexión.
 
-La revisión física de EXT-D quedó aprobada por el usuario. Pidió añadir referencias monetarias al eje Y de Gasto diario durante la siguiente fase autorizada; ese ajuste no forma parte del checkpoint aprobado. Resolver el estado de I07 del plan maestro antes de I08A; no avanzar automáticamente. Modelo recomendado para I08A por `MODELOS.md`: **Sol Medio**.
+La revisión física de EXT-D quedó aprobada por el usuario. El ajuste posterior del eje Y se implementó en el cierre de I07, sin alterar el checkpoint de EXT-D. Modelo recomendado para I08A por `MODELOS.md`: **Sol Medio**.

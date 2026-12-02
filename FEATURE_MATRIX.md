@@ -1,5 +1,6 @@
 # Matriz de funcionalidades
 
+- I07 aprobada: las cuatro ilustraciones oficiales permanecen intactas tras la expansión validada; Gasto diario muestra escala monetaria vertical, fechas, pico e importes exactos en lista, con privacidad y offline. 52/52 pruebas. I08A no iniciada. Ver `docs/implementacion/REPORTE-I07.md`.
 EXT-D aprobada por el usuario: ilustraciones redistribuidas en Guía y Modo de uso; respaldo local y Drive comparten tarjeta e imagen; Gasto diario identifica fechas y pico con cuadrícula. Eje Y monetario solicitado para la siguiente fase autorizada. Cuatro apariencias, varios anchos, privacidad y offline comprobados; 52/52 pruebas. Ver `docs/implementacion/REPORTE-EXT-D.md`.
 
 EXT-C en revisión: seis pasos de Guía ilustrados, cabecera compartida con Primeros pasos y composición responsiva de Planificación. Movimientos no recibe bloque ficticio. Sin cambios financieros; 52/52 y offline. Ver `docs/implementacion/REPORTE-EXT-C.md`.
@@ -8,7 +9,7 @@ EXT-B en revisión: Más muestra imágenes en Privacidad, Modo de uso, Cuentas, 
 
 Expansión editorial EXT-A aprobada: 30 WebP nuevos validados, 24 preparados para el mapeo vigente; sin cambios visuales ni funcionales. Vacío de Planificación horizontal asignado a EXT-C. Ver `docs/implementacion/REPORTE-EXT-A.md`.
 
-I07 en revisión: cuatro ilustraciones oficiales WebP y variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y SW v50. 51/51 pruebas, variantes adaptativas y offline verificadas en Chromium. Ver `docs/implementacion/REPORTE-I07.md`.
+Entrega original de I07 (histórica): cuatro ilustraciones oficiales WebP y variantes 480, `srcset`, carga diferida y SW v50; 51/51 pruebas en aquel checkpoint. I07 cerrada tras EXT-D y el eje Y; ver `docs/implementacion/REPORTE-I07.md`.
 
 I06 en revisión: Aldo del kit montado en host dedicado; confirmación y privacidad explícitas, retorno, movimiento reducido y desmontaje. Ojo/crédito centrados y cifras Bodoni 700 en prueba. 50/50 pruebas, SW v49 offline. Ver `docs/implementacion/REPORTE-I06.md`.
 

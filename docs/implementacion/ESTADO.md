@@ -1,11 +1,11 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
 - Fase actual: I07
-- Estado: EN_REVISION
-- Última fase aprobada: I06 (02/12/2026: usuario indicó «OK, apruebo esta versión» y autorizó continuar).
-- Siguiente fase después de aprobar: I08A
-- Rama / base / checkpoint: `implementacion/i07-ilustraciones` desde I06 `dc4457f`; destino de prueba autorizado: rama `saldo/i07-preview` de `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
-- Evidencias / tests / bloqueos: cuatro originales WebP y cuatro variantes 480 del kit corregido, comparación byte a byte. `npm test` 51/51, sintaxis y diff, Chromium 390/844/1440 sin desbordamiento y recarga offline con variantes 480 y originales. Shell v50: 104 recursos / 1 262 092 bytes. Revisión física del usuario pendiente; sin bloqueo técnico. Ver `REPORTE-I07.md`.
+- Estado: APROBADA. El usuario autorizó cerrar I07 si sus criterios estaban cumplidos y solicitó completar el eje Y de Gasto diario (02/12/2026). I08A aún NO_INICIADA.
+- Última fase aprobada: I07 (02/12/2026).
+- Siguiente fase: I08A, pendiente de inicio en otro turno.
+- Rama / base / checkpoint: `implementacion/i07-cierre-eje-y` desde EXT-D aprobada `6a0d85a`; vista previa `saldo/i07-cierre-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
+- Evidencias / tests / bloqueos: las cuatro ilustraciones oficiales de I07 y variantes 480 permanecen sin edición; EXT-D aprobada confirmó su uso y disponibilidad offline. Cierre I07: eje Y del gasto diario con 0, mitad aproximada y máximo en la moneda del gráfico; último día sin recorte; selector de Drive coherente con la tarjeta unificada. `npm test` 52/52, sintaxis y diff correctos; Chromium 320/390/844/1440 sin desbordamiento, privacidad y recarga offline comprobadas. Shell v54: 131 recursos / 7 112 117 bytes sin comprimir, excluida la entrada raíz. Revisión física del eje Y pendiente; ver `REPORTE-I07.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Expansión editorial complementaria
@@ -14,7 +14,7 @@
 - EXT-B **APROBADA**: el usuario revisó la página y pidió continuar («Sí se ve bien continúa con la siguiente fase»); checkpoint `1a3041a`.
 - EXT-C **APROBADA**: el usuario revisó las imágenes y pidió seguir («Todo se ve bien. Podemos seguir con la siguiente»); checkpoint `9c2f53d`. Imágenes adicionales quedaron como idea futura, sin ampliar esta expansión.
 - EXT-D **APROBADA** por el usuario el 02/12/2026 («Sí, quedó bien, quedó excelente. Entonces ya apruebo esta faceta»), checkpoint `3822853`, rama de prueba `saldo/ext-d-ajuste-preview`. Guía sin ilustraciones próximas duplicadas, brújula en Modo de uso, respaldo y Drive reunidos, gráfico diario con fechas y pico. `npm test` 52/52; cuatro apariencias, anchos 320–1440, privacidad y recarga offline comprobados en Chromium. Shell v53: 131 recursos / 7 111 130 bytes sin comprimir (sin contar la entrada raíz). La aprobación de EXT-D no aprueba I07 automáticamente.
-- Ajuste solicitado para la siguiente fase autorizada: añadir referencias monetarias al eje Y de Gasto diario, conservando fechas en el eje X, importes exactos, privacidad y diseño adaptable. No implementado en EXT-D ya aprobada.
+- Ajuste solicitado tras EXT-D: referencias monetarias del eje Y de Gasto diario implementadas en el cierre de I07; importes exactos, privacidad y diseño adaptable conservados.
 - Referencia fuera del repositorio: `/workspace/saldo-reference/expansion/paquete/SALDO-Expansion-Ilustraciones-v1.0/`. Diez obras nuevas: nueve usadas tras la corrección de EXT-D, una alternativa no copiada; ocho WebP v1 idénticos a los aprobados. Pendiente logotipo oficial de Google Drive (no incluido en el paquete).
 - La composición horizontal de Planificación se resolvió en EXT-C y fue revisada por el usuario.
 
@@ -28,6 +28,6 @@
 | I04B | APROBADA CON AJUSTES ASIGNADOS A I05 | Fondos compactos, movimientos individuales, Más modular; Fecha, anillo frente a fondos, lateral fijo con ojo, marca/eslogan a la derecha; shell v47, 49/49, navegador y offline. | 01/12/2026, «excelente, mucho mejor… puedes adaptar con la siguiente faceta» |
 | I05 | APROBADA CON RETOQUES ASIGNADOS A I06 | Iconos oficiales 15×4, filtros/botones horizontales, crédito; shell v48, 50/50, navegador y offline. | 02/12/2026, «me gusta mucho… los iconos se quedan bien… como falta la siguiente faceta» |
 | I06 | APROBADA | Aldo oficial, ojo/crédito centrados, cifras Bodoni 700; shell v49, 50/50, navegador y offline. | 02/12/2026, «OK, apruebo esta versión, sigamos pues con la siguiente faceta» |
-| I07 | EN_REVISION | Ilustraciones oficiales WebP, variantes 480, shell v50 y pruebas; `REPORTE-I07.md`. | Pendiente |
+| I07 | APROBADA | Ilustraciones oficiales WebP, variantes 480; EXT-D validó su disposición. Cierre con eje Y, shell v54, 52/52; `REPORTE-I07.md`. | 02/12/2026, «Termina de aplicar lo que quedó pendiente de esa faceta I07… si no, pues ya la aprobás»; criterios verificados. |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

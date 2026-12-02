@@ -235,3 +235,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - Chromium en cuatro apariencias y anchos 320/390/844/1440: Guía, Más e Inicio sin desbordamiento ni errores JS; cuadrícula y siete fechas del gráfico verificadas con gasto sintético, incluida la fecha e importe del pico. Privacidad oculta el gráfico.
 - SW controlando, DPR 2 y red desactivada: Guía (7 imágenes) y Más (11) recargaron con imágenes decodificadas. Tarjeta unificada de respaldo y gráfico inspeccionados visualmente. Safari/Android físicos pendientes.
 - El usuario aprobó EXT-D tras la revisión física el 02/12/2026; solicitó referencias monetarias en el eje Y del gráfico para una fase posterior autorizada. Los datos y pruebas del checkpoint `3822853` no se modificaron.
+
+## Cierre I07 — eje Y de Gasto diario (02/12/2026)
+
+- Las ilustraciones oficiales no cambiaron. `npm test`: 52/52; sintaxis de app/SW y diff correctos. Shell v54: 131 recursos / 7 112 117 bytes sin comprimir, excluida la entrada raíz; +987 bytes frente a v53.
+- Chromium aislado con fondo y gasto sintéticos: eje Y con 0, mitad y máximo, siete fechas visibles, incluido el último día completo, a 320/390/844/1440 px. Sin desbordamiento ni errores JavaScript. Privacidad ocultó el gráfico y sus importes.
+- SW controlando y red desactivada: Inicio recargó con referencias del eje Y y datos sintéticos conservados. Navegación indicativa en Chromium aislado: primera 384 ms, repetida 163 ms, offline 145 ms. Safari/Android físicos pendientes.

@@ -221,31 +221,41 @@ function renderHomeCharts(currency) {
   const values = days.map(date => reportSummary(state, { currency, start: date, endExclusive: addDays(date, 1) }).grossMinor);
   const maximum = Math.max(...values);
   if (maximum > 0) {
+    const axisValues = [maximum, Math.round(maximum / 2), 0];
+    const axisLabels = axisValues.map(value => formatMoney(value, currency).replace(currency, '').trim());
+    const plotLeft = Math.max(64, Math.min(190, Math.max(...axisLabels.map(label => label.length)) * 7.5 + 16));
+    const plotRight = 390;
+    const pointX = index => plotLeft + index * (plotRight - plotLeft) / 6;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 420 180'); svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', `Gasto bruto diario de los últimos siete días en ${currency}; cifras en la lista siguiente`);
-    for (const y of [20, 80, 140]) {
+    svg.setAttribute('aria-label', `Gasto bruto diario de los últimos siete días en ${currency}. Eje vertical de ${money(0, currency)} a ${money(maximum, currency)}; fechas y cifras exactas en la lista siguiente.`);
+    for (const [index, y] of [20, 80, 140].entries()) {
       const grid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      grid.setAttribute('x1', '20'); grid.setAttribute('x2', '398'); grid.setAttribute('y1', String(y)); grid.setAttribute('y2', String(y));
+      grid.setAttribute('x1', String(plotLeft)); grid.setAttribute('x2', String(plotRight)); grid.setAttribute('y1', String(y)); grid.setAttribute('y2', String(y));
       grid.setAttribute('stroke', 'var(--line)'); grid.setAttribute('stroke-width', '1'); svg.append(grid);
+      if (index === 1 && maximum < 2) continue;
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', String(plotLeft - 8)); label.setAttribute('y', String(y + 4)); label.setAttribute('text-anchor', 'end');
+      label.setAttribute('fill', 'var(--saldo-muted)'); label.setAttribute('font-size', '14');
+      label.textContent = `${index === 1 && maximum % 2 ? '≈' : ''}${axisLabels[index]}`; svg.append(label);
     }
     days.forEach((date, index) => {
-      const x = 20 + index * 63;
+      const x = pointX(index);
       const grid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       grid.setAttribute('x1', String(x)); grid.setAttribute('x2', String(x)); grid.setAttribute('y1', '20'); grid.setAttribute('y2', '140');
       grid.setAttribute('stroke', 'var(--line)'); grid.setAttribute('stroke-width', '1'); svg.append(grid);
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', String(x)); label.setAttribute('y', '163'); label.setAttribute('text-anchor', 'middle');
-      label.setAttribute('fill', 'var(--saldo-muted)'); label.setAttribute('font-size', '13');
+      label.setAttribute('fill', 'var(--saldo-muted)'); label.setAttribute('font-size', '14');
       label.textContent = `${date.slice(8)}/${date.slice(5, 7)}`; svg.append(label);
     });
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    line.setAttribute('points', values.map((value, index) => `${20 + index * 63},${140 - value / maximum * 120}`).join(' '));
+    line.setAttribute('points', values.map((value, index) => `${pointX(index)},${140 - value / maximum * 120}`).join(' '));
     line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--saldo-mid)'); line.setAttribute('stroke-width', '4'); line.setAttribute('stroke-linecap', 'round'); line.setAttribute('stroke-linejoin', 'round');
     svg.append(line);
     values.forEach((value, index) => {
       const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      point.setAttribute('cx', String(20 + index * 63)); point.setAttribute('cy', String(140 - value / maximum * 120));
+      point.setAttribute('cx', String(pointX(index))); point.setAttribute('cy', String(140 - value / maximum * 120));
       point.setAttribute('r', '4'); point.setAttribute('fill', 'var(--saldo-mid)'); svg.append(point);
     });
     trend.append(svg, el('p', 'home-trend-peak', `Pico: ${formatDate(days[values.indexOf(maximum)])} · ${money(maximum, currency)}`));
