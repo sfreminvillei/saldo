@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Expansión editorial EXT-A: inventario pendiente por inaccesibilidad del ZIP; sin nuevas imágenes ni cambios funcionales. Se documentó el espacio vacío de Planificación horizontal para EXT-C. Ver `docs/implementacion/REPORTE-EXT-A.md`.
+Expansión editorial EXT-A en revisión: 30 WebP nuevos validados, 24 preparados para el mapeo vigente; sin cambios visuales ni funcionales. Vacío de Planificación horizontal asignado a EXT-C. Ver `docs/implementacion/REPORTE-EXT-A.md`.
 
 I07 en revisión: cuatro ilustraciones oficiales WebP y variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y SW v50. 51/51 pruebas, variantes adaptativas y offline verificadas en Chromium. Ver `docs/implementacion/REPORTE-I07.md`.
 

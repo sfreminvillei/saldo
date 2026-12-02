@@ -209,5 +209,5 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 
 ## EXT-A — Expansión editorial (02/12/2026)
 
-- Línea base `npm test`: 51/51. No se modificaron código, assets ni SW.
-- Drive devolvió metadatos del ZIP (35 388 160 bytes), pero no contenido descargable: transferencia temporal HTTP 403, límite de 32 MiB para archivos subidos, lectura directa y navegador fallidos. Inspección de estructura, `CODEX.md`, `MAPEO.md`, galería y validación de imágenes pendientes; EXT-A BLOQUEADA.
+- `npm test`: 51/51; `git diff --check`: correcto. Código, interfaz y SW sin cambios.
+- Las tres partes 7z subidas abrieron y pasaron `7za t`; ZIP interno pasó `unzip -t`. `sha256sum -c`: 54/54. Diez obras nuevas (30 WebP) y ocho referencias v1; estas últimas idénticas a los assets aprobados. 24 WebP necesarios preparados y comparados byte a byte. Galería inspeccionada. EXT-A EN_REVISION; offline y visual integrado corresponden a EXT-B/C/D.

@@ -10,8 +10,8 @@
 
 ## Expansión editorial complementaria
 - Solicitud nueva (02/12/2026): EXT-A → EXT-B → EXT-C → EXT-D, sin sustituir el plan maestro ni aprobar I07 automáticamente.
-- Subfase actual: **EXT-A BLOQUEADA** en rama local `implementacion/ext-a-inventario` desde I07 `3e63019`. El ZIP de Drive está identificado (`SALDO-Expansion-Ilustraciones-v1.0.zip`, 35 388 160 bytes), pero no está extraído ni fue posible transferirlo: la red bloquea el dominio temporal de entrega; la solicitud de habilitarlo fue rechazada por la configuración publicada, y la alternativa de archivos subidos limita cada transferencia a 32 MiB. Faltan `docs/CODEX.md`, `docs/MAPEO.md`, galería e imágenes para inventario; ver `REPORTE-EXT-A.md`.
-- Ubicación de referencia recomendada, fuera de la app y del repositorio: `/workspace/saldo-reference/expansion/SALDO-Expansion-Ilustraciones-v1.0.zip`; extraer en `/workspace/saldo-reference/expansion/paquete/`. Copiar a `assets/saldo/ilustraciones/expansion/` únicamente los recursos que indique el mapeo validado en EXT-B/C.
+- Subfase actual: **EXT-A EN_REVISION** en rama local `implementacion/ext-a-inventario` desde I07 `3e63019`. Tres partes 7z recibidas e íntegras; ZIP reconstruido y probado, 54/54 hashes, `docs/CODEX.md` y `docs/MAPEO.md` leídos, galería revisada. 24 WebP nuevos necesarios preparados y verificados en `assets/saldo/ilustraciones/expansion/`; interfaz y SW intactos. `npm test` 51/51. Ver `REPORTE-EXT-A.md`.
+- Referencia fuera del repositorio: `/workspace/saldo-reference/expansion/paquete/SALDO-Expansion-Ilustraciones-v1.0/`. Diez obras nuevas: ocho preparadas, dos alternativas no copiadas; ocho WebP v1 idénticos a los aprobados. Pendiente logotipo oficial de Google Drive (no incluido en el paquete). EXT-B solo tras aprobación de EXT-A.
 - Observación del usuario: en escritorio horizontal, la ilustración actual de Planificación deja una gran zona vacía a la derecha. Resolver disposición integral y sin recorte en EXT-C; en EXT-A no se cambia CSS.
 
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
