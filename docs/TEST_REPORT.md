@@ -200,3 +200,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 ## I06 — Aldo y retoques (02/12/2026)
 
 - `npm test`: 50/50; `node --check` de app, Aldo y SW, `git diff --check`: correctos. Chromium 4206: estado original, privacidad y confirmación tras fondo sintético; retorno, navegación y movimiento reducido. 320/390/768/844/1440 px sin desbordamiento. SW v49 reabrió Aldo en Más sin conexión. Shell: 96 recursos/575 529 bytes sin comprimir. Safari físico pendiente.
+
+## I07 — Ilustraciones (02/12/2026)
+
+- `npm test`: 51/51, incluida prueba nueva para los ocho WebP precargados; sintaxis de app/SW y `git diff --check` correctos. Los ocho WebP coinciden byte a byte con el kit corregido.
+- Chromium 4208 a 390/844/1440 px: Más, Guía y Planificación sin desbordamiento ni errores JS; imágenes adaptativas decodificadas. Captura de Más a 1440 inspeccionada.
+- SW v50 controló el origen; Guía reabrió offline con variantes 480 a DPR 1 y originales a DPR 2. Shell: 104 recursos/1 262 092 bytes sin comprimir. Safari/Android físicos y cuota llena quedan pendientes de comprobación manual.

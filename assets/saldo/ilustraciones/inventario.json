@@ -1,0 +1,30 @@
+[
+  {
+    "id": "brujula-financiera",
+    "titulo": "Brújula Financiera",
+    "alt": "Brújula sobre un mapa, con montañas al fondo.",
+    "src": "brujula-financiera.webp",
+    "src480": "brujula-financiera-480.webp"
+  },
+  {
+    "id": "metas-planes",
+    "titulo": "Metas y planes",
+    "alt": "Escalones de piedra conducen a una bandera dorada.",
+    "src": "metas-planes.webp",
+    "src480": "metas-planes-480.webp"
+  },
+  {
+    "id": "gastos-control",
+    "titulo": "Gastos y control",
+    "alt": "Cuaderno financiero, calculadora y pluma.",
+    "src": "gastos-control.webp",
+    "src480": "gastos-control-480.webp"
+  },
+  {
+    "id": "ahorro-fondos",
+    "titulo": "Ahorro y fondos",
+    "alt": "Frasco con monedas y una planta.",
+    "src": "ahorro-fondos.webp",
+    "src480": "ahorro-fondos-480.webp"
+  }
+]

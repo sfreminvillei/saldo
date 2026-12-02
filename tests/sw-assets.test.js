@@ -65,3 +65,16 @@ test('los 15 iconos del kit tienen las cuatro variantes oficiales en el shell', 
     assert.match(readFileSync(resolve(root, path.slice(2).split('?')[0]), 'utf8'), /<svg\b/, `${path} debe ser SVG`);
   }
 });
+
+test('las cuatro ilustraciones y sus variantes 480 están disponibles sin conexión', () => {
+  assert.doesNotMatch(block, /^\s*\+\s*'/m, 'Una ruta no debe convertirse en una expresión numérica');
+  for (const name of ['ahorro-fondos', 'brujula-financiera', 'gastos-control', 'metas-planes']) {
+    for (const suffix of ['', '-480']) {
+      const path = `./assets/saldo/ilustraciones/${name}${suffix}.webp?v=1`;
+      assert.ok(assets.includes(path), `${path} debe estar disponible sin conexión`);
+      const data = readFileSync(resolve(root, path.slice(2).split('?')[0]));
+      assert.equal(data.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+});

@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+I07 en revisión: cuatro ilustraciones oficiales WebP y variantes 480 en Primeros pasos, Más y Planificación; `srcset`, carga diferida y SW v50. 51/51 pruebas, variantes adaptativas y offline verificadas en Chromium. Ver `docs/implementacion/REPORTE-I07.md`.
+
 I06 en revisión: Aldo del kit montado en host dedicado; confirmación y privacidad explícitas, retorno, movimiento reducido y desmontaje. Ojo/crédito centrados y cifras Bodoni 700 en prueba. 50/50 pruebas, SW v49 offline. Ver `docs/implementacion/REPORTE-I06.md`.
 
 I05 en revisión: 15 diseños × cuatro temas del kit corregido instalados; navegación, fondos, cuentas, movimientos, guía y respaldo mapeados. Filtros horizontales contenidos y crédito final. 50/50 pruebas; SW v48 offline. Dos diseños de categorías sin asignación automática; fallback `heart` existente. Ver `docs/implementacion/REPORTE-I05.md`.

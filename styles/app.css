@@ -413,6 +413,9 @@ main[data-route=mas]>.settings-card p{margin:0 0 8px}
 .more-brand-lockup{width:210px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .more-brand-lockup p{width:100%;text-align:center}
 .more-brand-lockup .more-credit{font-weight:700;font-size:12px;margin-top:6px}
+.saldo-illustration{margin:12px 0 20px;max-width:380px;border-radius:18px;overflow:hidden}
+.saldo-illustration img{display:block;width:100%;height:auto;object-fit:contain}
+.guide-card .saldo-illustration{width:100%;margin:2px 0 10px}
 .filters,.filters input,.filters select{min-width:0;max-width:100%;box-sizing:border-box}
 main[data-route=mas] .settings-card button,main[data-route=mas] .settings-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 main[data-route=mas] .settings-actions{min-width:0;flex-wrap:wrap}

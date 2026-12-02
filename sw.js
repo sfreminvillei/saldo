@@ -1,10 +1,18 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v49';
+const CACHE = 'saldo-shell-v50';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=25', './styles/brand.css?v=4', './styles/theme.css?v=5', './src/startup.js?v=1', './src/app.js?v=34', './src/ui/aldo.js?v=1',
+  './', './index.html', './styles/app.css?v=26', './styles/brand.css?v=4', './styles/theme.css?v=5', './src/startup.js?v=1', './src/app.js?v=35', './src/ui/aldo.js?v=1',
   './src/ui/appearance.js?v=1', './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=13', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
   './src/data/repository.js?v=14', './src/data/migrations.js?v=13', './src/data/backup.js?v=14', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=15', './src/data/drive-auth.js?v=15',
   './manifest.webmanifest?v=1',
+  './assets/saldo/ilustraciones/ahorro-fondos.webp?v=1',
+  './assets/saldo/ilustraciones/ahorro-fondos-480.webp?v=1',
+  './assets/saldo/ilustraciones/brujula-financiera.webp?v=1',
+  './assets/saldo/ilustraciones/brujula-financiera-480.webp?v=1',
+  './assets/saldo/ilustraciones/gastos-control.webp?v=1',
+  './assets/saldo/ilustraciones/gastos-control-480.webp?v=1',
+  './assets/saldo/ilustraciones/metas-planes.webp?v=1',
+  './assets/saldo/ilustraciones/metas-planes-480.webp?v=1',
   './assets/saldo/marca/logo-vertical-ec.svg?v=3', './assets/saldo/marca/logo-vertical-hc.svg?v=3', './assets/saldo/marca/logo-vertical-ed.svg?v=3', './assets/saldo/marca/logo-vertical-hd.svg?v=3',
   './assets/saldo/iconos/ec/alimentacion.svg?v=1', './assets/saldo/iconos/ec/ahorro.svg?v=1', './assets/saldo/iconos/ec/brujula.svg?v=1', './assets/saldo/iconos/ec/fondos.svg?v=1', './assets/saldo/iconos/ec/gasto.svg?v=1',
   './assets/saldo/iconos/ec/hogar.svg?v=1', './assets/saldo/iconos/ec/ingreso.svg?v=1', './assets/saldo/iconos/ec/inicio.svg?v=1', './assets/saldo/iconos/ec/mas.svg?v=1', './assets/saldo/iconos/ec/movimientos.svg?v=1',

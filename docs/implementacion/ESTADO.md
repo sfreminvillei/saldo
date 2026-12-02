@@ -1,11 +1,11 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
-- Fase actual: I06
-- Estado: EN_REVISION (implementación y pruebas completadas; pendiente revisión manual del usuario)
-- Última fase aprobada: I05 (02/12/2026: usuario indicó «me gusta mucho… los iconos se quedan bien» y pidió los retoques con la siguiente faceta). La proporción/espaciado del logotipo sigue pendiente de recursos corregidos por el usuario.
-- Siguiente fase después de aprobar: I07
-- Rama / base / checkpoint: `implementacion/i06-aldo` / I05 `7024cb3`; I06 en la rama actual. `origin/main` permanece en `2a16a11`. Destino de prueba autorizado: `sfreminvillei/saldo-preview`, nueva rama `saldo/i06-preview`; `saldo-preview/main` conserva Sanident `9a171fd`.
-- Evidencias / tests / bloqueos: `REPORTE-I06.md` y `docs/TEST_REPORT.md` (02/12/2026); `npm test` 50/50, sintaxis/diff, Aldo en eventos explícitos, movimiento reducido, 320–1440 px y SW v49 offline; 96 recursos/575 529 bytes. Pendiente: revisión física Android/iPhone, cuatro temas, teclado, zoom 200 % y flujos completos. No avanzar a I07 antes de aprobación.
+- Fase actual: I07
+- Estado: EN_REVISION
+- Última fase aprobada: I06 (02/12/2026: usuario indicó «OK, apruebo esta versión» y autorizó continuar).
+- Siguiente fase después de aprobar: I08A
+- Rama / base / checkpoint: `implementacion/i07-ilustraciones` desde I06 `dc4457f`; destino de prueba autorizado: rama `saldo/i07-preview` de `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
+- Evidencias / tests / bloqueos: cuatro originales WebP y cuatro variantes 480 del kit corregido, comparación byte a byte. `npm test` 51/51, sintaxis y diff, Chromium 390/844/1440 sin desbordamiento y recarga offline con variantes 480 y originales. Shell v50: 104 recursos / 1 262 092 bytes. Revisión física del usuario pendiente; sin bloqueo técnico. Ver `REPORTE-I07.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
@@ -17,6 +17,7 @@
 | I04A | APROBADA CON CORRECCIÓN ASIGNADA A I04B | Navegación superior, Registrar central móvil, Planes desde Más, gráficos de Inicio; shell v42, 49/49, navegador 320/390/768/1440, datos y offline. | 01/12/2026, «Ya lo revisé en el Teléfono y se ve bien… el selector de la fecha es más largo… podemos seguir» |
 | I04B | APROBADA CON AJUSTES ASIGNADOS A I05 | Fondos compactos, movimientos individuales, Más modular; Fecha, anillo frente a fondos, lateral fijo con ojo, marca/eslogan a la derecha; shell v47, 49/49, navegador y offline. | 01/12/2026, «excelente, mucho mejor… puedes adaptar con la siguiente faceta» |
 | I05 | APROBADA CON RETOQUES ASIGNADOS A I06 | Iconos oficiales 15×4, filtros/botones horizontales, crédito; shell v48, 50/50, navegador y offline. | 02/12/2026, «me gusta mucho… los iconos se quedan bien… como falta la siguiente faceta» |
-| I06 | EN_REVISION | Aldo oficial, ojo/crédito centrados, cifras Bodoni 700; shell v49, 50/50, navegador y offline. | Pendiente |
+| I06 | APROBADA | Aldo oficial, ojo/crédito centrados, cifras Bodoni 700; shell v49, 50/50, navegador y offline. | 02/12/2026, «OK, apruebo esta versión, sigamos pues con la siguiente faceta» |
+| I07 | EN_REVISION | Ilustraciones oficiales WebP, variantes 480, shell v50 y pruebas; `REPORTE-I07.md`. | Pendiente |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

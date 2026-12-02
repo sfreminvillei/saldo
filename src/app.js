@@ -67,6 +67,13 @@ const button = (label, className, action, id) => {
   return node;
 };
 const option = (value, label) => { const node = el('option', '', label); node.value = value; return node; };
+function illustration(name, alt) {
+  const figure = el('figure', 'saldo-illustration');
+  const image = el('img'); image.src = `assets/saldo/ilustraciones/${name}.webp?v=1`;
+  image.srcset = `assets/saldo/ilustraciones/${name}-480.webp?v=1 480w, assets/saldo/ilustraciones/${name}.webp?v=1 829w`;
+  image.sizes = '(max-width: 700px) 100vw, 360px'; image.alt = alt; image.loading = 'lazy'; image.decoding = 'async';
+  figure.append(image); return figure;
+}
 function kitIcon(name) {
   const wrap = el('span', 'kit-icon'); wrap.setAttribute('aria-hidden', 'true');
   for (const theme of ['ec', 'hc', 'ed', 'hd']) {
@@ -274,6 +281,7 @@ function renderRegister() {
 
 function renderPlans() {
   main.append(pageHeader('Planificación', 'Metas, deudas y pagos recurrentes en un mismo lugar.'));
+  main.append(illustration('metas-planes', 'Escalones de piedra conducen a una bandera dorada.'));
   const goalHeading = el('div', 'section-heading'); goalHeading.append(el('span', '', 'Metas'), button('+ Nueva meta', 'text-button strong', 'new-goal')); main.append(goalHeading);
   const goals = state.goals.filter(item => !item.archivedAt);
   if (!goals.length) main.append(empty('Definí una meta', 'Podés seguir el progreso de un fondo existente o llevar aportes separados.', button('Crear meta', 'outline-button', 'new-goal')));
@@ -642,6 +650,7 @@ function renderReports() {
 
 function renderGuide() {
   main.append(pageHeader('Empezar con SALDO', 'Un recorrido breve para entender dónde está tu dinero y cómo organizarlo.'));
+  main.append(illustration('brujula-financiera', 'Brújula sobre un mapa, con montañas al fondo.'));
   const back = el('a', 'back-link', '← Más'); back.href = '#mas'; main.append(back);
   const steps = [
     ['1', 'Creá una cuenta si querés ver el saldo real', 'Una cuenta representa efectivo o dinero en el banco. Ingresos y gastos vinculados cambian ese saldo. Podés usar SALDO sin crearla.', '#cuentas', 'Abrir cuentas'],
@@ -657,13 +666,15 @@ function renderGuide() {
     card.append(el('span', 'guide-number', number), el('h2', '', title), el('p', 'muted', description));
     const link = el('a', 'text-button strong', `${linkText} →`); link.href = href; card.append(link); list.append(card);
   }
+  list.children[2]?.prepend(illustration('gastos-control', 'Cuaderno financiero, calculadora y pluma.'));
+  list.children[4]?.prepend(illustration('metas-planes', 'Escalones de piedra conducen a una bandera dorada.'));
   main.append(list);
   main.append(el('p', 'muted account-note', 'Podés recorrer la guía cuando quieras. No altera tus datos ni requiere completar pasos.'));
 }
 
 function renderMore() {
   main.append(pageHeader('Más', 'Personalizá la experiencia y cuidá tus datos.'));
-  const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
+  const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide')); main.append(guide);
   const privacy = el('section', 'card settings-card');
   privacy.append(el('h2', '', 'Privacidad visual'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'));
   privacy.classList.add('privacy-card');
