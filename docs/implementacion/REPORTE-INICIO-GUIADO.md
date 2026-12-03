@@ -10,3 +10,5 @@ Por solicitud explícita del usuario, esta mejora se publica directamente en `sf
 Pruebas: `npm test` 72/72; Chromium 320/390/900/1440 px, elección USD y Warren, recarga, omisión, offline y ausencia de superposiciones; Gradle build y Lint correctos. APK 0.9.1 firmada con la misma clave de depuración que 0.9.0. Android físico y GitHub Pages visual pendientes de revisión del usuario; Drive real sigue diferido.
 
 APK 0.9.1: 134/134 recursos del shell v64 incluidos, seis fuentes críticas idénticas a las del repositorio, firma válida, versionCode 2, SHA-256 `daf14d105f2c3a4b262824a6286717927a45bd28dc8ae8e332060654f7fc3bfc`.
+
+GitHub confirmó `main` en `e619d7b`; la APK descargada del repositorio coincide en SHA-256 y el flujo «Verificar SALDO» terminó con éxito. La URL de Pages no se comprobó visualmente desde este entorno; abrirla en el dispositivo sigue siendo parte de la revisión.

@@ -1,12 +1,12 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
 - Fase actual: mejora posterior a I10 — inicio guiado y APK 0.9.1.
-- Estado: EN_REVISIÓN, con publicación en `sfreminvillei/saldo` `main` autorizada explícitamente por el usuario el 03/12/2026. I10 sigue aprobada. La prueba real de Drive continúa diferida y no se declara verificada.
+- Estado: EN_REVISIÓN de la mejora publicada en `sfreminvillei/saldo` `main` por autorización explícita del usuario el 03/12/2026. I10 sigue aprobada. La prueba real de Drive continúa diferida y no se declara verificada.
 - Última fase aprobada: I10 (03/12/2026, checkpoint de implementación `94efa70`).
 - Siguiente paso: revisar el asistente de primera visita en un origen/dispositivo nuevo, actualizar la APK en Android físico y comprobar Pages. La prueba real de Drive permanece como seguimiento posterior autorizado por el usuario.
 - Rama / base / checkpoint: publicación desde `implementacion/i10-moneda-predeterminada`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` estaba en `2a16a11` al preparar la publicación; avance normal sin force push.
 - Evidencias / pruebas / pendientes: I10 70/70; publicación 71/71, Android Gradle y Lint correctos, APK firmada y 133 recursos incluidos. `main` confirmó `f823a56`, flujo de verificación de GitHub exitoso y SHA-256 de descarga idéntico. Ver `REPORTE-I10.md` y `REPORTE-PUBLICACION.md`. Drive real diferido y **no verificado**; Android físico y Pages visual pendientes. Shell web v63.
-- Mejora de inicio guiado: `npm test` 72/72; Chromium 320–1440 px, omisión, moneda persistente, plantilla de Brújula y recarga offline; APK 0.9.1 con 134 recursos, firma de actualización coincidente. Ver `REPORTE-INICIO-GUIADO.md`. La revisión física y la aprobación visual del usuario siguen pendientes.
+- Mejora de inicio guiado: `npm test` 72/72; Chromium 320–1440 px, omisión, moneda persistente, plantilla de Brújula y recarga offline; APK 0.9.1 con 134 recursos, firma de actualización coincidente. `main` confirmó `e619d7b`, APK remota idéntica y flujo «Verificar SALDO» exitoso. Ver `REPORTE-INICIO-GUIADO.md`. La revisión física y la aprobación visual del usuario siguen pendientes.
 - Autorización de publicación: el usuario ordenó explícitamente publicar la versión aprobada en `sfreminvillei/saldo` `main` y agregar una APK instalable para Android (03/12/2026). El repositorio de vista previa queda como historial de revisión.
 
 ## Expansión editorial complementaria

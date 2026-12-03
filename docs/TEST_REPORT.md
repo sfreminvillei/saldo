@@ -303,3 +303,4 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test` **72/72**; sintaxis de JS modificado y cierre de rutas del shell v64 correctos.
 - Chromium aislado `127.0.0.1:4233`, 320/390/900/1440 px: bienvenida y un logo oficial visible, moneda USD persistente en Más, seis pasos, perfil Warren abierto en Brújula, no repetición tras recarga y cero errores JS. Guía y Más: enlace a Brújula sin superposición ni desbordamiento horizontal. Omitir guía y recargar offline con SW controlador conserva Inicio sin mostrar de nuevo el asistente.
 - Gradle `:app:assembleDebug` y `:app:lintDebug` correctos. APK 0.9.1, versionCode 2, firma válida e idéntica a la anterior, 134/134 recursos del shell v64 y seis fuentes críticas idénticas. Revisión física del flujo nuevo pendiente.
+- GitHub `main` en `e619d7b`, APK remota con SHA-256 idéntico y flujo «Verificar SALDO» concluido con éxito.
