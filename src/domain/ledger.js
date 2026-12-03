@@ -168,6 +168,38 @@ const makeLines = (command, previous = []) => (command.lines || [{
   refundOfLineId: line.refundOfLineId || null
 }));
 
+function cascadeDelete(state, kind, id) {
+  const names = { fund: 'funds', goal: 'goals', account: 'accounts', category: 'categories', limit: 'limits', debt: 'debts', recurring: 'recurringTemplates', entry: 'transactions' };
+  const collection = kind === 'entry' ? ['transactions', 'allocationEvents', 'transfers'].find(name => state[name].some(item => item.id === id)) : names[kind];
+  if (!collection || !state[collection].some(item => item.id === id)) throw new TypeError('Elemento inexistente');
+  const removed = Object.fromEntries(['funds', 'goals', 'accounts', 'categories', 'limits', 'periods', 'debts', 'recurringTemplates', 'occurrences', 'transactions', 'distributions', 'allocationEvents', 'goalEvents', 'debtEvents', 'transfers'].map(name => [name, new Set()]));
+  removed[collection].add(id);
+  const add = (name, item, condition) => { if (condition && !removed[name].has(item.id)) { removed[name].add(item.id); return true; } return false; };
+  let changed;
+  do {
+    changed = false;
+    const removedLines = new Set(state.transactions.filter(item => removed.transactions.has(item.id)).flatMap(item => item.lines.map(line => line.id)));
+    const removedDistributionEvents = new Set([...state.allocationEvents.filter(item => removed.allocationEvents.has(item.id)), ...state.goalEvents.filter(item => removed.goalEvents.has(item.id))].map(item => item.distributionId));
+    for (const item of state.goals) changed = add('goals', item, item.fundId && removed.funds.has(item.fundId)) || changed;
+    for (const item of state.categories) changed = add('categories', item, item.parentId && removed.categories.has(item.parentId)) || changed;
+    for (const item of state.limits) changed = add('limits', item, [...item.accountIds, ...(item.pendingRule?.accountIds || [])].some(key => removed.accounts.has(key)) || [...item.categoryIds, ...(item.pendingRule?.categoryIds || [])].some(key => removed.categories.has(key))) || changed;
+    for (const item of state.periods) changed = add('periods', item, removed.limits.has(item.limitId)) || changed;
+    for (const item of state.recurringTemplates) changed = add('recurringTemplates', item, removed.accounts.has(item.accountId) || removed.funds.has(item.fundId) || removed.categories.has(item.categoryId)) || changed;
+    for (const item of state.occurrences) changed = add('occurrences', item, removed.recurringTemplates.has(item.templateId) || removed.transactions.has(item.transactionId)) || changed;
+    for (const item of state.transactions) changed = add('transactions', item, removed.accounts.has(item.accountId) || removed.occurrences.has(item.occurrenceId) || item.lines.some(line => removed.funds.has(line.fundId) || removed.categories.has(line.categoryId) || removedLines.has(line.refundOfLineId))) || changed;
+    for (const item of state.transactions.filter(entry => removed.transactions.has(entry.id) && entry.occurrenceId)) {
+      const occurrence = state.occurrences.find(entry => entry.id === item.occurrenceId);
+      if (occurrence) changed = add('recurringTemplates', state.recurringTemplates.find(entry => entry.id === occurrence.templateId), true) || changed;
+    }
+    for (const item of state.distributions) changed = add('distributions', item, removed.transactions.has(item.incomeId) || removedDistributionEvents.has(item.id) || item.shares.some(share => share.kind === 'fund' ? removed.funds.has(share.targetId) : removed.goals.has(share.targetId))) || changed;
+    for (const item of state.allocationEvents) changed = add('allocationEvents', item, removed.funds.has(item.fundId) || removed.distributions.has(item.distributionId)) || changed;
+    for (const item of state.goalEvents) changed = add('goalEvents', item, removed.goals.has(item.goalId) || removed.distributions.has(item.distributionId)) || changed;
+    for (const item of state.debtEvents) changed = add('debtEvents', item, removed.debts.has(item.debtId) || removed.accounts.has(item.accountId)) || changed;
+    for (const item of state.transfers) changed = add('transfers', item, item.kind === 'fund' ? removed.funds.has(item.fromId) || removed.funds.has(item.toId) : removed.accounts.has(item.fromId) || removed.accounts.has(item.toId)) || changed;
+  } while (changed);
+  for (const [name, ids] of Object.entries(removed)) if (ids.size) state[name] = state[name].filter(item => !ids.has(item.id));
+}
+
 export function mutate(state, command) {
   const next = structuredClone(state);
   const now = new Date().toISOString();
@@ -265,6 +297,7 @@ export function mutate(state, command) {
       Object.assign(item, { fromId: command.fromId, toId: command.toId, currency: command.currency, amountMinor: command.amountMinor, date: command.date, concept: command.concept, updatedAt: now }); break;
     }
     case 'entry.delete': {
+      if (command.cascade) { cascadeDelete(next, 'entry', command.id); break; }
       if (next.transactions.some(item => item.id === command.id && item.occurrenceId)) throw new TypeError('Este pago recurrente está vinculado. Usá Deshacer último cambio si corresponde.');
       if (next.transactions.some(item => item.id === command.id && next.distributions.some(entry => entry.incomeId === item.id && !entry.reversedAt))) throw new TypeError('Revertí la distribución antes de eliminar este ingreso');
       if (next.allocationEvents.some(item => item.id === command.id && item.distributionId)) throw new TypeError('Revertí la distribución antes de eliminar este aporte');
@@ -276,6 +309,7 @@ export function mutate(state, command) {
       break;
     }
     case 'entity.delete': {
+      if (command.cascade) { cascadeDelete(next, command.kind, command.id); break; }
       const collections = { fund: 'funds', goal: 'goals', account: 'accounts', category: 'categories', limit: 'limits', debt: 'debts', recurring: 'recurringTemplates' };
       const collection = collections[command.kind];
       if (!collection || !command.id) throw new TypeError('Tipo de elemento inválido');

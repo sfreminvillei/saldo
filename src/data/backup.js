@@ -1,5 +1,5 @@
-import { validateState } from '../domain/ledger.js?v=14';
-import { migrateState } from './migrations.js?v=14';
+import { validateState } from '../domain/ledger.js?v=15';
+import { migrateState } from './migrations.js?v=15';
 import { minorToInput } from '../domain/money.js';
 
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;

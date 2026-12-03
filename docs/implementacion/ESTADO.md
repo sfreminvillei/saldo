@@ -4,8 +4,8 @@
 - Estado: EN_REVISION. I08B aprobada por el usuario el 03/12/2026; I09A pendiente de revisión. I09B NO_INICIADA.
 - Última fase aprobada: I08B (03/12/2026, checkpoint `e8a3790`).
 - Siguiente fase después de aprobación: I09B.
-- Rama / base / checkpoint: `implementacion/i09a-recuperacion-eliminacion` desde I08B `e8a3790`; vista previa `saldo/i09a-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
-- Evidencias / tests / bloqueos: resumen de copias, vista previa JSON ampliada, restauración anterior verificada y eliminación segura de entidades sin vínculos. `npm test` 61/61; Chromium 320–1440, importación sintética y restauración de copia previa, offline. Shell v58: 132 recursos / 7 162 593 bytes. Revisión física del usuario pendiente; ver `REPORTE-I09A.md`.
+- Rama / base / checkpoint: `implementacion/i09a-recuperacion-eliminacion` desde I08B `e8a3790`; vista previa corregida `saldo/i09a-ajuste-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
+- Evidencias / tests / bloqueos: resumen de copias, vista previa JSON ampliada, restauración anterior verificada y eliminación en cascada con historial, vista previa y `BORRAR`, reversible con Deshacer. `npm test` 64/64; Chromium 320–1440, importación/restauración sintética, eliminación/deshacer de fondo distribuido y offline. Shell v59: 132 recursos / 7 169 295 bytes. Revisión física del usuario pendiente; ver `REPORTE-I09A.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Expansión editorial complementaria
@@ -32,6 +32,6 @@
 | I07 | APROBADA | Ilustraciones oficiales WebP, variantes 480; EXT-D validó su disposición. Cierre con eje Y, shell v54, 52/52; `REPORTE-I07.md`. | 02/12/2026, «Termina de aplicar lo que quedó pendiente de esa faceta I07… si no, pues ya la aprobás»; criterios verificados. |
 | I08A | APROBADA | Brújula nativa corregida: Inicio/Aprender unidos, anillo por categoría; shell v56, 58/58; checkpoint `5af3917`. | 03/12/2026, «ya está aprobada, pues esta faceta» |
 | I08B | APROBADA | Fondos vacíos, metas independientes y plantilla de ingreso; shell v57, 59/59; checkpoint `e8a3790`. | 03/12/2026, «doy por aprobado esta faceta» |
-| I09A | EN_REVISION | Respaldo/recuperación y eliminación segura; shell v58, 61/61; `REPORTE-I09A.md`. | Pendiente |
+| I09A | EN_REVISION | Respaldo/recuperación y eliminación en cascada con `BORRAR`; shell v59, 64/64; `REPORTE-I09A.md`. | Pendiente |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

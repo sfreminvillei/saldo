@@ -265,3 +265,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test` **61/61**: eliminación de entidades sin uso, bloqueo con saldo o vínculos, respaldo íntegro y rechazo de respaldo corrupto. Sintaxis JS y cierre de importaciones/caché comprobados.
 - Chromium aislado: fondo sintético eliminado; JSON inválido rechazado; importación de cinco fondos y «Restaurar copia previa» devolvió el conjunto anterior de cuatro. Sin desbordamiento en Más a 320/390/844/1440 px; resumen de cuatro estados visible. SW controló recarga offline.
 - Shell v58: **132 recursos / 7 162 593 bytes**, excluida raíz; +4309 bytes frente a v57. Navegación indicativa aislada: primera 284 ms, repetida 115 ms, offline 131 ms. Android/Safari físicos pendientes.
+
+### Corrección de I09A: eliminación con historial
+
+- `npm test` **64/64**: fondo con saldo y dependencias, ingreso distribuido, presupuesto con períodos, cuenta/categoría con operaciones; respaldo anterior y posterior íntegros. Sintaxis y diff correctos.
+- Chromium aislado: vista previa con nombre y conteos, `borrar` rechazado, `BORRAR` aceptado; fondo distribuido eliminado sin borrar ingreso y restaurado con Deshacer. Más sin desbordamiento 320/390/844/1440 y recarga offline controlada por SW.
+- Shell v59: **132 recursos / 7 169 295 bytes**, excluida raíz; +6702 bytes frente a v58. Navegación indicativa aislada 289/118/151 ms (primera/repetida/offline). Android/Safari físicos pendientes.

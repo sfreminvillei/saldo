@@ -1,18 +1,18 @@
 import { parseMoney, formatMoney, minorToInput, sumMinor } from './domain/money.js';
 import { todayLocal, formatDate } from './domain/dates.js';
-import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=14';
+import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=15';
 import { periodSummary, needsPeriodAdvance, addDays } from './domain/budgets.js?v=8';
 import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans.js?v=2';
 import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=1';
 import { searchAll } from './domain/search.js?v=2';
 import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=9';
-import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=15';
-import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=15';
+import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=16';
+import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=16';
 import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=1';
-import { migrateState } from './data/migrations.js?v=14';
+import { migrateState } from './data/migrations.js?v=15';
 import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
-import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=16';
-import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=16';
+import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=17';
+import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=17';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
 import { mountCompass } from './ui/compass.js?v=3';
@@ -33,6 +33,7 @@ let undoAvailable = false;
 let fileHandle = null;
 let fileStatus = 'Sin archivo vinculado';
 let pendingImport = null;
+let pendingDelete = null;
 let previousImportAvailable = false;
 let pendingCsv = null;
 let universalQuery = '';
@@ -589,7 +590,7 @@ function entryRow(item) {
   const lockedIncome = item.kind === 'income' && state.distributions.some(entry => entry.incomeId === item.id && !entry.reversedAt);
   if (lockedIncome) actions.append(button('Ver distribución', 'text-button', 'open-distribution'));
   if (item.kind !== 'debtPayment' && !item.occurrenceId && !item.distributionId && !lockedIncome) actions.append(button('Editar', 'icon-button', 'edit-entry', item.id));
-  if (!item.occurrenceId && !item.distributionId && !lockedIncome) actions.append(button('Eliminar', 'icon-button danger-button', item.kind === 'debtPayment' ? 'delete-debt-payment' : 'delete-entry', item.id));
+  actions.append(button('Eliminar', 'icon-button danger-button', item.kind === 'debtPayment' ? 'delete-debt-payment' : 'delete-entry', item.id));
   row.append(actions); return row;
 }
 
@@ -1196,6 +1197,19 @@ function openReset() {
   form.querySelector('button[type="submit"]').textContent = 'Borrar este dispositivo'; showDialog();
 }
 
+function openDeletePreview(command, label, destination = null) {
+  const next = mutate(state, command);
+  const fields = formShell(`Eliminar ${label}`); form.dataset.kind = 'delete-confirm';
+  const collections = [['funds', 'fondos'], ['goals', 'metas'], ['accounts', 'cuentas'], ['categories', 'categorías'], ['limits', 'presupuestos'], ['periods', 'períodos'], ['debts', 'deudas'], ['recurringTemplates', 'recurrencias'], ['occurrences', 'vencimientos'], ['transactions', 'movimientos'], ['distributions', 'distribuciones'], ['allocationEvents', 'aportes de fondos'], ['goalEvents', 'aportes de metas'], ['debtEvents', 'pagos de deuda'], ['transfers', 'transferencias']];
+  const affected = collections.map(([key, name]) => [state[key].length - next[key].length, name]).filter(([count]) => count > 0);
+  fields.append(el('p', 'form-intro', `Esta acción elimina ${label} y todos los registros relacionados indicados abajo. Puede cambiar saldos, reportes y otros fondos. Todo se guarda en una sola operación; podés deshacer el último cambio desde Más.`));
+  const list = el('ul', 'backup-status-list'); for (const [count, name] of affected) list.append(el('li', '', `${count} ${name}`)); fields.append(list);
+  fields.append(el('p', 'muted', 'Descargá un respaldo JSON antes si necesitás conservar una copia adicional.'));
+  const phrase = input('deletePhrase'); phrase.autocomplete = 'off'; phrase.spellcheck = false; phrase.placeholder = 'BORRAR'; fields.append(field('Escribí BORRAR para confirmar', phrase));
+  form.querySelector('button[type="submit"]').textContent = 'Eliminar definitivamente';
+  pendingDelete = { command, destination }; showDialog();
+}
+
 function addSplitLine(container, currency, line = {}) {
   const row = el('div', 'split-line'); row.dataset.lineId = line.id || '';
   const concept = input('lineConcept'); concept.placeholder = 'Concepto de la línea'; concept.maxLength = 160; concept.value = line.concept || '';
@@ -1490,6 +1504,13 @@ form.addEventListener('submit', async event => {
   event.preventDefault(); if (busy) return;
   const data = new FormData(form); const kind = form.dataset.kind; const id = form.dataset.id;
   try {
+    if (kind === 'delete-confirm') {
+      if (data.get('deletePhrase') !== 'BORRAR') throw new TypeError('Escribí BORRAR exactamente para confirmar');
+      if (!pendingDelete) throw new TypeError('No hay eliminación pendiente');
+      const { command, destination } = pendingDelete;
+      if (await commit(command)) { pendingDelete = null; dialog.close(); if (destination) location.hash = destination; }
+      return;
+    }
     if (kind === 'reset') {
       if (data.get('resetPhrase') !== 'BORRAR') throw new TypeError('Escribí BORRAR exactamente para confirmar');
       if (driveBusy) throw new Error('Esperá a que termine la operación de Drive antes de borrar');
@@ -1626,7 +1647,7 @@ form.addEventListener('submit', async event => {
     }
   } catch (error) { document.querySelector('#form-error').textContent = error.message; }
 });
-dialog.addEventListener('close', () => { form.replaceChildren(); lastFocus?.focus(); });
+dialog.addEventListener('close', () => { pendingDelete = null; form.replaceChildren(); lastFocus?.focus(); });
 
 document.addEventListener('click', async event => {
   const target = event.target.closest('[data-action]'); if (!target) return;
@@ -1636,12 +1657,11 @@ document.addEventListener('click', async event => {
     if (action.startsWith('delete-entity-')) {
       const kind = action.slice('delete-entity-'.length);
       const labels = { fund: 'fondo', goal: 'meta', account: 'cuenta', category: 'categoría', limit: 'límite', debt: 'deuda', recurring: 'recurrencia' };
+      const collections = { fund: state.funds, goal: state.goals, account: state.accounts, category: state.categories, limit: state.limits, debt: state.debts, recurring: state.recurringTemplates };
       if (!labels[kind]) throw new TypeError('Elemento no admitido');
-      try { mutate(state, { action: 'entity.delete', kind, id }); }
-      catch (error) { setStatus(`No se puede eliminar: ${error.message}. Archivá el elemento si querés conservar su historial.`, 'error'); return; }
-      if (confirm(`¿Eliminar este ${labels[kind]}? Solo se permite si no tiene saldo ni historial vinculado. Podés deshacer el último cambio desde Más.`)) {
-        if (await commit({ action: 'entity.delete', kind, id })) location.hash = kind === 'fund' ? '#fondos' : kind === 'goal' || kind === 'debt' || kind === 'recurring' ? '#planes' : kind === 'account' ? '#cuentas' : kind === 'limit' ? '#presupuestos' : '#mas';
-      }
+      const entity = collections[kind].find(item => item.id === id);
+      if (!entity) throw new TypeError('Elemento inexistente');
+      openDeletePreview({ action: 'entity.delete', kind, id, cascade: true }, `${labels[kind]} «${entity.name || entity.counterparty}»`, kind === 'fund' ? '#fondos' : kind === 'goal' || kind === 'debt' || kind === 'recurring' ? '#planes' : kind === 'account' ? '#cuentas' : kind === 'limit' ? '#presupuestos' : '#mas');
       return;
     }
     if (action === 'recover-draft') { state = draft.state; recoveryChoice = false; setStatus('Borrador recuperado · pendiente de confirmar', 'pending'); render(); return; }
@@ -1746,13 +1766,13 @@ document.addEventListener('click', async event => {
     if (action === 'edit-goal') openGoal(state.goals.find(item => item.id === id));
     if (action === 'open-goal') location.hash = `#meta/${id}`;
     if (action === 'goal-contribution' || action === 'goal-withdrawal') openGoalEvent(state.goals.find(item => item.id === id), action === 'goal-contribution' ? 'contribution' : 'withdrawal');
-    if (action === 'delete-goal-event' && confirm('¿Eliminar este aporte o retiro?')) await commit({ action: 'goal.event.delete', id });
+    if (action === 'delete-goal-event') { openDeletePreview({ action: 'goal.event.delete', id }, 'aporte o retiro'); return; }
     if (action === 'archive-goal') { const goal = state.goals.find(item => item.id === id); if (goal && confirm(goal.archivedAt ? '¿Reactivar esta meta?' : '¿Archivar esta meta? El historial se conservará.')) await commit({ action: 'goal.archive', id, archive: !goal.archivedAt }); }
     if (action === 'new-debt') openDebt();
     if (action === 'edit-debt') openDebt(state.debts.find(item => item.id === id));
     if (action === 'open-debt') location.hash = `#deuda/${id}`;
     if (action === 'new-debt-payment') openDebtPayment(state.debts.find(item => item.id === id));
-    if (action === 'delete-debt-payment' && confirm('¿Eliminar este pago? El saldo de la cuenta vinculada se recalculará.')) await commit({ action: 'debt.payment.delete', id });
+    if (action === 'delete-debt-payment') { openDeletePreview({ action: 'debt.payment.delete', id }, 'pago de deuda'); return; }
     if (action === 'archive-debt') { const debt = state.debts.find(item => item.id === id); if (debt && confirm(debt.archivedAt ? '¿Reactivar esta deuda?' : '¿Archivar esta deuda? Los pagos se conservarán.')) await commit({ action: 'debt.archive', id, archive: !debt.archivedAt }); }
     if (action === 'new-recurring') openRecurring();
     if (action === 'edit-recurring') openRecurring(state.recurringTemplates.find(item => item.id === id));
@@ -1794,7 +1814,7 @@ document.addEventListener('click', async event => {
       else if (item.type === 'income' || item.type === 'adjustment') openAccountEntry(item.type, item.accountId, item);
       else openEntry(item.type, item.fundId || item.lines?.[0]?.fundId || null, item, item.accountId);
     }
-    if (action === 'delete-entry' && confirm('¿Eliminar este movimiento? Podés deshacer el último cambio desde Más.')) await commit({ action: 'entry.delete', id });
+    if (action === 'delete-entry') { const entry = state.transactions.find(item => item.id === id) || state.allocationEvents.find(item => item.id === id) || state.transfers.find(item => item.id === id); openDeletePreview({ action: 'entry.delete', id, cascade: true }, `movimiento «${entry?.concept || id.slice(0, 8)}»`); return; }
   } catch (error) { if (error.name !== 'AbortError') setStatus(error.message, 'error'); }
 });
 document.addEventListener('input', event => { if (event.target.id === 'search') { filter.query = event.target.value; refreshTransactions(); } if (event.target.id === 'universal-search') { universalQuery = event.target.value; refreshSearch(); } });
