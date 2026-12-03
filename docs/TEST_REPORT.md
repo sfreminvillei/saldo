@@ -259,3 +259,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test` **59/59**. Nueva prueba de creación de fondos vacíos, fallo sin mutar datos, respaldo, redondeo, distribución única, duplicados y reversión. Sintaxis de JS modificado y `git diff --check` correctos.
 - Chromium aislado: vista previa y creación de cinco fondos en una revisión, dos metas independientes en otra, sin movimiento financiero automático. Con ingreso sintético de 10001 unidades menores, la plantilla de Brújula rellenó 55/5/10/15/15 y `distribution.apply` asignó exactamente 10001 una vez. Cancelación sin destino, modo manual con borrador pendiente, anchos 320/390/844/1440 sin desbordamiento, recarga offline controlada por SW.
 - Shell v57: **132 recursos / 7 158 284 bytes** excluida la raíz; +6100 bytes frente a v56. Navegación indicativa aislada: 259 ms primera, 110 ms repetida, 137 ms offline. Android/Safari físicos pendientes.
+
+## I09A — Recuperación y eliminación segura (03/12/2026)
+
+- `npm test` **61/61**: eliminación de entidades sin uso, bloqueo con saldo o vínculos, respaldo íntegro y rechazo de respaldo corrupto. Sintaxis JS y cierre de importaciones/caché comprobados.
+- Chromium aislado: fondo sintético eliminado; JSON inválido rechazado; importación de cinco fondos y «Restaurar copia previa» devolvió el conjunto anterior de cuatro. Sin desbordamiento en Más a 320/390/844/1440 px; resumen de cuatro estados visible. SW controló recarga offline.
+- Shell v58: **132 recursos / 7 162 593 bytes**, excluida raíz; +4309 bytes frente a v57. Navegación indicativa aislada: primera 284 ms, repetida 115 ms, offline 131 ms. Android/Safari físicos pendientes.

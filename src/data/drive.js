@@ -1,4 +1,4 @@
-import { makeBackup, parseBackup, MAX_BACKUP_BYTES } from './backup.js?v=14';
+import { makeBackup, parseBackup, MAX_BACKUP_BYTES } from './backup.js?v=15';
 
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const API = 'https://www.googleapis.com/drive/v3/files';

@@ -275,6 +275,17 @@ export function mutate(state, command) {
       if (before === next.transactions.length + next.allocationEvents.length + next.transfers.length) throw new TypeError('Movimiento inexistente');
       break;
     }
+    case 'entity.delete': {
+      const collections = { fund: 'funds', goal: 'goals', account: 'accounts', category: 'categories', limit: 'limits', debt: 'debts', recurring: 'recurringTemplates' };
+      const collection = collections[command.kind];
+      if (!collection || !command.id) throw new TypeError('Tipo de elemento inválido');
+      const entity = next[collection].find(item => item.id === command.id);
+      if (!entity) throw new TypeError('Elemento inexistente');
+      if (['fund', 'account'].includes(command.kind) && entity.initialMinor !== 0) throw new TypeError('Eliminá primero el saldo inicial o conservá el historial mediante Archivo');
+      if (next.distributions.some(item => item.shares.some(share => share.kind === command.kind && share.targetId === command.id))) throw new TypeError('Este destino figura en una distribución; conservá su historial mediante Archivo');
+      next[collection] = next[collection].filter(item => item.id !== command.id);
+      break;
+    }
     case 'preferences.update': next.preferences = { ...next.preferences, theme: command.theme ?? next.preferences.theme, accent: command.accent ?? next.preferences.accent, viewMode: command.viewMode ?? next.preferences.viewMode }; break;
     default: if (!mutatePlans(next, command, id, now) && !mutateDistribution(next, command, id, now)) throw new TypeError('Acción desconocida');
   }

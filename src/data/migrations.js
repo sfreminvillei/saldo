@@ -1,4 +1,4 @@
-import { SCHEMA_VERSION, DEFAULT_PREFERENCES, validateState } from '../domain/ledger.js?v=13';
+import { SCHEMA_VERSION, DEFAULT_PREFERENCES, validateState } from '../domain/ledger.js?v=14';
 
 export function migrateState(source) {
   if (!source || !Number.isInteger(source.schemaVersion)) throw new TypeError('Archivo sin versión de esquema');

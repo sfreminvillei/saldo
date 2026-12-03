@@ -449,6 +449,7 @@ main[data-route=mas] .settings-facts li+li{margin-top:4px}
 .compass-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .compass-choices button{width:100%;min-width:0}
 .compass-conversion-preview{display:grid;gap:12px;min-width:0}
+.backup-status-list{display:grid;gap:6px;margin:0 0 12px;padding-left:20px;line-height:1.45}
 .compass-field{display:grid;gap:5px;font-weight:700;font-size:13px;min-width:0}
 .compass-field input,.compass-field select,.compass-allocation input{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;background:var(--saldo-paper);color:var(--saldo-ink);padding:10px 12px;font:inherit}
 .compass-check{display:flex;align-items:center;gap:8px;font-size:14px}

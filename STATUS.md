@@ -1,5 +1,7 @@
 # SALDO — estado
 
+- I09A en revisión: Más resume copias locales/archivo/Drive y muestra vista previa JSON validada; recuperación previa verificada con datos sintéticos. Fondos, metas, cuentas, categorías, límites, deudas y recurrencias sin saldo ni vínculos pueden eliminarse con confirmación y Deshacer; los vinculados se archivan. 61/61 pruebas. Ver `docs/implementacion/REPORTE-I09A.md`.
+- I08B aprobada el 03/12/2026 por el usuario.
 - I08B en revisión: Brújula convierte una distribución en fondos vacíos y la autonomía en metas independientes tras vista previa; los porcentajes pueden usarse al distribuir un ingreso confirmado. Sin ingreso o aportes automáticos; 59/59 pruebas, Chromium y offline. Ver `docs/implementacion/REPORTE-I08B.md`.
 - I08A aprobada el 03/12/2026 por el usuario tras revisar su versión corregida.
 - I08A en revisión: Inicio y Aprender unidos en Brújula, cifras simuladas dentro de sus herramientas, mapa de dinero segmentado por color y respaldo separado. Sin efectos en saldos; 58/58 pruebas, Chromium 320–1440 y offline. APK diferido hasta la versión final. Ver `docs/implementacion/REPORTE-I08A.md`.

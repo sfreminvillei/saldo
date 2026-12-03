@@ -1,18 +1,18 @@
 import { parseMoney, formatMoney, minorToInput, sumMinor } from './domain/money.js';
 import { todayLocal, formatDate } from './domain/dates.js';
-import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=13';
+import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=14';
 import { periodSummary, needsPeriodAdvance, addDays } from './domain/budgets.js?v=8';
 import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans.js?v=2';
 import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=1';
 import { searchAll } from './domain/search.js?v=2';
 import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=9';
-import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=14';
-import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=14';
+import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=15';
+import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=15';
 import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=1';
-import { migrateState } from './data/migrations.js?v=13';
+import { migrateState } from './data/migrations.js?v=14';
 import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
-import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=15';
-import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=15';
+import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=16';
+import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=16';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
 import { mountCompass } from './ui/compass.js?v=3';
@@ -33,6 +33,7 @@ let undoAvailable = false;
 let fileHandle = null;
 let fileStatus = 'Sin archivo vinculado';
 let pendingImport = null;
+let previousImportAvailable = false;
 let pendingCsv = null;
 let universalQuery = '';
 let migrationRecovery = false;
@@ -351,7 +352,7 @@ function renderPlans() {
   if (!templates.length) main.append(empty('Sin pagos recurrentes', 'Prepará una suscripción o ingreso periódico. Cada vencimiento requiere confirmación.', button('Crear recurrencia', 'outline-button', 'new-recurring')));
   else {
     const list = el('section', 'card period-list');
-    templates.forEach(template => { const row = el('article', 'period-row'); const info = el('div'); info.append(el('strong', '', template.name), el('small', '', `${template.type === 'expense' ? 'Gasto' : 'Ingreso'} · ${frequencyName[template.frequency]} · ${money(template.amountMinor, template.currency)}`)); const actions = el('div', 'plan-actions'); actions.append(button('Editar futuros', 'text-button', 'edit-recurring', template.id), button('Archivar', 'text-button', 'archive-recurring', template.id)); row.append(info, actions); list.append(row); }); main.append(list);
+    templates.forEach(template => { const row = el('article', 'period-row'); const info = el('div'); info.append(el('strong', '', template.name), el('small', '', `${template.type === 'expense' ? 'Gasto' : 'Ingreso'} · ${frequencyName[template.frequency]} · ${money(template.amountMinor, template.currency)}`)); const actions = el('div', 'plan-actions'); actions.append(button('Editar futuros', 'text-button', 'edit-recurring', template.id), button('Archivar', 'text-button', 'archive-recurring', template.id), button('Eliminar', 'text-button danger-button', 'delete-entity-recurring', template.id)); row.append(info, actions); list.append(row); }); main.append(list);
   }
   const pending = state.occurrences.filter(item => item.status === 'pending').sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   if (pending.length) {
@@ -370,7 +371,7 @@ function renderGoal(id) {
   const actions = el('div', 'action-bar');
   if (goal.fundId) actions.append(button('Abrir fondo vinculado', 'outline-button', 'open-fund', goal.fundId));
   else if (!goal.archivedAt) actions.append(button('Añadir aporte', 'primary-button', 'goal-contribution', id), button('Retirar', 'outline-button', 'goal-withdrawal', id));
-  actions.append(button(goal.archivedAt ? 'Reactivar meta' : 'Archivar meta', 'text-button', 'archive-goal', id)); main.append(actions);
+  actions.append(button(goal.archivedAt ? 'Reactivar meta' : 'Archivar meta', 'text-button', 'archive-goal', id), button('Eliminar meta', 'text-button danger-button', 'delete-entity-goal', id)); main.append(actions);
   if (!goal.fundId) {
     main.append(el('h2', 'section-heading', 'Aportes y retiros'));
     const events = state.goalEvents.filter(item => item.goalId === id).sort((a, b) => b.date.localeCompare(a.date));
@@ -385,7 +386,7 @@ function renderDebt(id) {
   main.append(pageHeader(debt.counterparty, debt.direction === 'owe' ? 'Dinero que debo' : 'Dinero que me deben', button('Editar deuda', 'outline-button', 'edit-debt', id)));
   const back = el('a', 'back-link', '← Planificación'); back.href = '#planes'; main.append(back);
   const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'RESTANTE'), amountElement('p', 'hero-value', summary.remainingMinor, debt.currency), el('p', 'hero-note', `Principal ${money(debt.principalMinor, debt.currency)} · pagado ${money(summary.paidMinor, debt.currency)}${debt.dueDate ? ` · vence ${formatDate(debt.dueDate)}` : ''}`)); main.append(hero);
-  const actions = el('div', 'action-bar'); if (!summary.settled && !debt.archivedAt) actions.append(button(debt.direction === 'owe' ? 'Registrar pago' : 'Registrar cobro', 'primary-button', 'new-debt-payment', id)); actions.append(button(debt.archivedAt ? 'Reactivar deuda' : 'Archivar deuda', 'text-button', 'archive-debt', id)); main.append(actions);
+  const actions = el('div', 'action-bar'); if (!summary.settled && !debt.archivedAt) actions.append(button(debt.direction === 'owe' ? 'Registrar pago' : 'Registrar cobro', 'primary-button', 'new-debt-payment', id)); actions.append(button(debt.archivedAt ? 'Reactivar deuda' : 'Archivar deuda', 'text-button', 'archive-debt', id), button('Eliminar deuda', 'text-button danger-button', 'delete-entity-debt', id)); main.append(actions);
   main.append(el('p', 'muted account-note', 'El principal no se cuenta como gasto o ingreso de consumo. Un pago vinculado a cuenta cambia su saldo real.'));
   main.append(el('h2', 'section-heading', 'Pagos registrados'));
   const events = state.debtEvents.filter(item => item.debtId === id).sort((a, b) => b.date.localeCompare(a.date));
@@ -488,7 +489,7 @@ function renderLimit(id) {
     if (summary.grossByCategory.size) { main.append(el('h2', 'section-heading', 'Gasto por categoría')); main.append(categoryBars(summary.grossByCategory, summary.netByCategory, limit.currency)); }
   } else main.append(empty('Aún no comienza', `El primer período inicia ${formatDate(limit.startDate)}.`));
   if (limit.pendingRule) main.append(el('p', 'notice card limit-notice', 'Hay cambios programados para el siguiente período. Los períodos anteriores conservan su regla.'));
-  const actions = el('div', 'action-bar'); actions.append(button('Duplicar límite', 'outline-button', 'duplicate-limit', id), button(limit.archivedAt ? 'Reactivar límite' : 'Archivar límite', 'text-button', 'archive-limit', id)); main.append(actions);
+  const actions = el('div', 'action-bar'); actions.append(button('Duplicar límite', 'outline-button', 'duplicate-limit', id), button(limit.archivedAt ? 'Reactivar límite' : 'Archivar límite', 'text-button', 'archive-limit', id), button('Eliminar límite', 'text-button danger-button', 'delete-entity-limit', id)); main.append(actions);
   main.append(el('h2', 'section-heading', 'Historial de períodos'));
   const list = el('section', 'card period-list');
   for (const item of state.periods.filter(entry => entry.limitId === id).reverse()) {
@@ -526,7 +527,7 @@ function renderAccount(id) {
   const hero = el('section', 'detail-hero card'); hero.append(el('p', 'hero-label', 'SALDO REAL'), amountElement('p', 'hero-value', summary.balanceMinor, account.currency), el('p', 'hero-note', summary.balanceMinor < 0 ? 'Saldo negativo: revisá tus movimientos.' : 'No incluye asignaciones virtuales a fondos.')); main.append(hero);
   const actions = el('div', 'action-bar');
   if (!account.archivedAt) actions.append(button('+ Gasto', 'primary-button', 'account-expense', id), button('+ Ingreso', 'outline-button', 'new-income', id), button('Devolución', 'outline-button', 'account-refund', id), button('Ajustar saldo', 'outline-button', 'new-adjustment', id), button('Transferir', 'outline-button', 'account-transfer', id));
-  actions.append(button(account.archivedAt ? 'Reactivar cuenta' : 'Archivar cuenta', 'text-button', 'archive-account', id)); main.append(actions);
+  actions.append(button(account.archivedAt ? 'Reactivar cuenta' : 'Archivar cuenta', 'text-button', 'archive-account', id), button('Eliminar cuenta', 'text-button danger-button', 'delete-entity-account', id)); main.append(actions);
   main.append(el('div', 'section-heading', 'Movimientos de la cuenta'));
   const entries = accountEntries(state, id);
   if (!entries.length) main.append(empty('Sin movimientos', 'Los ingresos, gastos y transferencias de esta cuenta aparecerán aquí.'));
@@ -548,7 +549,7 @@ function renderFund(id) {
   }
   hero.append(stats); main.append(hero);
   const actions = el('div', 'action-bar');
-  actions.append(button('+ Gasto', 'primary-button', 'new-expense', id), button('Añadir fondos', 'outline-button', 'new-topup', id), button('Retirar', 'outline-button', 'new-withdrawal', id), button('Devolución', 'outline-button', 'new-refund', id), button('Transferir', 'outline-button', 'fund-transfer', id));
+  actions.append(button('+ Gasto', 'primary-button', 'new-expense', id), button('Añadir fondos', 'outline-button', 'new-topup', id), button('Retirar', 'outline-button', 'new-withdrawal', id), button('Devolución', 'outline-button', 'new-refund', id), button('Transferir', 'outline-button', 'fund-transfer', id), button(fund.archivedAt ? 'Reactivar fondo' : 'Archivar fondo', 'text-button', 'archive-fund', id), button('Eliminar fondo', 'text-button danger-button', 'delete-entity-fund', id));
   main.append(actions, el('div', 'section-heading', `Movimientos · ${summary.percent == null ? 'N/D' : `${summary.percent.toFixed(2)} %`} usado`));
   const entries = fundEntries(state, id);
   if (!entries.length) main.append(empty('Sin movimientos', 'Registrá un gasto o añadí fondos para empezar.'));
@@ -753,7 +754,7 @@ function renderMore() {
   card.append(el('h2', '', 'Categorías'), editorialIllustration('categorias', 'Objetos cotidianos agrupados por vivienda, alimentación, transporte, salud y ocio.'));
   const description = el('p', 'muted', 'Clasificá tus gastos y encontralos más fácilmente.'); card.append(description, editorialFacts('Organizá gastos por categoría.', 'Editá o archivá categorías existentes.'));
   const list = el('div', 'category-list');
-  categoryChoices(true).forEach(([id, label, depth]) => { const category = state.categories.find(item => item.id === id); const item = el('div', 'category-item'); item.style.paddingLeft = `${Math.min(depth, 4) * 18}px`; const dot = el('span', 'fund-dot'); dot.style.background = category.color; item.append(dot, el('span', '', label), button('Editar', 'text-button', 'edit-category', id), button(category.archivedAt ? 'Reactivar' : 'Archivar', 'text-button', 'archive-category', id)); list.append(item); });
+  categoryChoices(true).forEach(([id, label, depth]) => { const category = state.categories.find(item => item.id === id); const item = el('div', 'category-item'); item.style.paddingLeft = `${Math.min(depth, 4) * 18}px`; const dot = el('span', 'fund-dot'); dot.style.background = category.color; item.append(dot, el('span', '', label), button('Editar', 'text-button', 'edit-category', id), button(category.archivedAt ? 'Reactivar' : 'Archivar', 'text-button', 'archive-category', id), button('Eliminar', 'text-button danger-button', 'delete-entity-category', id)); list.append(item); });
   card.append(list, button('+ Nueva categoría', 'outline-button', 'new-category'));
   main.append(card);
   const save = el('section', 'card settings-card');
@@ -770,8 +771,12 @@ function renderMore() {
   if (['light', 'dark', 'system'].includes(state.preferences.theme)) appearance.append(el('p', 'muted', 'La preferencia anterior y su acento permanecen en tus datos hasta que elijas guardar una apariencia oficial.'));
   main.append(appearance);
   const backup = el('section', 'card settings-card backup-card'); const backupTitle = el('h2', 'kit-heading'); backupTitle.append(kitIcon('respaldo'), 'Respaldo y recuperación'); backup.append(backupTitle, editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'), editorialFacts('JSON conserva el conjunto completo.', 'CSV cubre movimientos simples y no restaura todo SALDO.'));
+  const statusList = el('ul', 'backup-status-list');
+  for (const text of [`Local confirmado: versión ${committed.revision}, guardada en este dispositivo.`, draft ? 'Borrador pendiente: exportalo o confirmalo antes de restaurar.' : 'Borrador: ninguno pendiente.', `Archivo vinculado: ${fileHandle ? fileStatus : 'no vinculado; descargar JSON no crea un vínculo.'}`, `${driveSettings.queue.length} ${driveSettings.queue.length === 1 ? 'copia pendiente' : 'copias pendientes'} de Drive; ${driveSettings.confirmed ? 'hay una versión remota confirmada' : 'sin versión remota confirmada en este dispositivo'}.`]) statusList.append(el('li', '', text));
+  backup.append(el('h3', '', 'Estado de tus copias'), statusList);
   const actions = el('div', 'settings-actions');
-  actions.append(button('Descargar JSON', 'outline-button', 'export-json'), button('Descargar CSV', 'outline-button', 'export-csv'), button('Guardar en archivo', 'outline-button', 'save-file'), button('Importar JSON', 'outline-button', 'import-json'), button('Importar CSV', 'outline-button', 'import-csv'), button('Restaurar copia previa', 'text-button', 'restore-before-import'));
+  actions.append(button('Descargar JSON', 'outline-button', 'export-json'), button('Descargar CSV', 'outline-button', 'export-csv'), button('Guardar en archivo', 'outline-button', 'save-file'), button('Importar JSON', 'outline-button', 'import-json'), button('Importar CSV', 'outline-button', 'import-csv'));
+  if (previousImportAvailable) actions.append(button('Restaurar copia previa', 'text-button', 'restore-before-import'));
   if (migrationRecovery) actions.append(button(migrationRecovery === 'before-v6' ? 'Revisar copia anterior a 4B' : migrationRecovery === 'before-v5' ? 'Revisar copia anterior a 4A' : 'Revisar copia anterior a 2B', 'text-button', 'restore-migration'));
   if (draft) actions.append(button('Exportar borrador', 'outline-button', 'export-draft'));
   if (undoAvailable && !draft) actions.append(button('Deshacer último cambio', 'text-button', 'undo'));
@@ -1431,8 +1436,8 @@ function exportJson(kind = 'committed') {
 function openImportPreview(backup) {
   pendingImport = backup;
   const fields = formShell('Restaurar respaldo'); form.dataset.kind = 'import'; form.dataset.id = '';
-  fields.append(el('p', 'import-summary', `Conjunto: ${backup.snapshot.datasetId} · ${backup.snapshot.funds.length} fondos · ${backup.snapshot.limits.length} límites · ${backup.snapshot.transactions.length} compras/devoluciones · ${backup.snapshot.allocationEvents.length} aportes/retiros.`));
-  fields.append(el('p', 'muted', `Tipo: ${backup.kind === 'draft' ? 'borrador de recuperación' : 'versión confirmada'}. Se reemplazará la versión confirmada actual. SALDO conservará una copia local anterior para recuperar este cambio.`));
+  fields.append(el('p', 'import-summary', `Conjunto: ${backup.snapshot.datasetId} · ${backup.snapshot.accounts.length} cuentas · ${backup.snapshot.funds.length} fondos · ${backup.snapshot.goals.length} metas · ${backup.snapshot.limits.length} límites · ${backup.snapshot.transactions.length} movimientos · ${backup.snapshot.allocationEvents.length} asignaciones.`));
+  fields.append(el('p', 'muted', `Esquema y relaciones validados antes de esta vista. Tipo: ${backup.kind === 'draft' ? 'borrador de recuperación' : 'versión confirmada'}. ${backup.snapshot.datasetId === committed.datasetId ? 'Es el mismo conjunto de datos.' : 'Es un conjunto distinto: revisá las cantidades antes de continuar.'} Se reemplazará la versión confirmada actual. SALDO conservará una copia local anterior recuperable. El JSON no está cifrado.`));
   form.querySelector('button[type="submit"]').textContent = 'Reemplazar datos';
   showDialog();
 }
@@ -1495,7 +1500,7 @@ form.addEventListener('submit', async event => {
         clearTimeout(driveTimer); disconnectDrive();
         committed = fresh; state = fresh; draft = null; mode = 'automatic'; recoveryChoice = false; conflict = false; undoAvailable = false; migrationRecovery = false; pendingImport = null; pendingCsv = null; universalQuery = '';
         driveSettings = { clientId: '', enabled: false, confirmed: null, queue: [] }; driveFiles = []; driveReady = false; driveIssue = ''; driveDivergence = null; allowDivergentUpload = false;
-        fileHandle = null; fileStatus = 'Sin archivo vinculado'; fileQueue = Promise.resolve();
+        fileHandle = null; fileStatus = 'Sin archivo vinculado'; fileQueue = Promise.resolve(); previousImportAvailable = false;
         filter = { query: '', type: 'all', fund: 'all', account: 'all' }; reportFilter = { month: todayLocal().slice(0, 7), currency: 'CRC', account: 'all', category: 'all' };
         broadcastRevision(); dialog.close(); location.hash = '#inicio'; setStatus('Datos locales borrados; SALDO está vacío', 'saved'); render();
       } finally { busy = false; }
@@ -1506,7 +1511,7 @@ form.addEventListener('submit', async event => {
       busy = true;
       try {
         committed = await replaceWithImport(db, committed.revision, pendingImport.snapshot);
-        state = committed; undoAvailable = true; pendingImport = null;
+        state = committed; undoAvailable = true; previousImportAvailable = true; pendingImport = null;
         setStatus('Respaldo restaurado en este dispositivo', 'saved');
         broadcastRevision(); queueFileBackup(committed); scheduleDriveBackup(); dialog.close(); render();
       } finally { busy = false; }
@@ -1628,6 +1633,17 @@ document.addEventListener('click', async event => {
   const action = target.dataset.action, id = target.dataset.id;
   try {
     if (action === 'toggle-privacy') { privacyHidden = !privacyHidden; render(); playAldo('privacidad'); return; }
+    if (action.startsWith('delete-entity-')) {
+      const kind = action.slice('delete-entity-'.length);
+      const labels = { fund: 'fondo', goal: 'meta', account: 'cuenta', category: 'categoría', limit: 'límite', debt: 'deuda', recurring: 'recurrencia' };
+      if (!labels[kind]) throw new TypeError('Elemento no admitido');
+      try { mutate(state, { action: 'entity.delete', kind, id }); }
+      catch (error) { setStatus(`No se puede eliminar: ${error.message}. Archivá el elemento si querés conservar su historial.`, 'error'); return; }
+      if (confirm(`¿Eliminar este ${labels[kind]}? Solo se permite si no tiene saldo ni historial vinculado. Podés deshacer el último cambio desde Más.`)) {
+        if (await commit({ action: 'entity.delete', kind, id })) location.hash = kind === 'fund' ? '#fondos' : kind === 'goal' || kind === 'debt' || kind === 'recurring' ? '#planes' : kind === 'account' ? '#cuentas' : kind === 'limit' ? '#presupuestos' : '#mas';
+      }
+      return;
+    }
     if (action === 'recover-draft') { state = draft.state; recoveryChoice = false; setStatus('Borrador recuperado · pendiente de confirmar', 'pending'); render(); return; }
     if (action === 'discard-draft') { await discardCurrentDraft(); return; }
     if (action === 'save-now') { await saveNow(); return; }
@@ -1754,6 +1770,7 @@ document.addEventListener('click', async event => {
       const account = state.accounts.find(item => item.id === id);
       if (account && confirm(account.archivedAt ? '¿Reactivar esta cuenta?' : '¿Archivar esta cuenta? Sus movimientos seguirán disponibles.')) await commit({ action: 'account.archive', id, archive: !account.archivedAt });
     }
+    if (action === 'archive-fund') { const fund = state.funds.find(item => item.id === id); if (fund && confirm(fund.archivedAt ? '¿Reactivar este fondo?' : '¿Archivar este fondo? Su historial se conservará.')) await commit({ action: 'fund.archive', id, archive: !fund.archivedAt }); return; }
     if (action === 'new-category') openCategory();
     if (action === 'edit-category') openCategory(state.categories.find(item => item.id === id));
     if (action === 'archive-category') { const category = state.categories.find(item => item.id === id); if (category && confirm(category.archivedAt ? '¿Reactivar esta categoría?' : '¿Archivar esta categoría? Sus movimientos y límites históricos se conservarán.')) await commit({ action: 'category.archive', id, archive: !category.archivedAt }); }
@@ -1838,6 +1855,7 @@ try {
   db = await openDatabase(() => { conflict = true; setStatus('La base de datos cambió en otra pestaña; recargá', 'error'); render(); });
   const workspace = await loadWorkspace(db);
   committed = workspace.committed; draft = workspace.draft; mode = workspace.mode;
+  previousImportAvailable = !!(await readRecovery(db, 'before-import'));
   undoAvailable = !!workspace.undo && workspace.undo.fromRevision === committed.revision;
   recoveryChoice = !!draft; state = committed;
   if (!draft && (needsPeriodAdvance(committed) || needsOccurrenceAdvance(committed))) { committed = await saveCommitted(db, committed.revision, mutate(committed, { action: 'period.ensure' })); state = committed; undoAvailable = true; }

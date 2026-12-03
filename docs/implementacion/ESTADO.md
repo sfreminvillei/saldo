@@ -1,11 +1,11 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
-- Fase actual: I08B
-- Estado: EN_REVISION. I08A aprobada por el usuario el 03/12/2026; I08B ejecutada y pendiente de revisión. I09A NO_INICIADA.
-- Última fase aprobada: I08A (03/12/2026, checkpoint `5af3917`).
-- Siguiente fase después de aprobación: I09A.
-- Rama / base / checkpoint: `implementacion/i08b-convertir-plan` desde I08A `5af3917`; vista previa `saldo/i08b-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
-- Evidencias / tests / bloqueos: conversión con vista previa a fondos vacíos y metas independientes; plantilla de porcentajes aplicable a ingreso real confirmado. `npm test` 59/59; Chromium 320/390/844/1440 sin desbordamiento, creación sintética atómica, ingreso distribuido una vez, borrador manual y recarga offline. Shell v57: 132 recursos / 7 158 284 bytes excluida la raíz. Revisión física del usuario pendiente; ver `REPORTE-I08B.md`.
+- Fase actual: I09A
+- Estado: EN_REVISION. I08B aprobada por el usuario el 03/12/2026; I09A pendiente de revisión. I09B NO_INICIADA.
+- Última fase aprobada: I08B (03/12/2026, checkpoint `e8a3790`).
+- Siguiente fase después de aprobación: I09B.
+- Rama / base / checkpoint: `implementacion/i09a-recuperacion-eliminacion` desde I08B `e8a3790`; vista previa `saldo/i09a-preview` en `sfreminvillei/saldo-preview`. `origin/main` no se modificó.
+- Evidencias / tests / bloqueos: resumen de copias, vista previa JSON ampliada, restauración anterior verificada y eliminación segura de entidades sin vínculos. `npm test` 61/61; Chromium 320–1440, importación sintética y restauración de copia previa, offline. Shell v58: 132 recursos / 7 162 593 bytes. Revisión física del usuario pendiente; ver `REPORTE-I09A.md`.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Expansión editorial complementaria
@@ -31,6 +31,7 @@
 | I06 | APROBADA | Aldo oficial, ojo/crédito centrados, cifras Bodoni 700; shell v49, 50/50, navegador y offline. | 02/12/2026, «OK, apruebo esta versión, sigamos pues con la siguiente faceta» |
 | I07 | APROBADA | Ilustraciones oficiales WebP, variantes 480; EXT-D validó su disposición. Cierre con eje Y, shell v54, 52/52; `REPORTE-I07.md`. | 02/12/2026, «Termina de aplicar lo que quedó pendiente de esa faceta I07… si no, pues ya la aprobás»; criterios verificados. |
 | I08A | APROBADA | Brújula nativa corregida: Inicio/Aprender unidos, anillo por categoría; shell v56, 58/58; checkpoint `5af3917`. | 03/12/2026, «ya está aprobada, pues esta faceta» |
-| I08B | EN_REVISION | Fondos vacíos, metas independientes y plantilla de ingreso; shell v57, 59/59; `REPORTE-I08B.md`. | Pendiente |
+| I08B | APROBADA | Fondos vacíos, metas independientes y plantilla de ingreso; shell v57, 59/59; checkpoint `e8a3790`. | 03/12/2026, «doy por aprobado esta faceta» |
+| I09A | EN_REVISION | Respaldo/recuperación y eliminación segura; shell v58, 61/61; `REPORTE-I09A.md`. | Pendiente |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

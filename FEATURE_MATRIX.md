@@ -1,5 +1,6 @@
 # Matriz de funcionalidades
 
+- I09A en revisión: estado de copias en Más, vista previa de JSON validado, copia anterior recuperable tras importación y controles de eliminación para siete tipos de entidad sin saldo inicial ni referencias. El historial vinculado se conserva por archivo; última eliminación confirmada admite Deshacer. 61/61 pruebas. Ver `docs/implementacion/REPORTE-I09A.md`.
 - I08B en revisión: vista previa de fondos/metas desde Brújula, creación atómica sin saldo ni aportes, plantilla local para aplicar porcentajes con `distribution.apply` a un ingreso confirmado, validación de moneda/destinos y reversión existente. 59/59 pruebas. Ver `docs/implementacion/REPORTE-I08B.md`.
 - I08A en revisión: Brújula nativa desde Primeros pasos/Guía con Inicio y Aprender unidos, siete modelos, anillo por categoría, comparación, reserva, patrimonio, proyección y JSON/CSV propios. Datos hipotéticos aislados de IndexedDB financiero; privacidad y offline verificados. 58/58 pruebas. Ver `docs/implementacion/REPORTE-I08A.md`.
 - I07 aprobada: las cuatro ilustraciones oficiales permanecen intactas tras la expansión validada; Gasto diario muestra escala monetaria vertical, fechas, pico e importes exactos en lista, con privacidad y offline. 52/52 pruebas. I08A no iniciada. Ver `docs/implementacion/REPORTE-I07.md`.
