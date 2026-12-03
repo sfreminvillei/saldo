@@ -1,6 +1,6 @@
-import { validateState } from '../domain/ledger.js?v=15';
-import { migrateState } from './migrations.js?v=15';
-import { minorToInput } from '../domain/money.js';
+import { validateState } from '../domain/ledger.js?v=16';
+import { migrateState } from './migrations.js?v=16';
+import { minorToInput } from '../domain/money.js?v=1';
 
 export const BACKUP_FORMAT = 'saldo-backup';
 

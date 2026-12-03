@@ -1,5 +1,6 @@
 # Matriz de funcionalidades
 
+- Corrección I10 en revisión: moneda predeterminada configurable en Más, 19 códigos admitidos, enteros menores correctos (COP/CLP/PYG sin decimales), nuevos formularios y Brújula; saldos y monedas existentes intactos. 70/70 pruebas, Chromium y actualización offline v61→v62. Ver `docs/implementacion/REPORTE-I10.md`.
 - I10 en revisión: sin cambios de lógica ni identidad. 67/67 pruebas, benchmark 10k, Chromium en 176 combinaciones, accesibilidad básica, recuperación JSON, privacidad, PWA y actualización de shell con datos conservados. Firefox no disponible; revisión física final y Drive real siguen pendientes. Ver `docs/implementacion/REPORTE-I10.md`.
 - I09B aprobada con prueba real diferida por el usuario el 03/12/2026: OAuth `drive.file` con token en memoria, copias inmutables y cola atómica existentes; validación adicional de páginas repetidas, metadatos de carga y confirmación de versión. JSON local/remoto sin tope fijo. Simulaciones 67/67; cola offline en Chromium. Conexión real aún no verificada. Ver `docs/implementacion/REPORTE-I09B.md`.
 - I09A aprobada por el usuario el 03/12/2026, checkpoint `2e5d6ac`.

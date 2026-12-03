@@ -1,4 +1,14 @@
-export const CURRENCIES = Object.freeze({ CRC: 2, USD: 2, EUR: 2 });
+const CURRENCY_DETAILS = [
+  ['CRC', 'Colón costarricense', 2], ['USD', 'Dólar estadounidense', 2], ['EUR', 'Euro', 2],
+  ['GTQ', 'Quetzal guatemalteco', 2], ['HNL', 'Lempira hondureña', 2], ['NIO', 'Córdoba nicaragüense', 2],
+  ['PAB', 'Balboa panameño', 2], ['BZD', 'Dólar beliceño', 2], ['MXN', 'Peso mexicano', 2],
+  ['COP', 'Peso colombiano', 0], ['PEN', 'Sol peruano', 2], ['CLP', 'Peso chileno', 0],
+  ['ARS', 'Peso argentino', 2], ['BRL', 'Real brasileño', 2], ['BOB', 'Boliviano', 2],
+  ['DOP', 'Peso dominicano', 2], ['PYG', 'Guaraní paraguayo', 0], ['UYU', 'Peso uruguayo', 2],
+  ['VES', 'Bolívar venezolano', 2]
+];
+export const CURRENCIES = Object.freeze(Object.fromEntries(CURRENCY_DETAILS.map(([code, , digits]) => [code, digits])));
+export const CURRENCY_CHOICES = Object.freeze(CURRENCY_DETAILS.map(([code, name]) => Object.freeze([code, `${name} (${code})`])));
 const MAX = BigInt(Number.MAX_SAFE_INTEGER);
 
 export function assertMinor(value) {

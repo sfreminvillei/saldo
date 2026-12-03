@@ -1,4 +1,4 @@
-import { assertMinor, sumMinor } from './money.js';
+import { assertMinor, sumMinor } from './money.js?v=1';
 
 export function parseBasisPoints(value) {
   const raw = String(value ?? '').trim().replace(',', '.');

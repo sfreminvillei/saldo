@@ -1,4 +1,4 @@
-import { assertMinor, sumMinor, percentOf, currencyDigits } from './money.js';
+import { assertMinor, sumMinor, percentOf, currencyDigits } from './money.js?v=1';
 import { assertDate, todayLocal } from './dates.js';
 
 export const FREQUENCIES = Object.freeze(['weekly', 'monthly', 'yearly']);

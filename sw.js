@@ -1,9 +1,9 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v61';
+const CACHE = 'saldo-shell-v62';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=33', './styles/brand.css?v=4', './styles/theme.css?v=6', './src/startup.js?v=1', './src/app.js?v=46', './src/ui/aldo.js?v=1', './src/ui/compass.js?v=3', './src/domain/compass.js',
-  './src/ui/appearance.js?v=1', './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=15', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
-  './src/data/repository.js?v=18', './src/data/migrations.js?v=15', './src/data/backup.js?v=17', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=19', './src/data/drive-auth.js?v=19',
+  './', './index.html', './styles/app.css?v=33', './styles/brand.css?v=4', './styles/theme.css?v=6', './src/startup.js?v=1', './src/app.js?v=47', './src/ui/aldo.js?v=1', './src/ui/compass.js?v=4', './src/domain/compass.js?v=1',
+  './src/ui/appearance.js?v=1', './src/domain/money.js?v=1', './src/domain/dates.js', './src/domain/ledger.js?v=16', './src/domain/budgets.js?v=9', './src/domain/reports.js?v=10', './src/domain/plans.js?v=3', './src/domain/distribution.js?v=2', './src/domain/search.js?v=2',
+  './src/data/repository.js?v=19', './src/data/migrations.js?v=16', './src/data/backup.js?v=18', './src/data/csv-import.js?v=2', './src/data/file-backup.js', './src/data/drive.js?v=20', './src/data/drive-auth.js?v=20',
   './manifest.webmanifest?v=1',
   './assets/saldo/ilustraciones/ahorro-fondos.webp?v=1',
   './assets/saldo/ilustraciones/ahorro-fondos-480.webp?v=1',

@@ -1,6 +1,6 @@
 import { assertDate } from './dates.js';
-import { sumMinor, currencyDigits } from './money.js';
-import { boundary } from './budgets.js?v=8';
+import { sumMinor, currencyDigits } from './money.js?v=1';
+import { boundary } from './budgets.js?v=9';
 
 export function monthRange(month) {
   if (!/^\d{4}-\d{2}$/.test(month)) throw new TypeError('Mes inválido');

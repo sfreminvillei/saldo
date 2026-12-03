@@ -1,4 +1,4 @@
-import { parseMoney } from '../domain/money.js';
+import { parseMoney } from '../domain/money.js?v=1';
 import { assertDate } from '../domain/dates.js';
 
 export const MAX_CSV_BYTES = 2 * 1024 * 1024;

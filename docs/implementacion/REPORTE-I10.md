@@ -1,10 +1,10 @@
 # I10 — Validación integral y entrega para revisión (03/12/2026)
 
-Estado: **EN_REVISION**. I09B quedó aprobada el 03/12/2026 con dispensa explícita de la prueba real de Google Drive, que se retomará después de completar el resto. Rama `implementacion/i10-validacion-entrega`; vista previa `saldo/i10-preview` en `sfreminvillei/saldo-preview`. `origin/main` y su Pages no se modificaron. No se inició una fase posterior ni se publicó la versión final.
+Estado: **EN_REVISION**, con corrección de moneda predeterminada solicitada por el usuario. I09B quedó aprobada el 03/12/2026 con prueba real de Google Drive diferida. Rama de corrección `implementacion/i10-moneda-predeterminada`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` y su Pages no se modificaron. No se inició una fase posterior ni se publicó la versión final.
 
 ## Alcance y archivos
 
-No cambió el código de ejecución ni la identidad visual. Se actualizó `docs/MANUAL_SALDO.md` para explicar Brújula, recuperación y eliminación protegida; `docs/implementacion/REPORTE-I09B.md` registra la dispensa. Este informe, `docs/implementacion/ESTADO.md`, `docs/TEST_REPORT.md`, `STATUS.md` y `FEATURE_MATRIX.md` registran la validación y los pendientes.
+La validación inicial de I10 no cambió el código de ejecución ni la identidad visual. Después, la corrección de moneda predeterminada añadió una preferencia y amplió las monedas admitidas sin sustituir recursos visuales; se detalla al final. Se actualizó `docs/MANUAL_SALDO.md` para explicar Brújula, recuperación, eliminación protegida y moneda. `docs/implementacion/REPORTE-I09B.md` registra la dispensa; este informe, `docs/implementacion/ESTADO.md`, `docs/TEST_REPORT.md`, `STATUS.md` y `FEATURE_MATRIX.md` registran pruebas y pendientes.
 
 ## Evidencias
 
@@ -31,3 +31,10 @@ No cambió el código de ejecución ni la identidad visual. Se actualizó `docs/
 Para volver al checkpoint previo en el repositorio de vista previa, seleccionar de nuevo la rama `saldo/i09b-preview` en GitHub Pages o hacer checkout de `78f7714` en una copia local. No limpiar IndexedDB ni usar `git reset --hard` sobre el trabajo del usuario. Una actualización de código en el **mismo origen** conserva IndexedDB; al cambiar de origen, exportar/importar un JSON de prueba y verificar los datos. I10 solo cambia documentación, por lo que el shell de ejecución sigue en v61.
 
 `MODELOS.md` no define una fase posterior a I10. Si el usuario pide correcciones técnicas de esta fase, mantener **Sol Alto**; esperar su aprobación antes de cualquier publicación.
+
+## Corrección I10 — moneda predeterminada (03/12/2026)
+
+- Más incorpora un selector con 19 monedas: CRC inicial, USD, EUR, GTQ, HNL, NIO, PAB, BZD, MXN, COP, PEN, CLP, ARS, BRL, BOB, DOP, PYG, UYU y VES. La elección se guarda como preferencia y preselecciona solo formularios nuevos. COP/CLP/PYG usan unidades enteras; las demás, dos decimales. No hay conversión ni cambio de importes o monedas previas.
+- Brújula usa la preferencia únicamente para un escenario nuevo; escenarios guardados conservan su moneda. Se amplió la validación para los 19 códigos y la conversión a metas usa la precisión de cada moneda. No se cambió el esquema de IndexedDB: respaldos anteriores sin la preferencia siguen siendo válidos y muestran CRC.
+- `npm test` **70/70**, incluida prueba de precisión, datos existentes intactos, respaldo anterior y escenario de Brújula. Sintaxis y cierre del shell correctos. Chromium aislado: GTQ y CLP persistentes, nuevos fondos y formularios de meta/cuenta/límite/deuda/recurrencia, dos metas CLP desde Brújula, escenario USD conservado al pasar la preferencia a PEN; Más sin desbordamiento en cuatro temas a 320/390/768/1440 px, sin errores JS. Actualización v61→v62 conservó fondo CRC 125,50 y abrió offline. Benchmark 10k indicativo: 31 ms validación, 25 ms resúmenes, 18 588 336 bytes de heap. Shell v62: **132 recursos / 7 172 471 bytes**, +2491 frente a v61.
+- Revisar manualmente: seleccionar USD o una moneda regional en Más; crear un fondo y comprobar la selección inicial; cambiar a CLP y comprobar un importe entero; volver a un fondo CRC anterior y confirmar que no cambió. En Brújula, verificar que un escenario guardado conserve su propia moneda. I10 permanece en revisión hasta tu aprobación.

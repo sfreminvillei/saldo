@@ -1,14 +1,14 @@
-import { assertMinor, sumMinor, percentOf, currencyDigits } from './money.js';
+import { assertMinor, sumMinor, percentOf, currencyDigits } from './money.js?v=1';
 import { assertDate } from './dates.js';
-import { ensurePeriods, validateBudgets } from './budgets.js?v=8';
-import { validatePlans, mutatePlans, ensureOccurrences } from './plans.js?v=2';
-import { validateDistributions, mutateDistribution } from './distribution.js?v=1';
+import { ensurePeriods, validateBudgets } from './budgets.js?v=9';
+import { validatePlans, mutatePlans, ensureOccurrences } from './plans.js?v=3';
+import { validateDistributions, mutateDistribution } from './distribution.js?v=2';
 
 export const SCHEMA_VERSION = 6;
 export const FUND_ICONS = Object.freeze(['wallet', 'home', 'travel', 'heart']);
 export const ACCOUNT_TYPES = Object.freeze(['cash', 'bank', 'savings', 'credit']);
 export const ACCENTS = Object.freeze(['#176b52', '#284f9c', '#7a3f83', '#9a4d29']);
-export const DEFAULT_PREFERENCES = Object.freeze({ theme: 'system', accent: '#176b52', viewMode: 'simple' });
+export const DEFAULT_PREFERENCES = Object.freeze({ theme: 'system', accent: '#176b52', viewMode: 'simple', defaultCurrency: 'CRC' });
 export function newState(id = crypto.randomUUID()) {
   return { schemaVersion: SCHEMA_VERSION, datasetId: id, revision: 0, snapshotId: crypto.randomUUID(), parentSnapshotId: null, updatedAt: new Date().toISOString(),
     accounts: [], funds: [], limits: [], periods: [], categories: [], transactions: [], allocationEvents: [], transfers: [], goals: [], goalEvents: [], debts: [], debtEvents: [], recurringTemplates: [], occurrences: [], distributions: [], audit: [], preferences: { ...DEFAULT_PREFERENCES, theme: 'ec' } };
@@ -32,6 +32,7 @@ export function validateState(state) {
   if (!state || state.schemaVersion !== SCHEMA_VERSION) throw new TypeError('Versión de datos desconocida');
   if (typeof state.datasetId !== 'string' || !state.datasetId || !Number.isSafeInteger(state.revision) || state.revision < 0 || typeof state.snapshotId !== 'string' || !state.snapshotId || (state.parentSnapshotId != null && typeof state.parentSnapshotId !== 'string')) throw new TypeError('Metadatos inválidos');
   if (!state.preferences || !['system', 'light', 'dark', 'ec', 'hc', 'ed', 'hd'].includes(state.preferences.theme) || !ACCENTS.includes(state.preferences.accent) || !['simple', 'advanced'].includes(state.preferences.viewMode)) throw new TypeError('Preferencias inválidas');
+  if (Object.hasOwn(state.preferences, 'defaultCurrency')) currencyDigits(state.preferences.defaultCurrency);
   if (!Array.isArray(state.audit) || state.audit.length > 100) throw new TypeError('Auditoría inválida');
   for (const entry of state.audit) if (!entry || typeof entry.action !== 'string' || typeof entry.at !== 'string') throw new TypeError('Auditoría inválida');
   const collections = ['accounts', 'funds', 'limits', 'periods', 'categories', 'transactions', 'allocationEvents', 'transfers', 'goals', 'goalEvents', 'debts', 'debtEvents', 'recurringTemplates', 'occurrences', 'distributions'];
@@ -320,7 +321,7 @@ export function mutate(state, command) {
       next[collection] = next[collection].filter(item => item.id !== command.id);
       break;
     }
-    case 'preferences.update': next.preferences = { ...next.preferences, theme: command.theme ?? next.preferences.theme, accent: command.accent ?? next.preferences.accent, viewMode: command.viewMode ?? next.preferences.viewMode }; break;
+    case 'preferences.update': next.preferences = { ...next.preferences, theme: command.theme ?? next.preferences.theme, accent: command.accent ?? next.preferences.accent, viewMode: command.viewMode ?? next.preferences.viewMode, defaultCurrency: command.defaultCurrency ?? next.preferences.defaultCurrency ?? 'CRC' }; break;
     default: if (!mutatePlans(next, command, id, now) && !mutateDistribution(next, command, id, now)) throw new TypeError('Acción desconocida');
   }
   next.parentSnapshotId = state.snapshotId;

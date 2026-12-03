@@ -1,3 +1,5 @@
+import { CURRENCIES, currencyDigits } from './money.js?v=1';
+
 // Escenarios educativos de Brújula 1.0. Nunca se aplican al libro de SALDO.
 export const COMPASS_CATEGORIES = Object.freeze({
   needs: 'Necesidades', fun: 'Disfrute', debt: 'Deuda adicional', save: 'Ahorro / reserva',
@@ -19,8 +21,9 @@ export const COMPASS_FIELDS = Object.freeze(['income', 'actual', 'essentials', '
 const BOUNDS = { reserveMonths: [1, 120], withdraw: [0.1, 20], returnRate: [-99, 100], years: [1, 80] };
 export const COMPASS_TABS = Object.freeze(['inicio', 'simulador', 'libertad', 'datos']);
 
-export function compassDefaults() {
-  return { version: 1, tab: 'inicio', currency: 'CRC', income: 1000000, actual: 500000,
+export function compassDefaults(currency = 'CRC') {
+  currencyDigits(currency);
+  return { version: 1, tab: 'inicio', currency, income: 1000000, actual: 500000,
     method: 'viola', alloc: { ...COMPASS_METHODS.viola.a }, nodebt: false, fundDone: false,
     essentials: 500000, reserve: 0, reserveAdd: 150000, reserveMonths: 6,
     expenses: 500000, passive: 0, withdraw: 3.3, capital: 0, investAdd: 150000,
@@ -28,7 +31,7 @@ export function compassDefaults() {
 }
 
 export function validateCompass(input) {
-  if (!input || typeof input !== 'object' || input.version !== 1 || !Object.hasOwn(COMPASS_METHODS, input.method) || !['CRC', 'USD', 'EUR'].includes(input.currency)) throw new TypeError('Formato o versión de Brújula no compatible');
+  if (!input || typeof input !== 'object' || input.version !== 1 || !Object.hasOwn(COMPASS_METHODS, input.method) || !Object.hasOwn(CURRENCIES, input.currency)) throw new TypeError('Formato o versión de Brújula no compatible');
   const next = compassDefaults();
   for (const key of COMPASS_FIELDS) {
     const [min, max] = BOUNDS[key] || [0, 1e15]; const value = input[key];

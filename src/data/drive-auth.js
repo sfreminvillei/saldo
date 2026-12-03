@@ -1,4 +1,4 @@
-import { DRIVE_SCOPE, validClientId } from './drive.js?v=19';
+import { DRIVE_SCOPE, validClientId } from './drive.js?v=20';
 
 let token = null;
 let expiresAt = 0;

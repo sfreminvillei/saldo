@@ -1,21 +1,21 @@
-import { parseMoney, formatMoney, minorToInput, sumMinor } from './domain/money.js';
+import { parseMoney, formatMoney, minorToInput, sumMinor, currencyDigits, CURRENCIES, CURRENCY_CHOICES } from './domain/money.js?v=1';
 import { todayLocal, formatDate } from './domain/dates.js';
-import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=15';
-import { periodSummary, needsPeriodAdvance, addDays } from './domain/budgets.js?v=8';
-import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans.js?v=2';
-import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=1';
+import { mutate, fundSummary, fundEntries, accountSummary, accountEntries } from './domain/ledger.js?v=16';
+import { periodSummary, needsPeriodAdvance, addDays } from './domain/budgets.js?v=9';
+import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans.js?v=3';
+import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=2';
 import { searchAll } from './domain/search.js?v=2';
-import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=9';
-import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=18';
-import { makeBackup, parseBackup, makeCsv } from './data/backup.js?v=17';
-import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=1';
-import { migrateState } from './data/migrations.js?v=15';
+import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=10';
+import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=19';
+import { makeBackup, parseBackup, makeCsv } from './data/backup.js?v=18';
+import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=2';
+import { migrateState } from './data/migrations.js?v=16';
 import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
-import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=19';
-import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=19';
+import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=20';
+import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=20';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
-import { mountCompass } from './ui/compass.js?v=3';
+import { mountCompass } from './ui/compass.js?v=4';
 
 const main = document.querySelector('#main');
 const COMPASS_PLAN_KEY = 'saldo-brujula-plan-v1';
@@ -109,6 +109,7 @@ function mountNavIcons() {
   }
 }
 const money = (amount, currency) => privacyHidden ? '••••' : formatMoney(amount, currency);
+const defaultCurrency = () => state.preferences.defaultCurrency || 'CRC';
 const amountElement = (tag, className, amount, currency) => {
   const node = el(tag, className);
   const formatted = money(amount, currency);
@@ -296,7 +297,7 @@ function renderHome() {
   }
   const month = todayLocal().slice(0, 7);
   const chartCurrencies = [...new Set([...active.map(item => item.currency), ...state.transactions.filter(item => item.type === 'expense' && item.date.startsWith(month)).map(item => item.currency)])];
-  for (const currency of chartCurrencies.length ? chartCurrencies : ['CRC']) renderHomeCharts(currency);
+  for (const currency of chartCurrencies.length ? chartCurrencies : [defaultCurrency()]) renderHomeCharts(currency);
   const activeAccounts = state.accounts.filter(account => !account.archivedAt);
   if (activeAccounts.length) {
     const heading = el('div', 'section-heading'); heading.append(el('span', '', 'Tus cuentas'), button('Ver cuentas →', 'text-button', 'open-accounts')); main.append(heading);
@@ -585,7 +586,7 @@ function entryRow(item) {
   middle.append(el('strong', '', item.concept), el('small', '', `${typeLabel[item.kind]} · ${place}${split} · ${formatDate(item.date)}`));
   const prefix = item.kind === 'transfer' ? '' : outgoing ? '−' : '+';
   const amount = item.kind === 'adjustment' ? Math.abs(item.amountMinor) : item.amountMinor;
-  row.append(icon, middle, el('span', `entry-amount ${outgoing ? 'outflow' : ''}`, `${prefix}${money(amount, item.currency || fund?.currency || account?.currency || 'CRC')}`));
+  row.append(icon, middle, el('span', `entry-amount ${outgoing ? 'outflow' : ''}`, `${prefix}${money(amount, item.currency || fund?.currency || account?.currency || defaultCurrency())}`));
   const actions = el('div', 'entry-actions');
   const lockedIncome = item.kind === 'income' && state.distributions.some(entry => entry.incomeId === item.id && !entry.reversedAt);
   if (lockedIncome) actions.append(button('Ver distribución', 'text-button', 'open-distribution'));
@@ -655,7 +656,7 @@ function categoryBars(grossByCategory, netByCategory, currency) {
 
 function renderReports() {
   main.append(pageHeader('Estadísticas', 'Gastos reales, sin sumar fondos ni límites entre sí.'));
-  const currencies = [...new Set(['CRC', ...state.accounts.map(item => item.currency), ...state.funds.map(item => item.currency), ...state.transactions.map(item => item.currency)])];
+  const currencies = [...new Set([defaultCurrency(), ...state.accounts.map(item => item.currency), ...state.funds.map(item => item.currency), ...state.transactions.map(item => item.currency)])];
   if (!currencies.includes(reportFilter.currency)) reportFilter.currency = currencies[0];
   const controls = el('section', 'filters card report-filters');
   const month = input('report-month', 'month'); month.id = 'report-month'; month.value = reportFilter.month; month.setAttribute('aria-label', 'Mes del reporte');
@@ -771,6 +772,10 @@ function renderMore() {
   appearance.append(editorialFacts('Elegí entre cuatro apariencias oficiales.', 'Aplicar guarda la elección en este navegador.'));
   if (['light', 'dark', 'system'].includes(state.preferences.theme)) appearance.append(el('p', 'muted', 'La preferencia anterior y su acento permanecen en tus datos hasta que elijas guardar una apariencia oficial.'));
   main.append(appearance);
+  const currencyCard = el('section', 'card settings-card'); currencyCard.append(el('h2', '', 'Moneda predeterminada'));
+  const currencySelect = select('defaultCurrency', CURRENCY_CHOICES); currencySelect.id = 'default-currency-select'; currencySelect.value = defaultCurrency();
+  currencyCard.append(field('Moneda para nuevos registros', currencySelect), el('p', 'muted', 'Se preselecciona en formularios nuevos y en Brújula si aún no guardaste un escenario. No convierte ni cambia fondos, cuentas o movimientos existentes.'), button('Aplicar moneda', 'outline-button', 'apply-default-currency'));
+  main.append(currencyCard);
   const backup = el('section', 'card settings-card backup-card'); const backupTitle = el('h2', 'kit-heading'); backupTitle.append(kitIcon('respaldo'), 'Respaldo y recuperación'); backup.append(backupTitle, editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'), el('p', 'muted', 'El JSON conserva todos los datos. El CSV permite consultar o importar ingresos y gastos simples; no restaura todo SALDO. Los archivos no están cifrados.'), editorialFacts('JSON conserva el conjunto completo.', 'CSV cubre movimientos simples y no restaura todo SALDO.'));
   const statusList = el('ul', 'backup-status-list');
   for (const text of [`Local confirmado: versión ${committed.revision}, guardada en este dispositivo.`, draft ? 'Borrador pendiente: exportalo o confirmalo antes de restaurar.' : 'Borrador: ninguno pendiente.', `Archivo vinculado: ${fileHandle ? fileStatus : 'no vinculado; descargar JSON no crea un vínculo.'}`, `${driveSettings.queue.length} ${driveSettings.queue.length === 1 ? 'copia pendiente' : 'copias pendientes'} de Drive; ${driveSettings.confirmed ? 'hay una versión remota confirmada' : 'sin versión remota confirmada en este dispositivo'}.`]) statusList.append(el('li', '', text));
@@ -882,7 +887,7 @@ function render() {
   else if (current === 'planes') renderPlans();
   else if (current === 'distribucion') renderDistribution();
   else if (current === 'guia') renderGuide();
-  else if (current === 'brujula') mountCompass(main, { privacyHidden, createDestinations: createCompassDestinations });
+  else if (current === 'brujula') mountCompass(main, { privacyHidden, createDestinations: createCompassDestinations, defaultCurrency: defaultCurrency() });
   else if (current.startsWith('meta/')) renderGoal(current.slice(5));
   else if (current.startsWith('deuda/')) renderDebt(current.slice(6));
   else if (current === 'mas') renderMore();
@@ -934,7 +939,7 @@ function openFund(item) {
   const fields = formShell(item ? 'Editar fondo' : 'Crear fondo', 'Definí un nombre, monto inicial y moneda. Revisá los datos antes de guardar.'); form.dataset.kind = 'fund'; form.dataset.id = item?.id || '';
   const name = input('name'); name.maxLength = 100; fields.append(field('Nombre', name));
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; fields.append(field('Monto inicial', amount));
-  const currency = select('currency', [['CRC', 'Colón costarricense (CRC)'], ['USD', 'Dólar (USD)'], ['EUR', 'Euro (EUR)']]); fields.append(field('Moneda', currency));
+  const currency = select('currency', CURRENCY_CHOICES); currency.value = item?.currency || defaultCurrency(); fields.append(field('Moneda', currency));
   const icon = select('icon', [['wallet', 'Billetera'], ['home', 'Casa'], ['travel', 'Viaje'], ['heart', 'Bienestar']]); fields.append(field('Icono', icon));
   const color = input('color', 'color'); color.value = '#cdebdc'; fields.append(field('Color', color));
   if (item) { setValue('name', item.name); setValue('amount', minorToInput(item.initialMinor, item.currency)); setValue('currency', item.currency); setValue('icon', item.icon); setValue('color', item.color); }
@@ -964,7 +969,7 @@ function openLimit(item) {
   const fields = formShell(item ? 'Editar próximos períodos' : 'Nuevo límite'); form.dataset.kind = 'limit'; form.dataset.id = item?.id || '';
   const rule = item?.pendingRule || item;
   const name = input('name'); name.maxLength = 100; name.value = item?.name || ''; fields.append(field('Nombre', name));
-  const currency = select('currency', [['CRC', 'Colón costarricense (CRC)'], ['USD', 'Dólar (USD)'], ['EUR', 'Euro (EUR)']]); currency.value = item?.currency || 'CRC'; currency.disabled = !!item; fields.append(field('Moneda', currency));
+  const currency = select('currency', CURRENCY_CHOICES); currency.value = item?.currency || defaultCurrency(); currency.disabled = !!item; fields.append(field('Moneda', currency));
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; amount.placeholder = '0,00'; amount.value = rule ? minorToInput(rule.defaultMinor, item.currency) : ''; fields.append(field('Monto por período', amount));
   const frequency = select('frequency', [['weekly', 'Cada semana'], ['monthly', 'Cada mes'], ['yearly', 'Cada año']]); frequency.value = item?.frequency || 'monthly'; frequency.disabled = !!item; fields.append(field('Frecuencia', frequency));
   const start = input('startDate', 'date'); start.value = item?.startDate || todayLocal(); start.disabled = !!item; fields.append(field('Inicio y día ancla', start));
@@ -991,7 +996,7 @@ function openAccount(item) {
   const fields = formShell(item ? 'Editar cuenta' : 'Crear cuenta', 'Elegí el tipo y la moneda de la cuenta; comprobá el saldo inicial antes de guardar.'); form.dataset.kind = 'account'; form.dataset.id = item?.id || '';
   const name = input('name'); name.maxLength = 100; fields.append(field('Nombre', name));
   const type = select('accountType', [['cash', 'Efectivo'], ['bank', 'Banco'], ['savings', 'Ahorro'], ['credit', 'Crédito']]); fields.append(field('Tipo', type));
-  const currency = select('currency', [['CRC', 'Colón costarricense (CRC)'], ['USD', 'Dólar (USD)'], ['EUR', 'Euro (EUR)']]); fields.append(field('Moneda', currency));
+  const currency = select('currency', CURRENCY_CHOICES); currency.value = item?.currency || defaultCurrency(); fields.append(field('Moneda', currency));
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; fields.append(field('Saldo inicial', amount));
   const direction = select('initialDirection', [['positive', 'A favor'], ['negative', 'Saldo negativo / deuda']]); fields.append(field('Signo del saldo inicial', direction));
   fields.append(el('p', 'muted', 'Este saldo es una corrección inicial explícita; no crea un ingreso.'));
@@ -1032,13 +1037,11 @@ function openTransfer(kind, fromId, item) {
   showDialog();
 }
 
-const currencyChoices = [['CRC', 'Colón costarricense (CRC)'], ['USD', 'Dólar (USD)'], ['EUR', 'Euro (EUR)']];
-
 function openGoal(item) {
   const fields = formShell(item ? 'Editar meta' : 'Nueva meta'); form.dataset.kind = 'goal'; form.dataset.id = item?.id || '';
   const name = input('name'); name.maxLength = 120; name.value = item?.name || ''; fields.append(field('Nombre', name));
   const amount = input('amount'); amount.inputMode = 'decimal'; amount.placeholder = '0,00'; amount.value = item ? minorToInput(item.targetMinor, item.currency) : ''; fields.append(field('Objetivo', amount));
-  const currency = select('currency', currencyChoices); currency.value = item?.currency || 'CRC'; currency.disabled = !!item; fields.append(field('Moneda', currency));
+  const currency = select('currency', CURRENCY_CHOICES); currency.value = item?.currency || defaultCurrency(); currency.disabled = !!item; fields.append(field('Moneda', currency));
   const due = input('dueDate', 'date', false); due.value = item?.dueDate || ''; fields.append(field('Fecha objetivo (opcional)', due));
   const fund = select('fundId', []); fillFundOptions(fund, currency.value, item?.fundId); fund.required = false; fields.append(field('Vincular a un fondo (opcional)', fund));
   currency.addEventListener('change', () => fillFundOptions(fund, currency.value));
@@ -1060,7 +1063,7 @@ function openDebt(item) {
   const name = input('counterparty'); name.maxLength = 120; name.value = item?.counterparty || ''; fields.append(field('Persona o entidad', name));
   const direction = select('direction', [['owe', 'Yo debo'], ['owed', 'Me deben']]); direction.value = item?.direction || 'owe'; direction.disabled = !!item && state.debtEvents.some(event => event.debtId === item.id); fields.append(field('Relación', direction));
   const amount = input('amount'); amount.inputMode = 'decimal'; amount.placeholder = '0,00'; amount.value = item ? minorToInput(item.principalMinor, item.currency) : ''; fields.append(field('Principal', amount));
-  const currency = select('currency', currencyChoices); currency.value = item?.currency || 'CRC'; currency.disabled = !!item && state.debtEvents.some(event => event.debtId === item.id); fields.append(field('Moneda', currency));
+  const currency = select('currency', CURRENCY_CHOICES); currency.value = item?.currency || defaultCurrency(); currency.disabled = !!item && state.debtEvents.some(event => event.debtId === item.id); fields.append(field('Moneda', currency));
   const due = input('dueDate', 'date', false); due.value = item?.dueDate || ''; fields.append(field('Vencimiento (opcional)', due));
   fields.append(el('p', 'muted', 'El principal no se registra como gasto. Los pagos pueden vincularse a una cuenta real.'));
   showDialog();
@@ -1081,7 +1084,7 @@ function openRecurring(item) {
   const name = input('name'); name.maxLength = 160; name.value = item?.name || ''; fields.append(field('Nombre', name));
   const type = select('recurringType', [['expense', 'Gasto'], ['income', 'Ingreso']]); type.value = item?.type || 'expense'; type.disabled = !!item && state.occurrences.some(occurrence => occurrence.templateId === item.id && occurrence.status === 'paid'); fields.append(field('Tipo', type));
   const amount = input('amount'); amount.inputMode = 'decimal'; amount.placeholder = '0,00'; amount.value = item ? minorToInput(item.amountMinor, item.currency) : ''; fields.append(field('Cantidad', amount));
-  const currency = select('currency', currencyChoices); currency.value = item?.currency || 'CRC'; currency.disabled = type.disabled; fields.append(field('Moneda', currency));
+  const currency = select('currency', CURRENCY_CHOICES); currency.value = item?.currency || defaultCurrency(); currency.disabled = type.disabled; fields.append(field('Moneda', currency));
   const frequency = select('frequency', [['weekly', 'Semanal'], ['monthly', 'Mensual'], ['yearly', 'Anual']]); frequency.value = item?.frequency || 'monthly'; fields.append(field('Frecuencia', frequency));
   const start = input('startDate', 'date'); start.value = item?.startDate || todayLocal(); fields.append(field('Primer vencimiento y día ancla', start));
   const account = select('accountId', []); const accountField = field('Cuenta real', account); fields.append(accountField);
@@ -1235,7 +1238,7 @@ function updateSplitTotal(container, currency) {
 function openEntry(kind, fundId, item, accountId = null) {
   const fields = formShell(item ? `Editar ${typeLabel[kind].toLowerCase()}` : typeLabel[kind], kind === 'expense' || kind === 'refund' ? 'Comprobá cantidad, destino, concepto y fecha. La cuenta real es opcional.' : 'Comprobá cantidad, fondo, concepto y fecha antes de guardar.');
   form.dataset.kind = kind; form.dataset.id = item?.id || ''; form.dataset.split = 'false';
-  const currency = state.funds.find(fund => fund.id === fundId)?.currency || state.accounts.find(account => account.id === accountId)?.currency || item?.currency || 'CRC';
+  const currency = state.funds.find(fund => fund.id === fundId)?.currency || state.accounts.find(account => account.id === accountId)?.currency || item?.currency || defaultCurrency();
   const amount = input('amount', 'text'); amount.inputMode = 'decimal'; amount.placeholder = '0,00'; const amountField = field('Cantidad', amount); fields.append(amountField);
   const fund = select('fundId', []); fillFundOptions(fund, currency, fundId); const fundField = field('Fondo virtual', fund); fields.append(fundField);
   if (kind === 'expense' || kind === 'refund') {
@@ -1362,7 +1365,7 @@ function scheduleDriveBackup() {
 }
 
 async function createCompassDestinations(plan) {
-  if (!plan || !['funds', 'goals'].includes(plan.type) || !['CRC', 'USD', 'EUR'].includes(plan.currency) ||
+  if (!plan || !['funds', 'goals'].includes(plan.type) || !Object.hasOwn(CURRENCIES, plan.currency) ||
       !Array.isArray(plan.entries) || !plan.entries.length || plan.entries.length > 20) throw new TypeError('Plan de Brújula inválido');
   const names = new Set();
   const commands = plan.entries.map(entry => {
@@ -1376,7 +1379,7 @@ async function createCompassDestinations(plan) {
       return { action: 'fund.create', id, name, currency: plan.currency, initialMinor: 0, icon: 'wallet', color: '#CDEBDD', basisPoints: entry.basisPoints };
     }
     if (!Number.isFinite(entry.target) || entry.target <= 0) throw new TypeError('Meta sin objetivo válido');
-    const targetMinor = parseMoney(entry.target.toFixed(2), plan.currency);
+    const targetMinor = parseMoney(entry.target.toFixed(currencyDigits(plan.currency)), plan.currency);
     if (targetMinor <= 0) throw new TypeError('Objetivo demasiado pequeño');
     return { action: 'goal.create', id, name, currency: plan.currency, targetMinor, fundId: null };
   });
@@ -1433,7 +1436,7 @@ async function saveNow() {
 async function discardCurrentDraft() {
   if (!draft || busy || !confirm('¿Descartar los cambios del borrador? Se volverá a la última versión confirmada.')) return;
   busy = true;
-  try { await discardDraft(db, draft.draftRevision); draft = null; state = committed; recoveryChoice = false; setStatus('Borrador descartado', 'saved'); render(); }
+  try { await discardDraft(db, draft.draftRevision); draft = null; state = committed; recoveryChoice = false; reportFilter.currency = defaultCurrency(); setStatus('Borrador descartado', 'saved'); render(); }
   catch (error) { setStatus(`No se descartó: ${error.message}`, 'error'); }
   finally { busy = false; }
 }
@@ -1532,7 +1535,7 @@ form.addEventListener('submit', async event => {
       busy = true;
       try {
         committed = await replaceWithImport(db, committed.revision, pendingImport.snapshot);
-        state = committed; undoAvailable = true; previousImportAvailable = true; pendingImport = null;
+        state = committed; reportFilter.currency = defaultCurrency(); undoAvailable = true; previousImportAvailable = true; pendingImport = null;
         setStatus('Respaldo restaurado en este dispositivo', 'saved');
         broadcastRevision(); queueFileBackup(committed); scheduleDriveBackup(); dialog.close(); render();
       } finally { busy = false; }
@@ -1727,11 +1730,17 @@ document.addEventListener('click', async event => {
     }
     if (action === 'undo') {
       if (!confirm('¿Deshacer el último cambio confirmado?')) return;
-      committed = await undoLast(db, committed.revision); state = committed; undoAvailable = false;
+      committed = await undoLast(db, committed.revision); state = committed; reportFilter.currency = defaultCurrency(); undoAvailable = false;
       setStatus('Último cambio deshecho', 'saved'); broadcastRevision(); queueFileBackup(committed); scheduleDriveBackup(); render(); return;
     }
     if (action === 'apply-theme') {
       await commit({ action: 'preferences.update', theme: document.querySelector('#theme-select').value }); return;
+    }
+    if (action === 'apply-default-currency') {
+      const chosen = document.querySelector('#default-currency-select').value;
+      currencyDigits(chosen);
+      if (await commit({ action: 'preferences.update', defaultCurrency: chosen })) reportFilter.currency = chosen;
+      return;
     }
     if (action === 'toggle-view') { await commit({ action: 'preferences.update', viewMode: state.preferences.viewMode === 'advanced' ? 'simple' : 'advanced' }); return; }
     if (action === 'open-reports') { location.hash = '#estadisticas'; return; }
@@ -1876,7 +1885,7 @@ try {
   committed = workspace.committed; draft = workspace.draft; mode = workspace.mode;
   previousImportAvailable = !!(await readRecovery(db, 'before-import'));
   undoAvailable = !!workspace.undo && workspace.undo.fromRevision === committed.revision;
-  recoveryChoice = !!draft; state = committed;
+  recoveryChoice = !!draft; state = committed; reportFilter.currency = defaultCurrency();
   if (!draft && (needsPeriodAdvance(committed) || needsOccurrenceAdvance(committed))) { committed = await saveCommitted(db, committed.revision, mutate(committed, { action: 'period.ensure' })); state = committed; undoAvailable = true; }
   migrationRecovery = await readRecovery(db, 'before-v6') ? 'before-v6' : await readRecovery(db, 'before-v5') ? 'before-v5' : await readRecovery(db, 'before-v4') ? 'before-v4' : false;
   driveSettings = await loadDriveSettings(db);

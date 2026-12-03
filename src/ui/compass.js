@@ -1,4 +1,5 @@
-import { COMPASS_CATEGORIES, COMPASS_METHODS, COMPASS_TABS, compassDefaults, validateCompass, simulateCompass, redirectDebt, calculateFreedom, futureValue } from '../domain/compass.js';
+import { COMPASS_CATEGORIES, COMPASS_METHODS, COMPASS_TABS, compassDefaults, validateCompass, simulateCompass, redirectDebt, calculateFreedom, futureValue } from '../domain/compass.js?v=1';
+import { CURRENCY_CHOICES, currencyDigits } from '../domain/money.js?v=1';
 
 const KEY = 'saldo-brujula-v1';
 const names = { inicio: 'Inicio y aprender', simulador: 'Distribución', libertad: 'Autonomía', datos: 'Datos' };
@@ -35,16 +36,22 @@ const select = (label, value, options, change) => {
 };
 const grid = () => node('div', 'compass-grid');
 
-function load() {
-  try { const value = localStorage.getItem(KEY); return value ? validateCompass(JSON.parse(value)) : compassDefaults(); }
-  catch { storageBlocked = true; return compassDefaults(); }
+function load(defaultCurrency) {
+  try { const value = localStorage.getItem(KEY); return value ? validateCompass(JSON.parse(value)) : compassDefaults(defaultCurrency); }
+  catch { storageBlocked = true; return compassDefaults(defaultCurrency); }
 }
 let storageBlocked = false;
-let scenario = load();
-let message = storageBlocked ? 'Los datos locales de Brújula no son válidos. Importá una copia o restablecé los ejemplos antes de guardar; la copia existente se conserva.' : '';
+let scenario;
+let message = '';
+let scenarioSaved = false;
+function loadScenario(defaultCurrency) {
+  try { scenarioSaved = !!localStorage.getItem(KEY); }
+  catch { scenarioSaved = true; }
+  return load(defaultCurrency);
+}
 function save() {
   if (storageBlocked) { message = 'La copia local inválida se conserva. Importá un respaldo o restablecé los ejemplos para reemplazarla.'; return false; }
-  try { localStorage.setItem(KEY, JSON.stringify(scenario)); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify(scenario)); scenarioSaved = true; return true; }
   catch { message = 'El navegador no permitió guardar la simulación. Exportá un JSON antes de cerrar.'; return false; }
 }
 function download(name, content, type) {
@@ -52,11 +59,15 @@ function download(name, content, type) {
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function mountCompass(root, { privacyHidden = false, createDestinations } = {}) {
+export function mountCompass(root, { privacyHidden = false, createDestinations, defaultCurrency = 'CRC' } = {}) {
+  if (!scenario) {
+    scenario = loadScenario(defaultCurrency);
+    if (storageBlocked) message = 'Los datos locales de Brújula no son válidos. Importá una copia o restablecé los ejemplos antes de guardar; la copia existente se conserva.';
+  } else if (!scenarioSaved && !storageBlocked) scenario.currency = defaultCurrency;
   const host = node('div', 'compass-page'); root.append(host);
   const number = value => Number.isFinite(value) ? new Intl.NumberFormat('es-CR', { maximumFractionDigits: 1 }).format(value) : '—';
   const percent = value => `${number(value)} %`;
-  const money = value => privacyHidden ? '••••' : Number.isFinite(value) ? new Intl.NumberFormat('es-CR', { style: 'currency', currency: scenario.currency, currencyDisplay: 'code', maximumFractionDigits: scenario.currency === 'CRC' ? 0 : 2 }).format(value) : 'Fuera de rango';
+  const money = value => privacyHidden ? '••••' : Number.isFinite(value) ? new Intl.NumberFormat('es-CR', { style: 'currency', currency: scenario.currency, currencyDisplay: 'code', maximumFractionDigits: currencyDigits(scenario.currency) }).format(value) : 'Fuera de rango';
   const set = (key, raw) => {
     try { scenario = validateCompass({ ...scenario, [key]: raw }); message = ''; save(); draw(); }
     catch (error) { message = error.message; draw(); }
@@ -109,7 +120,7 @@ export function mountCompass(root, { privacyHidden = false, createDestinations }
   function distribution() {
     pageTitle('Distribución de ingresos', 'Asigná una función a cada unidad del ingreso neto hipotético, después de impuestos y deducciones.');
     const columns = grid(); const config = card('Configurá tu escenario');
-    config.append(field('income', 'Ingreso mensual neto'), select('Moneda (sin conversión)', scenario.currency, [['CRC', 'CRC · colón'], ['USD', 'USD · dólar'], ['EUR', 'EUR · euro']], value => set('currency', value)));
+    config.append(field('income', 'Ingreso mensual neto'), select('Moneda (sin conversión)', scenario.currency, CURRENCY_CHOICES, value => set('currency', value)));
     config.append(select('Metodología', scenario.method, Object.entries(COMPASS_METHODS).map(([key, model]) => [key, model.name]), value => { scenario.method = value; scenario.alloc = { ...COMPASS_METHODS[value].a }; message = ''; save(); draw(); }));
     config.append(node('p', 'muted', COMPASS_METHODS[scenario.method].desc), field('actual', 'Gasto esencial mensual real'));
     for (const [key, label] of [['nodebt', 'No tengo deudas que amortizar'], ['fundDone', 'Mi fondo de emergencia está completo']]) {
@@ -218,7 +229,7 @@ export function mountCompass(root, { privacyHidden = false, createDestinations }
     upload.addEventListener('change', async () => { const file = upload.files[0]; if (!file) return; try { if (file.size > 100000) throw new RangeError('Archivo demasiado grande'); const next = validateCompass(JSON.parse(await file.text())); if (confirm('¿Reemplazar solo el escenario de Brújula con este respaldo?')) { scenario = next; scenario.tab = 'datos'; storageBlocked = false; message = 'Respaldo de Brújula importado.'; save(); draw(); } } catch (error) { message = `No se importó: ${error.message}`; draw(); } finally { upload.value = ''; } });
     actions.append(action('Importar respaldo JSON', () => upload.click()), upload);
     actions.append(action('Exportar distribución CSV', () => { const lines = ['Categoría;Porcentaje;Monto mensual;Moneda', ...Object.entries(scenario.alloc).map(([key, value]) => `${COMPASS_CATEGORIES[key]};${value};${(scenario.income * value / 100).toFixed(2)};${scenario.currency}`)]; download('brujula-distribucion.csv', '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8'); message = 'CSV preparado.'; draw(); }));
-    actions.append(action('Restablecer valores de ejemplo', () => { if (!confirm('¿Restablecer solo los datos de Brújula a los valores de ejemplo?')) return; scenario = compassDefaults(); scenario.tab = 'datos'; storageBlocked = false; message = 'Valores de ejemplo restablecidos.'; save(); draw(); }));
+    actions.append(action('Restablecer valores de ejemplo', () => { if (!confirm('¿Restablecer solo los datos de Brújula a los valores de ejemplo?')) return; scenario = compassDefaults(defaultCurrency); scenario.tab = 'datos'; storageBlocked = false; message = 'Valores de ejemplo restablecidos.'; save(); draw(); }));
     box.append(actions, node('p', 'muted', 'Los datos iniciales son ejemplos editables, no tus datos financieros reales. Las monedas son etiquetas de formato; no hay conversión.')); host.append(box);
   }
 

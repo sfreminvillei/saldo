@@ -1,5 +1,6 @@
 # SALDO — estado
 
+- I10 continúa en revisión tras la corrección de moneda predeterminada solicitada por el usuario. Más permite escoger CRC (inicial), USD, EUR y 16 monedas adicionales de Centroamérica y América Latina para nuevos formularios; no convierte datos anteriores. Brújula respeta escenarios ya guardados. 70/70 pruebas, Chromium con GTQ/CLP, restauración/offline y shell v62. Rama de vista previa `saldo/i10-moneda-preview`; ver `docs/implementacion/REPORTE-I10.md`.
 - I10 en revisión: validación integral de 67/67 pruebas, benchmark de 10 000 movimientos, Chromium con 176 combinaciones de rutas/temas/anchos, foco, zoom 200 %, contrastes, JSON y privacidad. Se probó actualización offline del shell v59 a v61 sin perder un fondo sintético y despliegue bajo subruta. No se publicó `origin/main`. Ver `docs/implementacion/REPORTE-I10.md`.
 - I09B aprobada el 03/12/2026 con dispensa explícita de la prueba real de Drive, que el usuario decidió revisar después del resto del proyecto. La conexión real sigue **sin verificar**; 67/67 pruebas simuladas y cola local offline. Checkpoint `78f7714`; ver `docs/implementacion/REPORTE-I09B.md`.
 - I09A aprobada por el usuario el 03/12/2026, checkpoint `2e5d6ac`.

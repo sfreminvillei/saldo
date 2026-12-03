@@ -145,7 +145,11 @@ El almacenamiento local y los respaldos JSON/Drive no están cifrados en esta ed
 
 ## 13. Apariencia y accesibilidad
 
-Podés elegir tema claro, oscuro o del sistema y cambiar el acento de color. La app adapta la navegación a pantallas pequeñas. Los importes usan cifras tabulares y los estados importantes incluyen texto además de color. La meta de accesibilidad es WCAG 2.2 AA, pero la auditoría completa de teclado, contraste y lector de pantalla sigue pendiente.
+En **Más → Moneda predeterminada**, elegí qué moneda se preseleccionará al crear fondos, cuentas, límites, metas, deudas y recurrencias. SALDO comienza en **CRC** y también ofrece USD, EUR y monedas de Centroamérica y América Latina. La preferencia se guarda con tus datos; Brújula la usa solo si todavía no guardaste un escenario propio.
+
+Cambiarla **no convierte importes ni cambia la moneda de registros existentes**. Cuentas, fondos, movimientos y reportes conservan sus monedas y se calculan por separado. COP, CLP y PYG se registran en unidades enteras; las otras monedas ofrecidas usan dos decimales. Si recibís o pagás en otra moneda, elegila en el registro nuevo y revisá siempre la cantidad antes de guardar.
+
+Podés elegir entre cuatro apariencias oficiales, claras y oscuras. La opción «Seguir sistema» conserva la compatibilidad con preferencias anteriores. La app adapta la navegación a pantallas pequeñas. Los importes usan cifras tabulares y los estados importantes incluyen texto además de color. La meta de accesibilidad es WCAG 2.2 AA, pero la auditoría completa de lector de pantalla y otros criterios sigue pendiente.
 
 La PWA puede funcionar sin conexión después de una primera carga completa por HTTP local o HTTPS y de que el service worker controle la página. La instalación y el comportamiento de archivo local dependen del navegador. Firefox real y dispositivos móviles físicos todavía requieren verificación específica.
 

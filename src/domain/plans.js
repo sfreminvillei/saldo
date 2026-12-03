@@ -1,6 +1,6 @@
-import { assertMinor, sumMinor, currencyDigits, percentOf } from './money.js';
+import { assertMinor, sumMinor, currencyDigits, percentOf } from './money.js?v=1';
 import { assertDate, todayLocal } from './dates.js';
-import { addDays, boundary, FREQUENCIES } from './budgets.js?v=8';
+import { addDays, boundary, FREQUENCIES } from './budgets.js?v=9';
 
 const label = (value, name, max = 120) => {
   const result = String(value ?? '').trim();
