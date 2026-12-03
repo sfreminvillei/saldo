@@ -5,7 +5,7 @@
 - Última fase aprobada: I10 (03/12/2026, checkpoint de implementación `94efa70`).
 - Siguiente paso: instalar y revisar la APK en Android físico, y comprobar el sitio Pages publicado. La prueba real de Drive permanece como seguimiento posterior autorizado por el usuario.
 - Rama / base / checkpoint: publicación desde `implementacion/i10-moneda-predeterminada`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` estaba en `2a16a11` al preparar la publicación; avance normal sin force push.
-- Evidencias / pruebas / pendientes: validación I10 inicial 67/67 y corrección de moneda 70/70; Chromium con GTQ/CLP, 19 códigos, preferencia persistente, Brújula y actualización v61→v62 offline sin perder CRC. Ver `REPORTE-I10.md`. Drive real diferido por decisión del usuario y **no verificado**; Firefox no disponible, sin evidencia detallada de prueba física de esta corrección. Shell v62: 132 recursos / 7 172 471 bytes.
+- Evidencias / pruebas / pendientes: I10 70/70; publicación 71/71, Android Gradle y Lint correctos, APK firmada y 133 recursos incluidos. `main` confirmó `f823a56`, flujo de verificación de GitHub exitoso y SHA-256 de descarga idéntico. Ver `REPORTE-I10.md` y `REPORTE-PUBLICACION.md`. Drive real diferido y **no verificado**; Android físico y Pages visual pendientes. Shell web v63.
 - Autorización de publicación: el usuario ordenó explícitamente publicar la versión aprobada en `sfreminvillei/saldo` `main` y agregar una APK instalable para Android (03/12/2026). El repositorio de vista previa queda como historial de revisión.
 
 ## Expansión editorial complementaria

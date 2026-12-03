@@ -2,6 +2,8 @@
 
 Destino publicado por autorización del usuario: `sfreminvillei/saldo`, rama `main`. Base remota verificada antes de publicar: `2a16a11`; la versión aprobada I10 parte de esa base y se incorporó sin force push. El repositorio `saldo-preview` conserva las ramas de revisión.
 
+GitHub confirmó `main` en `f823a56` tras el push y el flujo «Verificar SALDO» terminó con éxito. La APK descargada desde GitHub coincide en SHA-256 con la compilada. La URL de Pages responde con bloqueo de red 403 desde este entorno; queda pendiente abrirla en un dispositivo externo y comprobar su actualización visual.
+
 Se añadió un proyecto Android sin dependencias de ejecución adicionales. La WebView carga `index.html`, módulos, estilos y recursos del mismo árbol web desde los assets internos mediante HTTPS local. El almacenamiento IndexedDB de la APK está separado del navegador. El selector de Android permite importar archivos y exportar JSON/CSV por bloques al destino elegido; el flujo web original se conserva. La APK de prueba lleva el icono del Design Kit y firma de depuración.
 
 ## Evidencia
