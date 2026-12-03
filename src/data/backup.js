@@ -2,7 +2,6 @@ import { validateState } from '../domain/ledger.js?v=15';
 import { migrateState } from './migrations.js?v=15';
 import { minorToInput } from '../domain/money.js';
 
-export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 export const BACKUP_FORMAT = 'saldo-backup';
 
 export function makeBackup(state, kind = 'committed', exportedAt = new Date().toISOString()) {
@@ -12,7 +11,7 @@ export function makeBackup(state, kind = 'committed', exportedAt = new Date().to
 }
 
 export function parseBackup(text) {
-  if (typeof text !== 'string' || new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) throw new TypeError('Archivo demasiado grande o inválido');
+  if (typeof text !== 'string') throw new TypeError('Archivo de respaldo inválido');
   let backup;
   try { backup = JSON.parse(text); } catch { throw new TypeError('JSON inválido; no se modificó nada'); }
   if (!backup || backup.format !== BACKUP_FORMAT || backup.version !== 1 || !['committed', 'draft'].includes(backup.kind)) throw new TypeError('Formato de respaldo desconocido');

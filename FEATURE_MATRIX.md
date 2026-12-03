@@ -1,5 +1,7 @@
 # Matriz de funcionalidades
 
+- I09B bloqueada para cierre: OAuth `drive.file` con token en memoria, copias inmutables y cola atómica existentes; validación adicional de páginas repetidas, metadatos de carga y confirmación de versión. JSON local/remoto sin tope fijo. Simulaciones 67/67; cola offline en Chromium. Falta prueba real o dispensa explícita. Ver `docs/implementacion/REPORTE-I09B.md`.
+- I09A aprobada por el usuario el 03/12/2026, checkpoint `2e5d6ac`.
 - I09A en revisión: estado de copias en Más, vista previa de JSON validado, copia anterior recuperable tras importación y eliminación en cascada de siete tipos de entidad y movimientos con vista previa de impacto, `BORRAR` y Deshacer. 64/64 pruebas. Ver `docs/implementacion/REPORTE-I09A.md`.
 - I08B en revisión: vista previa de fondos/metas desde Brújula, creación atómica sin saldo ni aportes, plantilla local para aplicar porcentajes con `distribution.apply` a un ingreso confirmado, validación de moneda/destinos y reversión existente. 59/59 pruebas. Ver `docs/implementacion/REPORTE-I08B.md`.
 - I08A en revisión: Brújula nativa desde Primeros pasos/Guía con Inicio y Aprender unidos, siete modelos, anillo por categoría, comparación, reserva, patrimonio, proyección y JSON/CSV propios. Datos hipotéticos aislados de IndexedDB financiero; privacidad y offline verificados. 58/58 pruebas. Ver `docs/implementacion/REPORTE-I08A.md`.

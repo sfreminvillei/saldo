@@ -4,6 +4,12 @@ import { newState, mutate } from '../src/domain/ledger.js';
 import { makeBackup, parseBackup, makeCsv } from '../src/data/backup.js';
 import { migrateState } from '../src/data/migrations.js';
 
+test('un JSON válido de más de 10 MB conserva el conjunto sin límite fijo', () => {
+  const state = newState('large-backup');
+  const json = makeBackup(state) + ' '.repeat(10 * 1024 * 1024);
+  assert.deepEqual(parseBackup(json).snapshot, state);
+});
+
 function fixture() {
   let state = newState('backup-fixture');
   const fundId = crypto.randomUUID();

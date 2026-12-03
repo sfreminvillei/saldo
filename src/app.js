@@ -6,13 +6,13 @@ import { goalSummary, debtSummary, needsOccurrenceAdvance } from './domain/plans
 import { parseBasisPoints, splitDistribution } from './domain/distribution.js?v=1';
 import { searchAll } from './domain/search.js?v=2';
 import { monthRange, reportSummary, linearProjection, dailyAvailable, distributionTenths } from './domain/reports.js?v=9';
-import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=16';
-import { makeBackup, parseBackup, makeCsv, MAX_BACKUP_BYTES } from './data/backup.js?v=16';
+import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, setMode, replaceWithImport, resetLocalWorkspace, undoLast, readRecovery, loadDriveSettings, configureDrive, confirmDriveSnapshot } from './data/repository.js?v=18';
+import { makeBackup, parseBackup, makeCsv } from './data/backup.js?v=17';
 import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=1';
 import { migrateState } from './data/migrations.js?v=15';
 import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
-import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=17';
-import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=17';
+import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=19';
+import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=19';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
 import { mountCompass } from './ui/compass.js?v=3';
@@ -1326,7 +1326,7 @@ async function flushDriveQueue() {
     for (const snapshot of driveSettings.queue) {
       const existing = driveFiles.find(file => file.appProperties.datasetId === snapshot.datasetId && file.appProperties.snapshotId === snapshot.snapshotId);
       const hash = await sha256(driveBackup(snapshot));
-      if (existing && existing.appProperties.sha256 !== hash) throw new Error('Drive tiene una copia con el mismo ID y distinto contenido. Se detuvo el envío.');
+      if (existing && (existing.appProperties.sha256 !== hash || (existing.appProperties.parentSnapshotId || '') !== (snapshot.parentSnapshotId || ''))) throw new Error('Drive tiene una copia con el mismo ID y metadatos distintos. Se detuvo el envío.');
       if (!existing) {
         const latest = driveFiles.find(file => file.appProperties.datasetId === snapshot.datasetId);
         if (latest && !allowDivergentUpload) {
@@ -1338,7 +1338,7 @@ async function flushDriveQueue() {
           }
         }
         const uploaded = await api.upload(snapshot);
-        if (uploaded.hash !== hash || uploaded.file.appProperties?.snapshotId !== snapshot.snapshotId) throw new Error('Drive no confirmó la copia esperada. Revisá las versiones antes de reintentar.');
+        if (uploaded.hash !== hash || uploaded.file.appProperties?.snapshotId !== snapshot.snapshotId || uploaded.file.appProperties?.datasetId !== snapshot.datasetId) throw new Error('Drive no confirmó la copia esperada. Revisá las versiones antes de reintentar.');
         driveFiles.unshift({ ...uploaded.file, mimeType: 'application/json', size: String(new TextEncoder().encode(driveBackup(snapshot)).length) });
       }
       const file = existing || driveFiles.find(item => item.appProperties?.snapshotId === snapshot.snapshotId);
@@ -1837,7 +1837,6 @@ document.addEventListener('change', async event => {
   if (event.target.id === 'backup-input' && event.target.files?.[0]) {
     const file = event.target.files[0]; event.target.value = '';
     try {
-      if (file.size > MAX_BACKUP_BYTES) throw new TypeError('Respaldo demasiado grande');
       openImportPreview(parseBackup(await file.text()));
     } catch (error) { setStatus(`No se importó: ${error.message}`, 'error'); }
   }

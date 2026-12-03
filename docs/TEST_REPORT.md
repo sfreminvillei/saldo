@@ -271,3 +271,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test` **64/64**: fondo con saldo y dependencias, ingreso distribuido, presupuesto con períodos, cuenta/categoría con operaciones; respaldo anterior y posterior íntegros. Sintaxis y diff correctos.
 - Chromium aislado: vista previa con nombre y conteos, `borrar` rechazado, `BORRAR` aceptado; fondo distribuido eliminado sin borrar ingreso y restaurado con Deshacer. Más sin desbordamiento 320/390/844/1440 y recarga offline controlada por SW.
 - Shell v59: **132 recursos / 7 169 295 bytes**, excluida raíz; +6702 bytes frente a v58. Navegación indicativa aislada 289/118/151 ms (primera/repetida/offline). Android/Safari físicos pendientes.
+
+## I09B — Drive opcional (03/12/2026)
+
+- `npm test` **67/67**; `node --check` de app, backup, drive, drive-auth, repository y SW; `git diff --check` correctos. Tests nuevos: JSON válido >10 MB, página remota repetida, metadatos de carga alterados y confirmación de cola solo para la versión/conjunto correcto.
+- Chromium aislado `127.0.0.1:4220`: Más sin desbordamiento a 320/390/844/1440 px; configuración con Client ID sintético, una versión pendiente tras guardado local, cola persistente tras recarga offline controlada por SW, sin errores JS. 560/191/203 ms de navegación inicial/repetida/offline, valores indicativos. Shell v61: 132 recursos / 7 169 980 bytes sin comprimir y sin entrada raíz.
+- Prueba real de OAuth, subida, descarga y restauración de Drive **pendiente** por falta de Client ID/origen/cuenta de prueba autorizados; ninguna conexión remota fue realizada. I09B bloqueada hasta evidencia real o dispensa explícita.

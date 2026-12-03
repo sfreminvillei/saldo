@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { newState } from '../src/domain/ledger.js';
 import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from '../src/data/drive.js';
 import { connectDrive, activeDriveToken, disconnectDrive } from '../src/data/drive-auth.js';
+import { confirmDriveSnapshot } from '../src/data/repository.js';
 
 const snapshot = () => newState('dataset-123');
 const fileFor = async state => ({ id: 'file-1', name: 'SALDO.json', mimeType: 'application/json', size: String(new TextEncoder().encode(driveBackup(state)).length), createdTime: '2026-11-29T10:00:00Z', appProperties: {
@@ -51,6 +52,38 @@ test('Drive simulado: corrupción, permiso vencido y cancelación no se confunde
   await assert.rejects(createDriveApi('token', async () => ({ ok: true, text: async () => 'alterado' })).download(file), /huella/);
   await assert.rejects(createDriveApi('token', async () => ({ ok: false, status: 401 })).list(), /venció/);
   await assert.rejects(createDriveApi('token', async () => ({ ok: false, status: 503 })).list(), /503/);
+});
+
+test('Drive rechaza páginas repetidas y confirmaciones de carga con metadatos alterados', async () => {
+  const state = snapshot();
+  const file = await fileFor(state);
+  const repeated = createDriveApi('token', async () => ({ ok: true, json: async () => ({ files: [], nextPageToken: 'misma' }) }));
+  await assert.rejects(repeated.list(), /repitió una página/);
+  const upload = createDriveApi('token', async url => String(url).includes('uploadType=resumable')
+    ? { ok: true, headers: new Headers({ Location: 'https://www.googleapis.com/upload/session-1' }) }
+    : { ok: true, json: async () => ({ ...file, appProperties: { ...file.appProperties, parentSnapshotId: 'alterado' } }) });
+  await assert.rejects(upload.upload(state), /metadatos/);
+});
+
+test('la confirmación remota retira solo la versión pendiente que corresponde', async () => {
+  const state = snapshot();
+  const stores = { driveQueue: new Map([[state.snapshotId, state]]), meta: new Map() };
+  const db = { transaction() {
+    const pending = { driveQueue: new Map(stores.driveQueue), meta: new Map(stores.meta) };
+    let aborted = false;
+    const tx = { objectStore(name) { return {
+      get(key) { const request = {}; queueMicrotask(() => { if (aborted) return; request.result = pending[name].get(key); request.onsuccess?.(); if (!aborted) queueMicrotask(() => { stores.driveQueue = pending.driveQueue; stores.meta = pending.meta; tx.oncomplete?.(); }); }); return request; },
+      delete(key) { pending[name].delete(key); }, put(value, key) { pending[name].set(key, value); }
+    }; }, abort() { aborted = true; queueMicrotask(() => tx.onabort?.()); } };
+    return tx;
+  } };
+  const confirmation = { snapshotId: state.snapshotId, datasetId: state.datasetId, fileId: 'file-1', hash: await sha256(driveBackup(state)), at: new Date().toISOString() };
+  await assert.rejects(confirmDriveSnapshot(db, state.snapshotId, { ...confirmation, datasetId: 'otro' }), /cambió/);
+  assert.equal(stores.driveQueue.size, 1);
+  await confirmDriveSnapshot(db, state.snapshotId, confirmation);
+  assert.equal(stores.driveQueue.size, 0);
+  assert.deepEqual(stores.meta.get('driveConfirmed'), confirmation);
+  await assert.rejects(confirmDriveSnapshot(db, state.snapshotId, confirmation), /cambió/);
 });
 
 test('OAuth simulado: cancelación, permiso y vencimiento permanecen en memoria', async () => {

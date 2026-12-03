@@ -1,4 +1,4 @@
-import { makeBackup, parseBackup, MAX_BACKUP_BYTES } from './backup.js?v=16';
+import { makeBackup, parseBackup } from './backup.js?v=17';
 
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const API = 'https://www.googleapis.com/drive/v3/files';
@@ -40,8 +40,10 @@ export function createDriveApi(token, fetcher = fetch) {
   };
   return {
     async list() {
-      let pageToken = '', files = [];
+      let pageToken = '', files = []; const seen = new Set();
       do {
+        if (seen.has(pageToken)) throw new Error('Drive repitió una página de resultados; no se confirmó ninguna copia.');
+        seen.add(pageToken);
         const url = new URL(API);
         url.searchParams.set('q', "trashed = false and appProperties has { key='saldo' and value='backup-v1' }");
         url.searchParams.set('fields', FIELDS); url.searchParams.set('pageSize', '100');
@@ -56,7 +58,6 @@ export function createDriveApi(token, fetcher = fetch) {
     async upload(snapshot) {
       const text = driveBackup(snapshot);
       const bytes = new TextEncoder().encode(text);
-      if (bytes.length > MAX_BACKUP_BYTES) throw new Error('La copia supera 10 MB; descargá un JSON local antes de continuar.');
       const hash = await sha256(text);
       const metadata = { name: `SALDO-${snapshot.datasetId.slice(0, 8)}-${snapshot.snapshotId}.json`, mimeType: MIME,
         description: 'Respaldo SALDO versionado. Contiene datos financieros sin cifrar.',
@@ -68,12 +69,12 @@ export function createDriveApi(token, fetcher = fetch) {
       const location = start.headers.get('Location');
       if (!location || !location.startsWith('https://www.googleapis.com/')) throw new Error('Drive no devolvió una dirección de carga válida; la copia queda pendiente.');
       const done = await request(location, { method: 'PUT', headers: { 'Content-Type': MIME, 'Content-Range': `bytes 0-${bytes.length - 1}/${bytes.length}` }, body: bytes });
-      return { file: await done.json(), hash };
+      const file = await done.json();
+      if (!file?.id || file.appProperties?.saldo !== 'backup-v1' || file.appProperties?.datasetId !== snapshot.datasetId || file.appProperties?.snapshotId !== snapshot.snapshotId || (file.appProperties?.parentSnapshotId || '') !== (snapshot.parentSnapshotId || '') || file.appProperties?.sha256 !== hash) throw new Error('Drive no confirmó los metadatos de la copia; la versión local sigue pendiente.');
+      return { file, hash };
     },
     async download(file) {
       if (!file?.id || file.appProperties?.saldo !== 'backup-v1') throw new TypeError('Copia de Drive no reconocida');
-      const size = Number(file.size || 0);
-      if (size > MAX_BACKUP_BYTES) throw new Error('La copia remota supera 10 MB');
       const response = await request(`${API}/${encodeURIComponent(file.id)}?alt=media`);
       const text = await response.text();
       const hash = await sha256(text);

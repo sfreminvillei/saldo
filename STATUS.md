@@ -1,5 +1,7 @@
 # SALDO — estado
 
+- I09B bloqueada para cierre por conexión real a Drive o dispensa explícita: se endurecieron paginación, confirmación remota y cola atómica; se retiró el límite fijo de 10 MB del JSON. 67/67 pruebas, shell v61 y cola persistente sin conexión en Chromium aislado. Vista previa `saldo/i09b-preview`; no se tocó `origin/main`. Ver `docs/implementacion/REPORTE-I09B.md`.
+- I09A aprobada por el usuario el 03/12/2026, checkpoint `2e5d6ac`.
 - I09A en revisión: Más resume copias locales/archivo/Drive y muestra vista previa JSON validada; recuperación previa verificada con datos sintéticos. Fondos, metas, cuentas, categorías, límites, deudas y recurrencias pueden eliminarse con sus movimientos tras vista previa y `BORRAR`; Deshacer recupera el último cambio. 64/64 pruebas. Ver `docs/implementacion/REPORTE-I09A.md`.
 - I08B aprobada el 03/12/2026 por el usuario.
 - I08B en revisión: Brújula convierte una distribución en fondos vacíos y la autonomía en metas independientes tras vista previa; los porcentajes pueden usarse al distribuir un ingreso confirmado. Sin ingreso o aportes automáticos; 59/59 pruebas, Chromium y offline. Ver `docs/implementacion/REPORTE-I08B.md`.

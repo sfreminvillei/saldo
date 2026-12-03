@@ -274,11 +274,12 @@ export function configureDrive(db, clientId, enabled) {
 }
 
 export function confirmDriveSnapshot(db, snapshotId, confirmation) {
+  if (!confirmation || confirmation.snapshotId !== snapshotId || typeof confirmation.datasetId !== 'string' || typeof confirmation.fileId !== 'string' || !confirmation.fileId || !/^[a-f0-9]{64}$/.test(confirmation.hash) || !Number.isFinite(Date.parse(confirmation.at))) throw new TypeError('Confirmación remota inválida');
   return transactionPromise(db, ['meta', 'driveQueue'], (transaction, fail, done) => {
     const queue = transaction.objectStore('driveQueue');
     const request = queue.get(snapshotId);
     request.onsuccess = () => {
-      if (!request.result) { fail(new Error('La versión pendiente cambió')); return; }
+      if (!request.result || request.result.snapshotId !== snapshotId || request.result.datasetId !== confirmation.datasetId) { fail(new Error('La versión pendiente cambió')); return; }
       queue.delete(snapshotId);
       transaction.objectStore('meta').put(confirmation, 'driveConfirmed');
       done(true);

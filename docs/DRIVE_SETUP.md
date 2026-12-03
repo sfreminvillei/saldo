@@ -13,4 +13,6 @@ Si hay versiones distintas, SALDO detiene la subida y muestra las copias. Podés
 
 Las copias JSON de Drive **no están cifradas**. La confirmación local y la remota aparecen separadas en la pantalla. Un client ID de prueba sin configuración real permite revisar la interfaz y la cola, pero no demuestra una conexión a Drive.
 
+SALDO no impone un máximo fijo al tamaño del JSON local o remoto. Las copias grandes dependen de la memoria y el espacio disponible del dispositivo, la conexión y la cuota de Drive; comprobá que una copia se confirme antes de considerarla remota.
+
 Referencias oficiales: [configuración de OAuth web](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid), [modelo de tokens](https://developers.google.com/identity/oauth2/web/guides/use-token-model), [subidas a Drive](https://developers.google.com/workspace/drive/api/guides/manage-uploads).
