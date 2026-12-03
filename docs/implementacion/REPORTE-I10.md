@@ -1,6 +1,6 @@
 # I10 — Validación integral y entrega para revisión (03/12/2026)
 
-Estado: **EN_REVISION**, con corrección de moneda predeterminada solicitada por el usuario. I09B quedó aprobada el 03/12/2026 con prueba real de Google Drive diferida. Rama de corrección `implementacion/i10-moneda-predeterminada`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` y su Pages no se modificaron. No se inició una fase posterior ni se publicó la versión final.
+Estado: **APROBADA** el 03/12/2026 («Si, lo apruebo»), tras la corrección de moneda predeterminada solicitada por el usuario. Lista para una decisión de publicación separada en el alcance aprobado. I09B quedó aprobada con prueba real de Google Drive diferida; la conexión real no está verificada. Rama de corrección `implementacion/i10-moneda-predeterminada`, checkpoint `94efa70`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` y su Pages no se modificaron. No se inició una fase posterior ni se publicó la versión final.
 
 ## Alcance y archivos
 
@@ -17,7 +17,7 @@ La validación inicial de I10 no cambió el código de ejecución ni la identida
 
 - La conexión real, subida y restauración de Google Drive **no están verificadas**; el usuario dispensó esa prueba para I09B y quiere retomarla al terminar el resto. La app local, JSON y CSV siguen operativos sin Drive.
 - Firefox no está instalado en este entorno. Safari/Android físicos finales, cuota local llena y una auditoría WCAG completa no se comprobaron aquí. El usuario revisará la vista previa en sus dispositivos. Las proporciones finales del logotipo siguen pendientes de los archivos corregidos que el usuario planea aportar; el logotipo oficial de Drive no está incluido en los recursos disponibles. No se sustituyeron por alternativas.
-- El estado **LISTO_PARA_PUBLICAR** no se declara antes de la revisión del usuario y la decisión expresa sobre estos pendientes. Una orden separada y explícita será necesaria para actualizar el repositorio original.
+- Tras la aprobación de I10, el alcance revisado se marca **LISTO_PARA_PUBLICAR**. Esto no acredita Drive real, Firefox ni una auditoría WCAG completa; esos pendientes permanecen documentados. Una orden separada y explícita será necesaria para actualizar el repositorio original.
 
 ## Revisión manual solicitada
 
@@ -37,4 +37,4 @@ Para volver al checkpoint previo en el repositorio de vista previa, seleccionar 
 - Más incorpora un selector con 19 monedas: CRC inicial, USD, EUR, GTQ, HNL, NIO, PAB, BZD, MXN, COP, PEN, CLP, ARS, BRL, BOB, DOP, PYG, UYU y VES. La elección se guarda como preferencia y preselecciona solo formularios nuevos. COP/CLP/PYG usan unidades enteras; las demás, dos decimales. No hay conversión ni cambio de importes o monedas previas.
 - Brújula usa la preferencia únicamente para un escenario nuevo; escenarios guardados conservan su moneda. Se amplió la validación para los 19 códigos y la conversión a metas usa la precisión de cada moneda. No se cambió el esquema de IndexedDB: respaldos anteriores sin la preferencia siguen siendo válidos y muestran CRC.
 - `npm test` **70/70**, incluida prueba de precisión, datos existentes intactos, respaldo anterior y escenario de Brújula. Sintaxis y cierre del shell correctos. Chromium aislado: GTQ y CLP persistentes, nuevos fondos y formularios de meta/cuenta/límite/deuda/recurrencia, dos metas CLP desde Brújula, escenario USD conservado al pasar la preferencia a PEN; Más sin desbordamiento en cuatro temas a 320/390/768/1440 px, sin errores JS. Actualización v61→v62 conservó fondo CRC 125,50 y abrió offline. Benchmark 10k indicativo: 31 ms validación, 25 ms resúmenes, 18 588 336 bytes de heap. Shell v62: **132 recursos / 7 172 471 bytes**, +2491 frente a v61.
-- Revisar manualmente: seleccionar USD o una moneda regional en Más; crear un fondo y comprobar la selección inicial; cambiar a CLP y comprobar un importe entero; volver a un fondo CRC anterior y confirmar que no cambió. En Brújula, verificar que un escenario guardado conserve su propia moneda. I10 permanece en revisión hasta tu aprobación.
+- El usuario aprobó esta versión el 03/12/2026. No informó resultados detallados de las comprobaciones físicas de la corrección; no se atribuyen pruebas no comunicadas. La prueba real de Drive se realizará después, según su decisión.
