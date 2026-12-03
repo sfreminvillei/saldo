@@ -1,13 +1,13 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
-- Fase actual: corrección de la mejora posterior a I10 — guardado y ojo; APK 0.9.2.
-- Estado: EN_REVISIÓN de la mejora publicada en `sfreminvillei/saldo` `main` por autorización explícita del usuario el 03/12/2026. I10 sigue aprobada. La prueba real de Drive continúa diferida y no se declara verificada.
-- Última fase aprobada: I10 (03/12/2026, checkpoint de implementación `94efa70`).
-- Siguiente paso: revisar el asistente, Guardado y el ojo en móvil/escritorio, actualizar la APK en Android físico y comprobar Pages. La prueba real de Drive permanece como seguimiento posterior autorizado por el usuario.
+- Fase actual: mejora posterior a I10 concluida — inicio guiado, guardado y ojo; APK 0.9.2.
+- Estado: APROBADA por el usuario («Continuemos», 03/12/2026) y publicada en `sfreminvillei/saldo` `main`. I10 sigue aprobada. La prueba real de Drive continúa diferida y no se declara verificada.
+- Última fase aprobada: mejora posterior a I10 (03/12/2026, implementación `6a21583`).
+- Siguiente paso: no hay otra fase definida en PLAN.md. La revisión de APK en Android físico, Pages y la prueba real de Drive permanecen como seguimientos pendientes; Drive fue diferido por decisión del usuario.
 - Rama / base / checkpoint: publicación desde `implementacion/i10-moneda-predeterminada`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` estaba en `2a16a11` al preparar la publicación; avance normal sin force push.
 - Evidencias / pruebas / pendientes: I10 70/70; publicación 71/71, Android Gradle y Lint correctos, APK firmada y 133 recursos incluidos. `main` confirmó `f823a56`, flujo de verificación de GitHub exitoso y SHA-256 de descarga idéntico. Ver `REPORTE-I10.md` y `REPORTE-PUBLICACION.md`. Drive real diferido y **no verificado**; Android físico y Pages visual pendientes. Shell web v63.
 - Mejora de inicio guiado: `npm test` 72/72; Chromium 320–1440 px, omisión, moneda persistente, plantilla de Brújula y recarga offline; APK 0.9.1 con 134 recursos, firma de actualización coincidente. `main` confirmó `e619d7b`, APK remota idéntica y flujo «Verificar SALDO» exitoso. Ver `REPORTE-INICIO-GUIADO.md`. La revisión física y la aprobación visual del usuario siguen pendientes.
-- Corrección solicitada durante EN_REVISIÓN: confirmación local movida a Más → Guardado, ojo del sidebar a la izquierda y 40 px; aviso de borrador/error conservado. 72/72, Chromium 390/900/1440 con fondo sintético, ocultar/mostrar y APK 0.9.2 verificados localmente. Ver `REPORTE-INICIO-GUIADO.md`. Aún sin aprobación visual del usuario.
+- Corrección aprobada: confirmación local movida a Más → Guardado, ojo del sidebar a la izquierda y 40 px; aviso de borrador/error conservado. 72/72, Chromium 390/900/1440 con fondo sintético, ocultar/mostrar y APK 0.9.2 verificados localmente. `main` confirmó `6a21583`, APK remota con hash idéntico y flujo «Verificar SALDO» exitoso. Ver `REPORTE-INICIO-GUIADO.md`.
 - Autorización de publicación: el usuario ordenó explícitamente publicar la versión aprobada en `sfreminvillei/saldo` `main` y agregar una APK instalable para Android (03/12/2026). El repositorio de vista previa queda como historial de revisión.
 
 ## Expansión editorial complementaria

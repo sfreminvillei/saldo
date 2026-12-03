@@ -18,3 +18,5 @@ GitHub confirmó `main` en `e619d7b`; la APK descargada del repositorio coincide
 Por solicitud del usuario se trasladó el mensaje «Guardado en este dispositivo» al bloque Guardado de Más. El aviso flotante de ese éxito se oculta; los avisos de error y borrador continúan. El ojo del sidebar quedó a la izquierda y se redujo a 40×40 px, sin cambiar el control móvil de Más.
 
 Pruebas: 72/72; Chromium aislado a 390/900/1440 px con fondo sintético CRC 5 000, ocultación/restauración del importe y ausencia del aviso flotante; Gradle build y Lint correctos. APK 0.9.2, versionCode 3, 134 recursos incluidos, misma firma de actualización y SHA-256 `25c147c42677989291244027184003235d520711589066aefe4a7c85818a8ede`.
+
+Publicación verificada: `main` en `6a21583`, APK descargada de GitHub con SHA-256 idéntico y flujo «Verificar SALDO» concluido con éxito. El usuario aprobó esta corrección el 03/12/2026 con «Continuemos». La ejecución física en Android y la vista Pages siguen sin evidencia de este entorno.

@@ -310,3 +310,4 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - `npm test` 72/72, sintaxis y `git diff --check` correctos. Gradle `:app:assembleDebug` y `:app:lintDebug` correctos.
 - Chromium aislado `127.0.0.1:4234`, fondo sintético CRC 5 000: en 390/900/1440 px el aviso flotante de «Guardado en este dispositivo» quedó oculto y el texto apareció en Más → Guardado. El ojo pasó de `aria-pressed=false` a `true`, ocultó el importe como `••••` y lo restauró a `CRC 5 000`; cero errores JS. Sidebar: botón 40×40 px a la izquierda. Los avisos de borrador/error conservan su presentación.
 - APK 0.9.2, versionCode 3, 134/134 recursos del shell v65 y cuatro fuentes críticas idénticas. Firma idéntica a la APK 0.9.1. Prueba física pendiente.
+- Publicación: `main` en `6a21583`; descarga remota con SHA-256 `25c147c42677989291244027184003235d520711589066aefe4a7c85818a8ede`, idéntico al archivo local; flujo «Verificar SALDO» exitoso.
