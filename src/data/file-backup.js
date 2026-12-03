@@ -1,4 +1,20 @@
 export function downloadBlob(blob, name) {
+  if (window.SaldoAndroid && location.host === 'appassets.androidplatform.net') {
+    return (async () => {
+      const bridge = window.SaldoAndroid;
+      if (!bridge.beginExport(name, blob.type || 'application/octet-stream')) throw new Error('No se pudo preparar el archivo');
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      for (let offset = 0; offset < bytes.length; offset += 24576) {
+        let binary = '';
+        for (const byte of bytes.subarray(offset, offset + 24576)) binary += String.fromCharCode(byte);
+        if (!bridge.appendExport(btoa(binary))) throw new Error('No se pudo preparar el archivo');
+      }
+      if (!bridge.finishExport()) throw new Error('No se pudo abrir el guardado');
+    })().catch(error => {
+      window.SaldoAndroid.abortExport();
+      window.alert(`No se pudo exportar: ${error.message}`);
+    });
+  }
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url; anchor.download = name; anchor.style.display = 'none';

@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'io.github.sfreminvillei.saldo'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'io.github.sfreminvillei.saldo'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.9.0'
+    }
+}
+
+tasks.register('syncSaldoAssets', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'sw.js', 'manifest.webmanifest', 'src/**', 'styles/**', 'assets/**'
+        exclude 'src/dev-server.js'
+    }
+    into(layout.buildDirectory.dir('generated/saldoAssets/saldo'))
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/saldoAssets'))
+tasks.named('preBuild').configure { dependsOn tasks.named('syncSaldoAssets') }

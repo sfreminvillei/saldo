@@ -1,5 +1,7 @@
 # SALDO
 
+La [APK de prueba para Android](downloads/SALDO-Android-prueba.apk) y las [notas de instalación y compilación](android/README.md) están en este repositorio.
+
 Aplicación de presupuestos en HTML, CSS y JavaScript Vanilla. Versión preliminar 0.9.0: fases 0, 1A, 1B, 2A, 2B, 3 y módulos 4A/4B/4C y privacidad visual de 4D del documento maestro.
 
 ## Ejecutar

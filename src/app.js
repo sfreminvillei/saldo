@@ -10,7 +10,7 @@ import { openDatabase, loadWorkspace, saveCommitted, saveDraft, discardDraft, se
 import { makeBackup, parseBackup, makeCsv } from './data/backup.js?v=18';
 import { parseCsv, suggestCsvColumns, prepareCsvImport, MAX_CSV_BYTES } from './data/csv-import.js?v=2';
 import { migrateState } from './data/migrations.js?v=16';
-import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js';
+import { downloadBlob, loadFileHandle, storeFileHandle, clearFileHandle, writeToHandle, pickAndWrite } from './data/file-backup.js?v=1';
 import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } from './data/drive.js?v=20';
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=20';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';

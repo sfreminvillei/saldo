@@ -1,12 +1,12 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
 - Fase actual: I10 concluida
-- Estado: LISTO_PARA_PUBLICAR en el alcance aprobado. El usuario aprobó I10 y la corrección de moneda el 03/12/2026 («Si, lo apruebo»). La prueba real de Drive sigue diferida y no se declara verificada; el repositorio original no se publicó.
+- Estado: PUBLICADA en `sfreminvillei/saldo` `main` por autorización explícita del usuario el 03/12/2026, con APK de prueba. I10 sigue aprobada. La prueba real de Drive continúa diferida y no se declara verificada.
 - Última fase aprobada: I10 (03/12/2026, checkpoint de implementación `94efa70`).
-- Siguiente paso: una orden separada y explícita para publicar en el repositorio original; «Continúa» no publica. La prueba real de Drive permanece como seguimiento posterior autorizado por el usuario.
-- Rama / base / checkpoint: corrección `implementacion/i10-moneda-predeterminada` desde I10 `0118eb0`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` intacto.
+- Siguiente paso: instalar y revisar la APK en Android físico, y comprobar el sitio Pages publicado. La prueba real de Drive permanece como seguimiento posterior autorizado por el usuario.
+- Rama / base / checkpoint: publicación desde `implementacion/i10-moneda-predeterminada`; vista previa `saldo/i10-moneda-preview` en `sfreminvillei/saldo-preview`. `origin/main` estaba en `2a16a11` al preparar la publicación; avance normal sin force push.
 - Evidencias / pruebas / pendientes: validación I10 inicial 67/67 y corrección de moneda 70/70; Chromium con GTQ/CLP, 19 códigos, preferencia persistente, Brújula y actualización v61→v62 offline sin perder CRC. Ver `REPORTE-I10.md`. Drive real diferido por decisión del usuario y **no verificado**; Firefox no disponible, sin evidencia detallada de prueba física de esta corrección. Shell v62: 132 recursos / 7 172 471 bytes.
-- Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
+- Autorización de publicación: el usuario ordenó explícitamente publicar la versión aprobada en `sfreminvillei/saldo` `main` y agregar una APK instalable para Android (03/12/2026). El repositorio de vista previa queda como historial de revisión.
 
 ## Expansión editorial complementaria
 - Solicitud nueva (02/12/2026): EXT-A → EXT-B → EXT-C → EXT-D, sin sustituir el plan maestro ni aprobar I07 automáticamente.
@@ -17,7 +17,7 @@
 - Ajuste solicitado tras EXT-D: referencias monetarias del eje Y de Gasto diario implementadas en el cierre de I07; importes exactos, privacidad y diseño adaptable conservados.
 - Referencia fuera del repositorio: `/workspace/saldo-reference/expansion/paquete/SALDO-Expansion-Ilustraciones-v1.0/`. Diez obras nuevas: nueve usadas tras la corrección de EXT-D, una alternativa no copiada; ocho WebP v1 idénticos a los aprobados. Pendiente logotipo oficial de Google Drive (no incluido en el paquete).
 - La composición horizontal de Planificación se resolvió en EXT-C y fue revisada por el usuario.
-- Empaquetado APK: el usuario decidió posponerlo hasta tener la versión final de la aplicación; no forma parte de I08A.
+- Empaquetado APK: antes estaba pospuesto; el usuario lo autorizó expresamente para esta publicación. La APK incluye los recursos web locales y usa IndexedDB separado del navegador. Firma de depuración; el funcionamiento físico y Drive en Android esperan revisión.
 
 ## Historial (añadir una entrada por revisión/aprobación, sin inventar)
 | Fase | Estado | Evidencia y checkpoint | Aprobación explícita |
