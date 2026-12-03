@@ -1,6 +1,6 @@
 # I09B — Google Drive opcional (03/12/2026)
 
-Estado: **BLOQUEADA para cierre** hasta verificar Drive con Client ID, origen y cuenta de prueba autorizados, o recibir una dispensa explícita de la prueba real. I09A fue aprobada por el usuario el 03/12/2026. Rama `implementacion/i09b-drive-opcional`; vista previa `saldo/i09b-preview` en `sfreminvillei/saldo-preview`. `origin/main` intacto.
+Estado: **APROBADA con prueba real diferida**. El 03/12/2026, el usuario dispensó expresamente la verificación real de Drive para avanzar y decidió revisarla cuando esté completo el resto del proyecto. Esto no equivale a una prueba de conexión. I09A fue aprobada el mismo día. Rama `implementacion/i09b-drive-opcional`; vista previa `saldo/i09b-preview` en `sfreminvillei/saldo-preview`. `origin/main` intacto.
 
 ## Cambios
 
@@ -12,7 +12,7 @@ Estado: **BLOQUEADA para cierre** hasta verificar Drive con Client ID, origen y 
 
 - `npm test`: **67/67**. Incluye paginación, carga/descarga e integridad simuladas, expiración y cancelación OAuth, confirmación atómica y JSON válido de más de 10 MB. `node --check` de los cinco JS modificados y `sw.js`; `git diff --check` correctos.
 - Chromium en origen aislado `127.0.0.1:4220`: Más sin desbordamiento a 320/390/844/1440 px; un Client ID sintético habilita una cola de una versión local tras confirmar apariencia. La cola permaneció en 1, sin confirmación remota, tras recargas online y offline bajo SW; sin errores de página. Navegación indicativa: 560 ms inicial, 191 ms repetida, 203 ms offline. Shell v61: **132 recursos / 7 169 980 bytes** sin comprimir y sin contar la entrada raíz; +685 bytes frente a I09A.
-- **No hubo conexión real a Google Drive**, subida real ni restauración remota real. Un Client ID sintético prueba solo la interfaz y la cola. El criterio de I09B requiere evidencia real con cuenta de prueba o dispensa explícita; por ello la fase sigue bloqueada. Safari/Android físicos pendientes.
+- **No hubo conexión real a Google Drive**, subida real ni restauración remota real. Un Client ID sintético prueba solo la interfaz y la cola. El usuario dispensó expresamente esa prueba para cerrar I09B y la dejó como validación futura. Safari/Android físicos pendientes.
 
 ## Revisión manual
 

@@ -2,7 +2,7 @@
 
 ## Manual de uso y referencia editorial
 
-**Edición de trabajo · 29 de noviembre de 2026**
+**Edición de trabajo · 3 de diciembre de 2026**
 
 **Aplicación web de finanzas personales · idioma español · moneda inicial CRC**
 
@@ -103,6 +103,12 @@ Ejemplo: ingreso de ₡100 000, 60 % a Casa y 40 % a Viaje. La cuenta recibe ₡
 
 Si hay al menos cinco destinos de la misma moneda, el formulario permite **probar la plantilla 55 / 5 / 10 / 15 / 15**. Usa los primeros cinco destinos y permite cambiar cada nombre y porcentaje antes de guardar. Es solo un punto de partida; no constituye una recomendación financiera universal.
 
+### Brújula financiera
+
+Desde **Más → Brújula financiera**, comenzá por la explicación de los métodos. **Distribución de ingresos** permite comparar proporciones con un ingreso hipotético y ajustar un escenario hasta sumar 100 %. **Calcular autonomía** estima una reserva y un patrimonio objetivo con supuestos editables. Las cifras de ejemplo no leen ni cambian tus saldos.
+
+Tras una vista previa, podés crear fondos vacíos desde la distribución o metas independientes desde la autonomía. Crear esos destinos **no registra un ingreso ni un aporte**. Para usar los porcentajes con dinero recibido, registrá primero un ingreso real en una cuenta y revisá la distribución antes de confirmarla. Los resultados son escenarios educativos, no asesoría financiera ni garantías.
+
 ## 10. Estadísticas y búsqueda
 
 En modo avanzado, los reportes muestran gasto bruto, devoluciones y gasto neto por período, cuenta, categoría y moneda. Incluyen distribución por categoría y tendencia de seis meses. La tabla textual acompaña los gráficos. Las monedas se muestran por separado; SALDO no inventa tasas de cambio.
@@ -118,6 +124,8 @@ La búsqueda universal encuentra nombres y conceptos de cuentas, fondos, planes,
 **Manual:** los cambios quedan como borrador recuperable en el navegador hasta elegir **Guardar ahora**. Podés descartar el borrador o exportarlo como recuperación. Un borrador no se incluye en el respaldo automático de Drive. Dos pestañas pueden entrar en conflicto; SALDO avisa y conserva la opción de exportar antes de recargar.
 
 **JSON:** conserva la estructura completa de SALDO. Descargá copias periódicas, especialmente antes de cambiar de navegador, borrar datos del sitio o importar. La importación valida la copia, presenta una vista previa y requiere confirmar el reemplazo. Los archivos JSON actuales **no están cifrados**; guardalos en un lugar privado. Un CSV no sustituye al JSON.
+
+**Recuperación:** después de importar, **Restaurar copia previa** muestra la versión local anterior para que puedas revisarla y confirmarla. **Deshacer último cambio** revierte el último cambio confirmado cuando aún está disponible. En Más podés eliminar un fondo, cuenta, meta, categoría, límite, deuda o recurrencia incluso si tiene historial: SALDO enumera los registros afectados y exige escribir `BORRAR` antes de eliminarlos en una sola operación. Revisá esa lista; eliminar un elemento con relaciones puede cambiar otros saldos y reportes.
 
 **CSV:** permite exportar movimientos para consulta. La importación admite ingresos y gastos simples, con mapeo de columnas, vista previa y aviso conservador de posibles duplicados. Una fila inválida detiene el lote completo. Las compras divididas y todas las relaciones internas requieren JSON para restauración completa.
 
@@ -159,7 +167,7 @@ La PWA puede funcionar sin conexión después de una primera carga completa por 
 
 ## 15. Alcance de esta edición
 
-SALDO es una implementación original en HTML, CSS y JavaScript Vanilla, inspirada en herramientas de presupuestos. No es un fork ni afirma equivalencia exacta con Cashew. No ofrece conexión bancaria, conversión implícita de monedas, interés automático, sincronización simultánea entre dispositivos, ejecución garantizada en segundo plano, biometría ni cifrado de respaldos en esta edición. Las pruebas de Drive real, Firefox automatizado, móvil físico, cuota llena y WCAG completa siguen pendientes antes de una declaración de entrega final.
+SALDO es una implementación original en HTML, CSS y JavaScript Vanilla, inspirada en herramientas de presupuestos. No es un fork ni afirma equivalencia exacta con Cashew. No ofrece conexión bancaria, conversión implícita de monedas, interés automático, sincronización simultánea entre dispositivos, ejecución garantizada en segundo plano, biometría ni cifrado de respaldos en esta edición. La prueba real de Drive fue diferida por el usuario; esa conexión no está verificada. Firefox no estuvo disponible en el entorno de I10. Las comprobaciones físicas finales, de cuota llena y una auditoría WCAG completa siguen pendientes; no se afirma cobertura de esas plataformas o condiciones.
 
 ---
 

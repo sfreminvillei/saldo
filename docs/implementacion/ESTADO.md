@@ -1,11 +1,11 @@
 # Estado de implementación — fuente persistente
 - Iniciativa: SALDO Essential Design Kit v1.0 corregido + Brújula + respaldo.
-- Fase actual: I09B
-- Estado: BLOQUEADA para cierre por verificación real de Drive pendiente o dispensa explícita. I09A aprobada por el usuario el 03/12/2026; I10 NO_INICIADA.
-- Última fase aprobada: I09A (03/12/2026, checkpoint `2e5d6ac`).
-- Siguiente fase después de aprobación y desbloqueo: I10.
-- Rama / base / checkpoint: `implementacion/i09b-drive-opcional` desde I09A `2e5d6ac`; vista previa `saldo/i09b-preview` en `sfreminvillei/saldo-preview`. `origin/main` intacto.
-- Evidencias / tests / bloqueos: cola atómica, paginación, confirmación de metadatos y descarga íntegra simuladas; JSON sin tope fijo; `npm test` 67/67; Chromium 320–1440, cola persistente offline, sin errores JS; shell v61: 132 recursos / 7 169 980 bytes. No se conectó una cuenta real: falta Client ID/origen/cuenta de prueba autorizados o dispensa explícita; ver `REPORTE-I09B.md`.
+- Fase actual: I10
+- Estado: EN_REVISION. I09B aprobada por el usuario el 03/12/2026 con dispensa explícita de la prueba real de Drive; I10 pendiente de revisión manual. No se publicó la versión final.
+- Última fase aprobada: I09B (03/12/2026, checkpoint `78f7714`).
+- Siguiente paso después de aprobación: decisión separada de publicación; «Continúa» no publica.
+- Rama / base / checkpoint: `implementacion/i10-validacion-entrega` desde I09B `78f7714`; vista previa `saldo/i10-preview` en `sfreminvillei/saldo-preview`. `origin/main` intacto.
+- Evidencias / pruebas / pendientes: `npm test` 67/67, sintaxis, benchmark 10k, 176 combinaciones de rutas/temas/anchos, foco, contraste, zoom, JSON, privacidad, actualización v59→v61 y offline en Chromium; ver `REPORTE-I10.md`. Drive real diferido por decisión del usuario y **no verificado**; Firefox no disponible en este entorno, revisión física final del usuario pendiente. Shell v61: 132 recursos / 7 169 980 bytes.
 - Autorización de publicación: repositorio original main/Pages NO; repositorio público separado de previsualización SÍ. Publicar solo checkpoints de fase en ramas nuevas de `saldo-preview`; el usuario selecciona la rama de Pages.
 
 ## Expansión editorial complementaria
@@ -33,6 +33,7 @@
 | I08A | APROBADA | Brújula nativa corregida: Inicio/Aprender unidos, anillo por categoría; shell v56, 58/58; checkpoint `5af3917`. | 03/12/2026, «ya está aprobada, pues esta faceta» |
 | I08B | APROBADA | Fondos vacíos, metas independientes y plantilla de ingreso; shell v57, 59/59; checkpoint `e8a3790`. | 03/12/2026, «doy por aprobado esta faceta» |
 | I09A | APROBADA | Respaldo/recuperación y eliminación en cascada con `BORRAR`; shell v59, 64/64; checkpoint `2e5d6ac`, `REPORTE-I09A.md`. | 03/12/2026, «Se ve bien, apruebo esta versión y seguimos» |
-| I09B | BLOQUEADA | Drive opcional endurecido; shell v61, 67/67; Chromium aislado y offline; `REPORTE-I09B.md`. Falta prueba real o dispensa explícita. | Pendiente |
+| I09B | APROBADA CON PRUEBA REAL DIFERIDA | Drive opcional endurecido; shell v61, 67/67; checkpoint `78f7714`, `REPORTE-I09B.md`. Conexión real no verificada. | 03/12/2026, «No debería estar bloqueada. Pasemos a la siguiente. Eso de Google Drive lo vamos a revisar después…» |
+| I10 | EN_REVISION | Validación integral; shell v61, 67/67, benchmark 10k, Chromium y offline; `REPORTE-I10.md`. | Pendiente |
 
 Mantener estado real, fecha, archivos relevantes, resumen de pruebas y pendientes. Si se reinicia el contexto, este archivo más PLAN.md y AGENTS.md permiten reanudar sin depender del chat.

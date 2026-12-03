@@ -1,6 +1,7 @@
 # SALDO — estado
 
-- I09B bloqueada para cierre por conexión real a Drive o dispensa explícita: se endurecieron paginación, confirmación remota y cola atómica; se retiró el límite fijo de 10 MB del JSON. 67/67 pruebas, shell v61 y cola persistente sin conexión en Chromium aislado. Vista previa `saldo/i09b-preview`; no se tocó `origin/main`. Ver `docs/implementacion/REPORTE-I09B.md`.
+- I10 en revisión: validación integral de 67/67 pruebas, benchmark de 10 000 movimientos, Chromium con 176 combinaciones de rutas/temas/anchos, foco, zoom 200 %, contrastes, JSON y privacidad. Se probó actualización offline del shell v59 a v61 sin perder un fondo sintético y despliegue bajo subruta. No se publicó `origin/main`. Ver `docs/implementacion/REPORTE-I10.md`.
+- I09B aprobada el 03/12/2026 con dispensa explícita de la prueba real de Drive, que el usuario decidió revisar después del resto del proyecto. La conexión real sigue **sin verificar**; 67/67 pruebas simuladas y cola local offline. Checkpoint `78f7714`; ver `docs/implementacion/REPORTE-I09B.md`.
 - I09A aprobada por el usuario el 03/12/2026, checkpoint `2e5d6ac`.
 - I09A en revisión: Más resume copias locales/archivo/Drive y muestra vista previa JSON validada; recuperación previa verificada con datos sintéticos. Fondos, metas, cuentas, categorías, límites, deudas y recurrencias pueden eliminarse con sus movimientos tras vista previa y `BORRAR`; Deshacer recupera el último cambio. 64/64 pruebas. Ver `docs/implementacion/REPORTE-I09A.md`.
 - I08B aprobada el 03/12/2026 por el usuario.
