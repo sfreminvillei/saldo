@@ -25,7 +25,7 @@ SALDO funciona sin cuenta bancaria conectada, sin cuenta obligatoria de usuario 
 ## 2. Primeros pasos
 
 1. Abrí SALDO por HTTPS, en la APK Android o mediante `npm start` y `http://localhost:4173/`. La apertura directa de `index.html` con `file://` no permite iniciar los módulos.
-2. En un dispositivo nuevo y sin datos aparece una bienvenida guiada: elegí la moneda general, recorré los seis pasos de la guía o tocá **Omitir guía**. En la última pantalla podés entrar a SALDO o elegir un perfil para abrir Brújula como simulación editable. Esto no crea fondos ni registra ingresos por sí solo.
+2. En un dispositivo nuevo y sin datos aparece una bienvenida guiada: elegí la moneda general, recorré los seis pasos de la guía o tocá **Omitir guía**. La última pantalla invita a conocer Brújula como espacio educativo si aún no tenés una estrategia; podés empezar en SALDO o leer sobre los perfiles y probar escenarios antes de elegir. Visitar Brújula no crea fondos ni registra ingresos.
 3. En **Más → Primeros pasos** podés volver a leer la guía cuando quieras. La moneda general se puede cambiar después en **Más → Moneda predeterminada**, sin convertir datos existentes.
 4. Creá un fondo en **Presupuestos** con nombre, cantidad inicial y moneda. La cantidad puede ser cero.
 5. Si querés seguir el saldo de efectivo o banco, abrí **Más → Cuentas reales** y creá una cuenta. El saldo inicial es una corrección de apertura, no un ingreso ficticio.

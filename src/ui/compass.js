@@ -2,13 +2,6 @@ import { COMPASS_CATEGORIES, COMPASS_METHODS, COMPASS_TABS, compassDefaults, val
 import { CURRENCY_CHOICES, currencyDigits } from '../domain/money.js?v=1';
 
 const KEY = 'saldo-brujula-v1';
-export function prepareCompassTemplate(method, currency) {
-  if (!Object.hasOwn(COMPASS_METHODS, method)) throw new TypeError('Elegí un perfil válido');
-  const previous = scenario || loadScenario(currency);
-  if (storageBlocked) throw new Error('La simulación guardada necesita revisión antes de elegir un perfil');
-  scenario = validateCompass({ ...previous, currency, method, alloc: { ...COMPASS_METHODS[method].a }, tab: 'simulador' });
-  if (!save()) throw new Error('No se pudo guardar el perfil de Brújula');
-}
 const names = { inicio: 'Inicio y aprender', simulador: 'Distribución', libertad: 'Autonomía', datos: 'Datos' };
 const colors = { needs: 'var(--saldo-mid)', fun: 'var(--saldo-accent)', debt: 'var(--saldo-alert)', save: 'var(--saldo-track)', invest: 'var(--saldo-positive)', education: 'var(--saldo-warning)', give: 'color-mix(in srgb,var(--saldo-accent) 65%,var(--saldo-mid))', mixed: 'color-mix(in srgb,var(--saldo-track) 60%,var(--saldo-mid))', business: 'var(--saldo-ink)' };
 const stages = [
@@ -66,11 +59,12 @@ function download(name, content, type) {
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function mountCompass(root, { privacyHidden = false, createDestinations, defaultCurrency = 'CRC' } = {}) {
+export function mountCompass(root, { privacyHidden = false, createDestinations, defaultCurrency = 'CRC', startAtIntro = false } = {}) {
   if (!scenario) {
     scenario = loadScenario(defaultCurrency);
     if (storageBlocked) message = 'Los datos locales de Brújula no son válidos. Importá una copia o restablecé los ejemplos antes de guardar; la copia existente se conserva.';
   } else if (!scenarioSaved && !storageBlocked) scenario.currency = defaultCurrency;
+  if (startAtIntro) scenario.tab = 'inicio';
   const host = node('div', 'compass-page'); root.append(host);
   const number = value => Number.isFinite(value) ? new Intl.NumberFormat('es-CR', { maximumFractionDigits: 1 }).format(value) : '—';
   const percent = value => `${number(value)} %`;

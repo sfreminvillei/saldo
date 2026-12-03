@@ -10,13 +10,12 @@ export function onboardingSeen() {
   catch { return false; }
 }
 
-export function showOnboarding({ steps, currencies, methods, currency, saveCurrency, openCompass }) {
+export function showOnboarding({ steps, currencies, currency, saveCurrency, openCompass }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'onboarding-dialog'; dialog.setAttribute('aria-labelledby', 'onboarding-title');
   document.body.append(dialog);
   let page = 0;
   let chosenCurrency = currency;
-  let chosenMethod = '';
   let pending = false;
   const total = steps.length + 3;
   const element = (tag, className, value) => {
@@ -45,7 +44,7 @@ export function showOnboarding({ steps, currencies, methods, currency, saveCurre
         const image = element('img', `brand-logo-${theme}`); image.src = `assets/saldo/marca/logo-vertical-${theme}.svg?v=3`;
         image.alt = theme === 'ec' ? 'saldo.' : ''; mark.append(image);
       }
-      body.append(mark, element('h2', '', 'Bienvenido a SALDO'), element('p', '', 'Tu dinero, con claridad. Elegí tu moneda, conocé los pasos básicos y, si querés, explorá un modelo en Brújula financiera.'));
+      body.append(mark, element('h2', '', 'Bienvenido a SALDO'), element('p', '', 'Tu dinero, con claridad. Elegí tu moneda, conocé los pasos básicos y, si querés, visitá Brújula financiera para aprender antes de empezar.'));
     } else if (page === 1) {
       body.append(element('h2', '', 'Elegí tu moneda general'));
       const label = element('label', 'onboarding-field', 'Moneda para nuevos registros');
@@ -58,24 +57,20 @@ export function showOnboarding({ steps, currencies, methods, currency, saveCurre
       body.append(element('span', 'guide-number', number), element('h2', '', title), element('p', 'muted', description));
       body.append(element('p', 'onboarding-note', 'Podés omitir esta guía cuando quieras. No modifica tus datos.'));
     } else {
-      body.append(element('h2', '', 'Empezá a tu manera'), element('p', '', 'Podés entrar a SALDO o explorar un perfil de distribución en Brújula financiera. Elegirlo solo prepara una simulación editable con cifras de ejemplo.'));
-      const label = element('label', 'onboarding-field', 'Perfil para explorar (opcional)');
-      const select = element('select', ''); select.id = 'onboarding-method';
-      const blank = element('option', '', 'Elegir después en Brújula'); blank.value = ''; select.append(blank);
-      for (const [key, model] of methods) { const option = element('option', '', model.name); option.value = key; select.append(option); }
-      select.value = chosenMethod; select.addEventListener('change', () => { chosenMethod = select.value; description.textContent = chosenMethod ? methods.find(([key]) => key === chosenMethod)[1].desc : 'Podés comparar los modelos antes de elegir uno.'; });
-      label.append(select); body.append(label);
-      const description = element('p', 'muted', 'Podés comparar los modelos antes de elegir uno.'); body.append(description);
-      body.append(element('p', 'onboarding-note', 'La simulación no crea fondos ni registra ingresos. En Brújula podés revisar una vista previa antes de crear fondos vacíos.'));
+      body.append(element('h2', '', '¿Todavía no tenés una estrategia?'));
+      body.append(element('p', '', 'Brújula financiera es un espacio educativo para conocer distintas estrategias de distribución y herramientas para pensar tus metas y tu autonomía.'));
+      body.append(element('p', 'muted', 'Si estás empezando a organizar tus finanzas o no sabés qué método seguir, podés aprender sobre los perfiles, comparar sus límites y probar escenarios antes de elegir. No tenés que decidir ahora.'));
+      body.append(element('p', 'onboarding-note', 'Visitar Brújula no crea fondos ni registra ingresos. Podés volver a SALDO cuando quieras.'));
     }
+    body.querySelector('h2').id = 'onboarding-title';
     dialog.append(body);
     const error = element('p', 'onboarding-error'); error.setAttribute('role', 'alert'); dialog.append(error);
     const actions = element('div', 'onboarding-actions');
     if (page > 0) actions.append(control('Atrás', 'outline-button', () => { page--; draw(); }));
     if (page === total - 1) {
-      actions.append(control('Entrar a SALDO', 'outline-button', finish));
-      actions.append(control('Explorar Brújula', 'primary-button', () => {
-        try { openCompass(chosenMethod, chosenCurrency); finish(); }
+      actions.append(control('Empezar en SALDO', 'outline-button', finish));
+      actions.append(control('Conocer Brújula', 'primary-button', () => {
+        try { openCompass(); finish(); }
         catch (problem) { error.textContent = problem.message; }
       }));
     } else actions.append(control(page === 1 ? 'Guardar moneda y seguir' : 'Siguiente', 'primary-button', async () => {

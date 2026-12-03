@@ -15,9 +15,8 @@ import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } fr
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=20';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
-import { mountCompass, prepareCompassTemplate } from './ui/compass.js?v=5';
-import { onboardingSeen, shouldShowOnboarding, showOnboarding } from './ui/onboarding.js?v=1';
-import { COMPASS_METHODS } from './domain/compass.js?v=1';
+import { mountCompass } from './ui/compass.js?v=6';
+import { onboardingSeen, shouldShowOnboarding, showOnboarding } from './ui/onboarding.js?v=2';
 
 const main = document.querySelector('#main');
 const COMPASS_PLAN_KEY = 'saldo-brujula-plan-v1';
@@ -45,6 +44,7 @@ let channel = null;
 let fileQueue = Promise.resolve();
 let busy = false;
 let privacyHidden = false;
+let compassLearningRequested = false;
 let aldo = null;
 let aldoFeedback = null;
 function playAldo(name) { aldoFeedback = { name, until: Date.now() + 1380 }; aldo?.play(name); }
@@ -895,7 +895,10 @@ function render() {
   else if (current === 'planes') renderPlans();
   else if (current === 'distribucion') renderDistribution();
   else if (current === 'guia') renderGuide();
-  else if (current === 'brujula') mountCompass(main, { privacyHidden, createDestinations: createCompassDestinations, defaultCurrency: defaultCurrency() });
+  else if (current === 'brujula') {
+    mountCompass(main, { privacyHidden, createDestinations: createCompassDestinations, defaultCurrency: defaultCurrency(), startAtIntro: compassLearningRequested });
+    compassLearningRequested = false;
+  }
   else if (current.startsWith('meta/')) renderGoal(current.slice(5));
   else if (current.startsWith('deuda/')) renderDebt(current.slice(6));
   else if (current === 'mas') renderMore();
@@ -1913,7 +1916,6 @@ try {
   if (offerOnboarding) showOnboarding({
     steps: GUIDE_STEPS,
     currencies: CURRENCY_CHOICES,
-    methods: Object.entries(COMPASS_METHODS),
     currency: defaultCurrency(),
     saveCurrency: async chosen => {
       if (chosen === defaultCurrency()) return true;
@@ -1921,9 +1923,10 @@ try {
       if (saved) reportFilter.currency = chosen;
       return saved;
     },
-    openCompass: (method, currency) => {
-      if (method) prepareCompassTemplate(method, currency);
-      location.hash = '#brujula';
+    openCompass: () => {
+      compassLearningRequested = true;
+      if (route() === 'brujula') render();
+      else location.hash = '#brujula';
     }
   });
 } catch (error) {
