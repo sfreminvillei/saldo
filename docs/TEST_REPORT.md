@@ -253,3 +253,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - Inicio y Aprender unidos, con ilustración aprobada y sin cifras simuladas en portada. Distribución muestra un anillo con segmentos del mismo color que su leyenda; las cifras de ejemplo permanecen en Distribución y Autonomía. La pestaña Aprender de escenarios guardados migra a Inicio y conserva valores.
 - `npm test` **58/58**, `node --check` en UI, dominio, app y SW, y `git diff --check` correctos. Chromium aislado: cuatro pestañas sin desbordamiento a 320/390/844/1440 px; siete métodos con colores distintos, anillo legible en cuatro apariencias, dos CTA horizontales, imagen a la derecha en escritorio. Recarga offline controlada por SW sin errores JS.
 - Shell v56: **132 recursos / 7 152 184 bytes** excluida la raíz; +1 389 bytes respecto a v55. Navegación indicativa aislada: primera **466 ms**, repetida **143 ms**, offline **153 ms**. Android/Safari físicos pendientes; resultados de navegación de ejecuciones distintas no son comparación controlada.
+
+## I08B — Conversión de Brújula a destinos (03/12/2026)
+
+- `npm test` **59/59**. Nueva prueba de creación de fondos vacíos, fallo sin mutar datos, respaldo, redondeo, distribución única, duplicados y reversión. Sintaxis de JS modificado y `git diff --check` correctos.
+- Chromium aislado: vista previa y creación de cinco fondos en una revisión, dos metas independientes en otra, sin movimiento financiero automático. Con ingreso sintético de 10001 unidades menores, la plantilla de Brújula rellenó 55/5/10/15/15 y `distribution.apply` asignó exactamente 10001 una vez. Cancelación sin destino, modo manual con borrador pendiente, anchos 320/390/844/1440 sin desbordamiento, recarga offline controlada por SW.
+- Shell v57: **132 recursos / 7 158 284 bytes** excluida la raíz; +6100 bytes frente a v56. Navegación indicativa aislada: 259 ms primera, 110 ms repetida, 137 ms offline. Android/Safari físicos pendientes.

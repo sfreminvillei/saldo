@@ -52,7 +52,7 @@ function download(name, content, type) {
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function mountCompass(root, { privacyHidden = false } = {}) {
+export function mountCompass(root, { privacyHidden = false, createDestinations } = {}) {
   const host = node('div', 'compass-page'); root.append(host);
   const number = value => Number.isFinite(value) ? new Intl.NumberFormat('es-CR', { maximumFractionDigits: 1 }).format(value) : '—';
   const percent = value => `${number(value)} %`;
@@ -67,6 +67,26 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
   }, bounds);
   const pageTitle = (title, text) => { host.append(node('h1', 'compass-title', title), node('p', 'muted', text)); };
   const go = tab => { scenario.tab = tab; message = ''; save(); draw(); };
+  const conversion = (title, explanation, label, makePlan) => {
+    if (!createDestinations) return;
+    const box = card(title); box.append(node('p', 'muted', explanation));
+    const preview = node('div', 'compass-conversion-preview');
+    box.append(action(label, () => {
+      preview.replaceChildren();
+      try {
+        const plan = makePlan();
+        const list = node('ul', 'compass-breakdown');
+        for (const entry of plan.entries) list.append(node('li', '', `${entry.name} · ${plan.type === 'funds' ? `${number(entry.basisPoints / 100)} % · ${money(scenario.income * entry.basisPoints / 10000)}` : money(entry.target)}`));
+        const confirmButton = action(`Crear ${plan.entries.length} ${plan.type === 'funds' ? 'fondos' : 'metas'}`, async () => {
+          confirmButton.disabled = true;
+          try { if (!await createDestinations(plan)) confirmButton.disabled = false; }
+          catch (error) { preview.append(node('p', 'compass-warning', error.message)); confirmButton.disabled = false; }
+        }, 'primary-button');
+        preview.append(node('p', 'muted', 'Vista previa: los destinos nuevos empiezan sin saldo ni aportes. Confirmar no registra ingresos ni mueve dinero.'), list, confirmButton, action('Cancelar', () => preview.replaceChildren()));
+      } catch (error) { preview.append(node('p', 'compass-warning', error.message)); }
+    }), preview);
+    host.append(box);
+  };
 
   function intro() {
     pageTitle('Brújula financiera', 'Aprendé a organizar ingresos y explorar tu autonomía con escenarios hipotéticos. Ningún cálculo mueve dinero de SALDO.');
@@ -125,6 +145,10 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
     const tableWrap = node('div', 'compass-table'); const table = node('table'); const head = node('tr'); for (const title of ['Modelo', 'Necesidades', 'Inversión explícita', 'Ahorro / reserva explícita', '']) head.append(node('th', '', title)); table.append(head);
     for (const [key, model] of Object.entries(COMPASS_METHODS)) { const tr = node('tr'); tr.append(node('td', '', model.name)); for (const cat of ['needs', 'invest', 'save']) tr.append(node('td', '', Object.hasOwn(model.a, cat) ? `${money(scenario.income * model.a[cat] / 100)} · ${model.a[cat]} %` : '—')); const cell = node('td'); cell.append(action('Usar', () => { scenario.method = key; scenario.alloc = { ...model.a }; save(); draw(); })); tr.append(cell); table.append(tr); }
     tableWrap.append(table); compare.append(tableWrap); host.append(compare);
+    conversion('Convertir distribución en fondos', 'Revisá el método y sus porcentajes. Los fondos nuevos tendrán saldo inicial cero; el importe mostrado es solo una referencia mensual. Podrás aplicar estos porcentajes después a un ingreso real confirmado.', 'Vista previa de fondos', () => {
+      if (result.totalBps !== 10000) throw new TypeError('Ajustá la distribución hasta sumar exactamente 100 %.');
+      return { type: 'funds', currency: scenario.currency, entries: result.rows.filter(row => row.percent > 0).map(row => ({ name: `Brújula · ${COMPASS_CATEGORIES[row.key]}`, basisPoints: Math.round(row.percent * 100) })) };
+    });
   }
 
   function projectionSvg(calc) {
@@ -162,6 +186,11 @@ export function mountCompass(root, { privacyHidden = false } = {}) {
     projection.append(action('Usar inversión del simulador', () => { scenario.investAdd = scenario.income * (scenario.alloc.invest || 0) / 100; save(); draw(); }));
     const metrics = grid(); for (const [label, value] of [['Capital al final del horizonte', money(calc.future)], ['Tiempo estimado hasta la meta', calc.reached === null ? 'Más de 100 años / no alcanzada' : calc.reached === 0 ? 'Meta cubierta' : `${number(calc.reached / 12)} años`], ['Aportes realizados', money(calc.contributions)]]) { const item = node('div'); item.append(node('h3', '', label), node('p', 'compass-metric', value)); metrics.append(item); }
     projection.append(metrics, projectionSvg(calc), node('p', 'muted', 'Simulación mensual con aportes al final del mes, rendimiento real constante y valores en poder adquisitivo actual. No incorpora volatilidad, impuestos adicionales ni comisiones; usá una tasa real neta razonable como hipótesis, no como pronóstico.')); host.append(projection);
+    conversion('Convertir autonomía en metas', 'Creá metas independientes para la reserva líquida y el patrimonio objetivo. Los objetivos son hipotéticos; no se registran aportes ni se afectan tus cuentas o fondos.', 'Vista previa de metas', () => {
+      const entries = [['Brújula · Reserva de autonomía', calc.reserveGoal], ['Brújula · Patrimonio objetivo', calc.target]].filter(([, target]) => Number.isFinite(target) && target > 0).map(([name, target]) => ({ name, target }));
+      if (!entries.length) throw new TypeError('Definí gastos positivos para calcular al menos una meta.');
+      return { type: 'goals', currency: scenario.currency, entries };
+    });
   }
 
   function learningContent() {

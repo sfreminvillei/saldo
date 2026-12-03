@@ -1,7 +1,7 @@
 const PREFIX = 'saldo-shell-';
-const CACHE = 'saldo-shell-v56';
+const CACHE = 'saldo-shell-v57';
 const ASSETS = [
-  './', './index.html', './styles/app.css?v=31', './styles/brand.css?v=4', './styles/theme.css?v=6', './src/startup.js?v=1', './src/app.js?v=41', './src/ui/aldo.js?v=1', './src/ui/compass.js?v=2', './src/domain/compass.js',
+  './', './index.html', './styles/app.css?v=32', './styles/brand.css?v=4', './styles/theme.css?v=6', './src/startup.js?v=1', './src/app.js?v=42', './src/ui/aldo.js?v=1', './src/ui/compass.js?v=3', './src/domain/compass.js',
   './src/ui/appearance.js?v=1', './src/domain/money.js', './src/domain/dates.js', './src/domain/ledger.js?v=13', './src/domain/budgets.js?v=8', './src/domain/reports.js?v=9', './src/domain/plans.js?v=2', './src/domain/distribution.js?v=1', './src/domain/search.js?v=2',
   './src/data/repository.js?v=14', './src/data/migrations.js?v=13', './src/data/backup.js?v=14', './src/data/csv-import.js?v=1', './src/data/file-backup.js', './src/data/drive.js?v=15', './src/data/drive-auth.js?v=15',
   './manifest.webmanifest?v=1',

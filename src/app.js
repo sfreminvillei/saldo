@@ -15,9 +15,10 @@ import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } fr
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=15';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
-import { mountCompass } from './ui/compass.js?v=2';
+import { mountCompass } from './ui/compass.js?v=3';
 
 const main = document.querySelector('#main');
+const COMPASS_PLAN_KEY = 'saldo-brujula-plan-v1';
 const status = document.querySelector('#save-status');
 const dialog = document.querySelector('#editor-dialog');
 const form = document.querySelector('#editor-form');
@@ -875,7 +876,7 @@ function render() {
   else if (current === 'planes') renderPlans();
   else if (current === 'distribucion') renderDistribution();
   else if (current === 'guia') renderGuide();
-  else if (current === 'brujula') mountCompass(main, { privacyHidden });
+  else if (current === 'brujula') mountCompass(main, { privacyHidden, createDestinations: createCompassDestinations });
   else if (current.startsWith('meta/')) renderGoal(current.slice(5));
   else if (current.startsWith('deuda/')) renderDebt(current.slice(6));
   else if (current === 'mas') renderMore();
@@ -1147,6 +1148,20 @@ function openDistribution(income) {
     row.append(field('Destino', destination), field('Porcentaje', percent), remove); rows.append(row); update();
   };
   addRow('100');
+  try {
+    const plan = JSON.parse(localStorage.getItem(COMPASS_PLAN_KEY) || 'null');
+    if (plan?.currency === income.currency && Array.isArray(plan.shares) && plan.shares.length &&
+      plan.shares.every(share => state.funds.some(fund => fund.id === share.targetId && !fund.archivedAt && fund.currency === income.currency)) &&
+      !state.distributions.some(item => item.incomeId === income.id && !item.reversedAt)) {
+      const usePlan = button('Usar plan de Brújula', 'outline-button', 'use-compass-plan');
+      usePlan.addEventListener('click', () => {
+        rows.replaceChildren();
+        for (const share of plan.shares) addRow(String(share.basisPoints / 100), `fund:${share.targetId}`);
+        update();
+      });
+      fields.append(usePlan);
+    }
+  } catch { /* Un plan local inválido no impide distribuir manualmente. */ }
   if (choices.length > 1) { const add = button('+ Añadir destino', 'text-button strong', 'add-distribution-row'); add.addEventListener('click', () => addRow()); fields.append(add); }
   if (choices.length >= 5) {
     const suggestion = button('Probar plantilla 55 / 5 / 10 / 15 / 15', 'outline-button', 'suggest-distribution');
@@ -1327,12 +1342,40 @@ function scheduleDriveBackup() {
   driveTimer = setTimeout(flushDriveQueue, 1800);
 }
 
+async function createCompassDestinations(plan) {
+  if (!plan || !['funds', 'goals'].includes(plan.type) || !['CRC', 'USD', 'EUR'].includes(plan.currency) ||
+      !Array.isArray(plan.entries) || !plan.entries.length || plan.entries.length > 20) throw new TypeError('Plan de Brújula inválido');
+  const names = new Set();
+  const commands = plan.entries.map(entry => {
+    if (typeof entry.name !== 'string' || !entry.name.trim() || entry.name.length > 100) throw new TypeError('Nombre de destino inválido');
+    const name = entry.name.trim(); const folded = name.toLocaleLowerCase('es');
+    if (names.has(folded) || [...state.funds, ...state.goals].some(item => !item.archivedAt && item.currency === plan.currency && item.name.toLocaleLowerCase('es') === folded)) throw new TypeError(`Ya existe un destino activo llamado ${name}`);
+    names.add(folded);
+    const id = crypto.randomUUID();
+    if (plan.type === 'funds') {
+      if (!Number.isSafeInteger(entry.basisPoints) || entry.basisPoints <= 0 || entry.basisPoints > 10000) throw new TypeError('Porcentaje inválido');
+      return { action: 'fund.create', id, name, currency: plan.currency, initialMinor: 0, icon: 'wallet', color: '#CDEBDD', basisPoints: entry.basisPoints };
+    }
+    if (!Number.isFinite(entry.target) || entry.target <= 0) throw new TypeError('Meta sin objetivo válido');
+    const targetMinor = parseMoney(entry.target.toFixed(2), plan.currency);
+    if (targetMinor <= 0) throw new TypeError('Objetivo demasiado pequeño');
+    return { action: 'goal.create', id, name, currency: plan.currency, targetMinor, fundId: null };
+  });
+  if (plan.type === 'funds' && commands.reduce((sum, item) => sum + item.basisPoints, 0) !== 10000) throw new TypeError('Los porcentajes deben sumar exactamente 100 %');
+  const saved = await commit(commands);
+  if (saved && plan.type === 'funds') {
+    try { localStorage.setItem(COMPASS_PLAN_KEY, JSON.stringify({ currency: plan.currency, shares: commands.map(item => ({ targetId: item.id, basisPoints: item.basisPoints })) })); }
+    catch { setStatus('Fondos creados; plantilla local no disponible. Podés distribuir manualmente.', 'pending'); }
+  }
+  return saved;
+}
+
 async function commit(command) {
   if (busy) return false;
   if (recoveryChoice || conflict) { setStatus('Resolvé el borrador o el conflicto antes de editar', 'error'); return false; }
   busy = true; setStatus(mode === 'manual' ? 'Guardando borrador…' : 'Guardando…');
   try {
-    const next = mutate(state, command);
+    const next = (Array.isArray(command) ? command : [command]).reduce((current, item) => mutate(current, item), state);
     if (mode === 'manual') {
       draft = await saveDraft(db, committed.revision, draft?.draftRevision ?? 0, next);
       state = draft.state;
@@ -1344,7 +1387,7 @@ async function commit(command) {
       broadcastRevision(); queueFileBackup(committed); scheduleDriveBackup();
     }
     render();
-    if (['fund.create', 'account.create', 'goal.create'].includes(command.action)) playAldo('confirmacion');
+    if ((Array.isArray(command) ? command : [command]).some(item => ['fund.create', 'account.create', 'goal.create'].includes(item.action))) playAldo('confirmacion');
     return true;
   } catch (error) {
     if (/Conflicto|otra pestaña|borrador cambió/i.test(error.message)) conflict = true;
