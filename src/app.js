@@ -126,7 +126,11 @@ const amountElement = (tag, className, amount, currency) => {
   return node;
 };
 const route = () => location.hash.slice(1) || 'inicio';
-const setStatus = (message, kind = '') => { status.textContent = message; status.className = `save-status ${kind}`; };
+const setStatus = (message, kind = '') => {
+  status.textContent = message;
+  status.className = `save-status ${kind}`;
+  status.hidden = kind === 'saved' && message === 'Guardado en este dispositivo';
+};
 const updateTheme = (choice = state.preferences.theme) => {
   const appearance = resolveAppearance(choice, state.preferences.accent, matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.saldoTheme = appearance;
@@ -764,7 +768,7 @@ function renderMore() {
   card.append(list, button('+ Nueva categoría', 'outline-button', 'new-category'));
   main.append(card);
   const save = el('section', 'card settings-card');
-  save.append(el('h2', '', 'Guardado'), editorialIllustration('guardado-local', 'Teléfono con carpeta confirmada y documentos almacenados.'));
+  save.append(el('h2', '', 'Guardado'), el('p', 'local-save-state', conflict ? 'Revisá el conflicto de guardado' : draft ? 'Borrador pendiente de confirmar' : 'Guardado en este dispositivo'), editorialIllustration('guardado-local', 'Teléfono con carpeta confirmada y documentos almacenados.'));
   const modeSelect = select('mode', [['automatic', 'Automático'], ['manual', 'Manual']]); modeSelect.id = 'mode-select'; modeSelect.value = mode;
   save.append(field('Modo de guardado', modeSelect), el('p', 'muted', mode === 'manual' ? 'Cada cambio queda como borrador recuperable en este navegador hasta que elijas Guardar ahora.' : 'Cada operación confirmada se guarda de inmediato en este navegador.'));
   save.append(editorialFacts('Automático guarda operaciones confirmadas.', 'Manual conserva un borrador hasta que elijas guardar.'));

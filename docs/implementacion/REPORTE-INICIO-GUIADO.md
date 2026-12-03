@@ -12,3 +12,9 @@ Pruebas: `npm test` 72/72; Chromium 320/390/900/1440 px, elección USD y Warren,
 APK 0.9.1: 134/134 recursos del shell v64 incluidos, seis fuentes críticas idénticas a las del repositorio, firma válida, versionCode 2, SHA-256 `daf14d105f2c3a4b262824a6286717927a45bd28dc8ae8e332060654f7fc3bfc`.
 
 GitHub confirmó `main` en `e619d7b`; la APK descargada del repositorio coincide en SHA-256 y el flujo «Verificar SALDO» terminó con éxito. La URL de Pages no se comprobó visualmente desde este entorno; abrirla en el dispositivo sigue siendo parte de la revisión.
+
+## Corrección durante revisión
+
+Por solicitud del usuario se trasladó el mensaje «Guardado en este dispositivo» al bloque Guardado de Más. El aviso flotante de ese éxito se oculta; los avisos de error y borrador continúan. El ojo del sidebar quedó a la izquierda y se redujo a 40×40 px, sin cambiar el control móvil de Más.
+
+Pruebas: 72/72; Chromium aislado a 390/900/1440 px con fondo sintético CRC 5 000, ocultación/restauración del importe y ausencia del aviso flotante; Gradle build y Lint correctos. APK 0.9.2, versionCode 3, 134 recursos incluidos, misma firma de actualización y SHA-256 `25c147c42677989291244027184003235d520711589066aefe4a7c85818a8ede`.
