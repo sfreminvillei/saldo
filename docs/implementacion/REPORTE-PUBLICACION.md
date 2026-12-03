@@ -14,7 +14,7 @@ Se añadió un proyecto Android sin dependencias de ejecución adicionales. La W
 - Gradle `:app:lintDebug`: correcto; quedan dos advertencias conocidas (targetSdk 34 y JavaScript necesario para los módulos locales).
 - `apksigner verify`: firma APK v2 válida; `unzip -t`: sin errores. Los 133 recursos declarados en `sw.js` están dentro de la APK; cuatro fuentes web críticas coinciden byte por byte.
 - Ejecución en teléfono Android físico, importación/exportación física, rotación y funcionamiento offline de la WebView: **pendientes de revisión manual**. Google Drive real sigue diferido y no verificado, también en la APK.
-- APK de prueba SHA-256: `d53ba24af59d42a17d2def1373de4077ba3f940a273f11bd16742bbb2af29206`.
+- APK original de prueba 0.9.0 SHA-256: `d53ba24af59d42a17d2def1373de4077ba3f940a273f11bd16742bbb2af29206`. La APK actual 0.9.1 y su hash se registran en `REPORTE-INICIO-GUIADO.md`.
 
 ## Revisión manual
 

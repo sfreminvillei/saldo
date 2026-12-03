@@ -479,6 +479,32 @@ main[data-route=mas] .settings-facts li+li{margin-top:4px}
 main[data-route=mas] .settings-card button,main[data-route=mas] .settings-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 main[data-route=mas] .settings-actions{min-width:0;flex-wrap:wrap}
 @media(min-width:701px) and (max-width:1100px){main[data-route=movimientos] .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}main[data-route=movimientos] .filters input{grid-column:1/-1;width:100%}main[data-route=movimientos] .filters select{width:100%;min-width:0;max-width:100%}main[data-route=mas] .settings-card,main[data-route=mas] .info-card{min-width:0}main[data-route=mas] .drive-item{flex-wrap:wrap}}
+
+/* Primera visita: recorrido de la guía y acceso opcional a Brújula. */
+.guide-ending{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:22px}
+.guide-ending .account-note{margin:0}
+.guide-compass-link{display:inline-flex;align-items:center;line-height:1.35;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+main[data-route=mas] .guide-compass-link{margin-top:6px}
+.onboarding-dialog{width:min(600px,calc(100vw - 24px));max-height:min(90dvh,800px);overflow-y:auto;padding:0;background:var(--saldo-paper);color:var(--saldo-ink);border:1px solid var(--line)}
+.onboarding-top,.onboarding-actions{position:sticky;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--saldo-paper)}
+.onboarding-top{top:0;border-bottom:1px solid var(--line)}
+.onboarding-top .text-button{white-space:nowrap}
+.onboarding-dialog :focus-visible{outline:3px solid var(--saldo-accent);outline-offset:2px;border-radius:10px}
+.onboarding-body{padding:24px;min-height:230px}
+.onboarding-body h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:8px 0 16px}
+.onboarding-body p{font-size:15px;line-height:1.6;margin:0 0 16px}
+.onboarding-body .guide-number{margin-bottom:18px}
+.onboarding-actions{bottom:0;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.onboarding-actions button{white-space:normal;text-align:center}
+.onboarding-field{display:grid;gap:9px;font-weight:700;margin:22px 0}
+.onboarding-field select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--saldo-paper);color:var(--saldo-ink);font:inherit}
+.onboarding-note{padding:12px 14px;border-radius:12px;background:var(--surface-soft);color:var(--saldo-muted)}
+.onboarding-error{color:var(--saldo-alert);margin:0 24px;font-size:14px}
+.onboarding-error:empty{display:none}
+.onboarding-brand{min-height:170px;display:grid;place-items:center}
+.onboarding-brand img{display:none;width:150px;max-height:170px;object-fit:contain}
+:root[data-saldo-theme=ec] .onboarding-brand .brand-logo-ec,:root[data-saldo-theme=hc] .onboarding-brand .brand-logo-hc,:root[data-saldo-theme=ed] .onboarding-brand .brand-logo-ed,:root[data-saldo-theme=hd] .onboarding-brand .brand-logo-hd{display:block}
+@media(max-width:700px){.onboarding-top,.onboarding-actions{padding:12px 18px}.onboarding-body{padding:20px 18px}.onboarding-actions button{flex:1 1 170px}}
 @media(min-width:701px) and (max-width:800px){main[data-route=movimientos] .filters{grid-template-columns:minmax(0,1fr)}}
 
 /* I06: Aldo en el encabezado y ajustes de revisión. */

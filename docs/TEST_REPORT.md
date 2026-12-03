@@ -297,3 +297,9 @@ Fecha: 2026-11-29. Entorno: Linux, Node.js v24.21.0, navegador integrado de Code
 - Fuente aprobada I10 más contenedor Android: `npm test` 71/71; prueba de exportación nativa por bloques; sintaxis JS y `git diff --check` correctos.
 - `:app:assembleDebug` y `:app:lintDebug` correctos. Lint conserva dos advertencias conocidas: targetSdk 34 y JavaScript requerido por la app local. APK v2 firmada, comprimido íntegro, 133/133 recursos offline incluidos y cuatro archivos críticos iguales al origen. `io.github.sfreminvillei.saldo`, minSdk 26.
 - Pendiente en dispositivo físico: abrir sin red, IndexedDB, rotación, importación/exportación mediante selector de Android. Drive real sigue diferido. Detalle en `docs/implementacion/REPORTE-PUBLICACION.md`.
+
+## Inicio guiado y APK 0.9.1 — 03/12/2026
+
+- `npm test` **72/72**; sintaxis de JS modificado y cierre de rutas del shell v64 correctos.
+- Chromium aislado `127.0.0.1:4233`, 320/390/900/1440 px: bienvenida y un logo oficial visible, moneda USD persistente en Más, seis pasos, perfil Warren abierto en Brújula, no repetición tras recarga y cero errores JS. Guía y Más: enlace a Brújula sin superposición ni desbordamiento horizontal. Omitir guía y recargar offline con SW controlador conserva Inicio sin mostrar de nuevo el asistente.
+- Gradle `:app:assembleDebug` y `:app:lintDebug` correctos. APK 0.9.1, versionCode 2, firma válida e idéntica a la anterior, 134/134 recursos del shell v64 y seis fuentes críticas idénticas. Revisión física del flujo nuevo pendiente.

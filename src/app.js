@@ -15,7 +15,9 @@ import { createDriveApi, driveBackup, sha256, classifyRemote, validClientId } fr
 import { prepareDriveAuth, connectDrive, activeDriveToken, disconnectDrive } from './data/drive-auth.js?v=20';
 import { resolveAppearance, appearanceForPicker } from './ui/appearance.js?v=1';
 import { mountAldo } from './ui/aldo.js?v=1';
-import { mountCompass } from './ui/compass.js?v=4';
+import { mountCompass, prepareCompassTemplate } from './ui/compass.js?v=5';
+import { onboardingSeen, shouldShowOnboarding, showOnboarding } from './ui/onboarding.js?v=1';
+import { COMPASS_METHODS } from './domain/compass.js?v=1';
 
 const main = document.querySelector('#main');
 const COMPASS_PLAN_KEY = 'saldo-brujula-plan-v1';
@@ -701,20 +703,21 @@ function renderReports() {
   trend.append(el('p', 'muted', 'Cada fila indica el gasto neto del mes. Los reembolsos se atribuyen a su fecha efectiva.')); main.append(trend);
 }
 
+const GUIDE_STEPS = [
+  ['1', 'Creá una cuenta si querés ver el saldo real', 'Una cuenta representa efectivo o dinero en el banco. Ingresos y gastos vinculados cambian ese saldo. Podés usar SALDO sin crearla.', '#cuentas', 'Abrir cuentas'],
+  ['2', 'Reservá una cantidad en un fondo', 'Un fondo organiza el propósito del dinero: comida, vivienda o viaje. Añadirle fondos no crea un ingreso bancario ni mueve dinero entre cuentas.', '#fondos', 'Abrir presupuestos'],
+  ['3', 'Registrá un gasto una sola vez', 'Elegí un fondo y, si corresponde, una cuenta. El pago reduce el saldo real de la cuenta y el disponible virtual del fondo. Es el mismo gasto visto desde dos lugares.', '#movimientos', 'Ver movimientos'],
+  ['4', 'Distribuí un ingreso después de cobrarlo', 'Primero registrá el ingreso en la cuenta. Luego asigná porcentajes a fondos o metas independientes de la misma moneda. La cuenta conserva su saldo; SALDO solo organiza la cantidad.', '#distribucion', 'Ver distribución'],
+  ['5', 'Seguí metas y vencimientos', 'Una meta puede mostrar el progreso de un fondo existente o tener aportes virtuales propios. Una recurrencia no se cuenta como gasto hasta que confirmés el vencimiento.', '#planes', 'Abrir planificación'],
+  ['6', 'Guardá un respaldo fuera del navegador', 'Descargá un JSON desde Más y conserválo en un lugar privado. Para cambiar de navegador u origen, importá ese JSON y revisá los saldos. El archivo no está cifrado.', '#mas', 'Ir a respaldos']
+];
+
 function renderGuide() {
   main.append(pageHeader('Empezar con SALDO', 'Un recorrido breve para entender dónde está tu dinero y cómo organizarlo.'));
   main.append(illustration('ahorro-fondos', 'Frasco con monedas y una planta.'));
   const back = el('a', 'back-link', '← Más'); back.href = '#mas'; main.append(back);
-  const steps = [
-    ['1', 'Creá una cuenta si querés ver el saldo real', 'Una cuenta representa efectivo o dinero en el banco. Ingresos y gastos vinculados cambian ese saldo. Podés usar SALDO sin crearla.', '#cuentas', 'Abrir cuentas'],
-    ['2', 'Reservá una cantidad en un fondo', 'Un fondo organiza el propósito del dinero: comida, vivienda o viaje. Añadirle fondos no crea un ingreso bancario ni mueve dinero entre cuentas.', '#fondos', 'Abrir presupuestos'],
-    ['3', 'Registrá un gasto una sola vez', 'Elegí un fondo y, si corresponde, una cuenta. El pago reduce el saldo real de la cuenta y el disponible virtual del fondo. Es el mismo gasto visto desde dos lugares.', '#movimientos', 'Ver movimientos'],
-    ['4', 'Distribuí un ingreso después de cobrarlo', 'Primero registrá el ingreso en la cuenta. Luego asigná porcentajes a fondos o metas independientes de la misma moneda. La cuenta conserva su saldo; SALDO solo organiza la cantidad.', '#distribucion', 'Ver distribución'],
-    ['5', 'Seguí metas y vencimientos', 'Una meta puede mostrar el progreso de un fondo existente o tener aportes virtuales propios. Una recurrencia no se cuenta como gasto hasta que confirmés el vencimiento.', '#planes', 'Abrir planificación'],
-    ['6', 'Guardá un respaldo fuera del navegador', 'Descargá un JSON desde Más y conserválo en un lugar privado. Para cambiar de navegador u origen, importá ese JSON y revisá los saldos. El archivo no está cifrado.', '#mas', 'Ir a respaldos']
-  ];
   const list = el('div', 'guide-grid');
-  for (const [number, title, description, href, linkText] of steps) {
+  for (const [number, title, description, href, linkText] of GUIDE_STEPS) {
     const card = el('section', 'card guide-card');
     card.append(el('span', 'guide-number', number), el('h2', '', title), el('p', 'muted', description));
     const link = el('a', 'text-button strong', `${linkText} →`); link.href = href; card.append(link); list.append(card);
@@ -726,14 +729,15 @@ function renderGuide() {
   list.children[4]?.prepend(illustration('metas-planes', 'Escalones de piedra conducen a una bandera dorada.'));
   list.children[5]?.prepend(editorialIllustration('respaldo-recuperacion', 'Archivador con documentos y flechas de copia y recuperación.'));
   main.append(list);
-  main.append(el('p', 'muted account-note', 'Podés recorrer la guía cuando quieras. No altera tus datos ni requiere completar pasos.'));
-  const compassLink = el('a', 'outline-button', 'Abrir Brújula financiera'); compassLink.href = '#brujula'; main.append(compassLink);
+  const ending = el('div', 'guide-ending');
+  ending.append(el('p', 'muted account-note', 'Podés recorrer la guía cuando quieras. No altera tus datos ni requiere completar pasos.'));
+  const compassLink = el('a', 'outline-button guide-compass-link', 'Abrir Brújula financiera'); compassLink.href = '#brujula'; ending.append(compassLink); main.append(ending);
 }
 
 function renderMore() {
   main.append(pageHeader('Más', 'Personalizá la experiencia y cuidá tus datos.'));
   const guide = el('section', 'card settings-card'); const guideTitle = el('h2', 'kit-heading'); guideTitle.append(kitIcon('brujula'), 'Primeros pasos'); guide.append(guideTitle, el('p', 'muted', 'Entendé cuentas, fondos, gastos, distribución y respaldos con ejemplos breves.'), illustration('ahorro-fondos', 'Frasco con monedas y una planta.'), button('Abrir guía de SALDO', 'outline-button', 'open-guide'));
-  const compassLink = el('a', 'text-button strong', 'Explorar Brújula financiera →'); compassLink.href = '#brujula'; guide.append(compassLink); main.append(guide);
+  const compassLink = el('a', 'text-button strong guide-compass-link', 'Explorar Brújula financiera →'); compassLink.href = '#brujula'; guide.append(compassLink); main.append(guide);
   const privacy = el('section', 'card settings-card');
   privacy.append(el('h2', '', 'Privacidad visual'), editorialIllustration('privacidad-visual', 'Tarjetas con cantidades ocultas y un símbolo de ojo tachado.'), el('p', 'muted', 'Ocultá las cantidades en resúmenes, movimientos y reportes cuando alguien pueda ver tu pantalla. Los campos de edición muestran sus valores al abrirlos. Se restablece al volver a abrir SALDO. Este modo no cifra ni protege los datos guardados o exportados.'), editorialFacts('Oculta importes solo en pantalla.', 'No cifra los datos guardados ni exportados.'));
   privacy.classList.add('privacy-card');
@@ -1883,6 +1887,7 @@ try {
   db = await openDatabase(() => { conflict = true; setStatus('La base de datos cambió en otra pestaña; recargá', 'error'); render(); });
   const workspace = await loadWorkspace(db);
   committed = workspace.committed; draft = workspace.draft; mode = workspace.mode;
+  const offerOnboarding = !draft && shouldShowOnboarding(committed, onboardingSeen());
   previousImportAvailable = !!(await readRecovery(db, 'before-import'));
   undoAvailable = !!workspace.undo && workspace.undo.fromRevision === committed.revision;
   recoveryChoice = !!draft; state = committed; reportFilter.currency = defaultCurrency();
@@ -1901,6 +1906,22 @@ try {
   }
   setStatus(draft ? 'Borrador recuperable en este navegador' : 'Guardado en este dispositivo', draft ? 'pending' : 'saved');
   render(); registerServiceWorker();
+  if (offerOnboarding) showOnboarding({
+    steps: GUIDE_STEPS,
+    currencies: CURRENCY_CHOICES,
+    methods: Object.entries(COMPASS_METHODS),
+    currency: defaultCurrency(),
+    saveCurrency: async chosen => {
+      if (chosen === defaultCurrency()) return true;
+      const saved = await commit({ action: 'preferences.update', defaultCurrency: chosen });
+      if (saved) reportFilter.currency = chosen;
+      return saved;
+    },
+    openCompass: (method, currency) => {
+      if (method) prepareCompassTemplate(method, currency);
+      location.hash = '#brujula';
+    }
+  });
 } catch (error) {
   setStatus(`No se pudo abrir el almacenamiento: ${error.message}`, 'error');
   main.append(empty('No se pudo cargar SALDO', 'El navegador conservó los datos existentes. Revisá el almacenamiento y recargá la página.'));
